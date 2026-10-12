@@ -1,0 +1,2 @@
+update public.tours set slug='seoul-nami-hanok-5n4d', updated_at=now() where slug='korea-seoul-4n3d';
+update public.tours set slug='tokyo-fuji-kyoto-5n4d', updated_at=now() where slug='japan-tokyo-kyoto-5n4d';
