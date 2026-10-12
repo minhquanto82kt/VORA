@@ -1,0 +1,528 @@
+import React, { useState } from 'react';
+import {
+  X, ShieldCheck, CheckCircle2, UserCheck, CreditCard, QrCode,
+  AlertCircle, ArrowRight, Sparkles, Plane, Building
+} from 'lucide-react';
+import { TourPackage, Passenger, Booking } from '../types';
+import { useAuth } from '../context/AuthContext';
+import { useBooking } from '../context/BookingContext';
+
+interface BookingModalProps {
+  tour: TourPackage;
+  departureDate: string;
+  guestCount: number;
+  onClose: () => void;
+  onBookingSuccess: (booking: Booking) => void;
+}
+
+export const BookingModal: React.FC<BookingModalProps> = ({
+  tour,
+  departureDate,
+  guestCount,
+  onClose,
+  onBookingSuccess
+}) => {
+  const { user } = useAuth();
+  const { createBooking } = useBooking();
+
+  const [step, setStep] = useState<'passengers' | 'payment' | 'success'>('passengers');
+  const [paymentMethod, setPaymentMethod] = useState<'vnpay' | 'momo' | 'card' | 'bank_transfer'>('vnpay');
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
+
+  // Initialize passengers array
+  const [passengers, setPassengers] = useState<Passenger[]>(() => {
+    const list: Passenger[] = [];
+    for (let i = 0; i < guestCount; i++) {
+      if (i === 0 && user) {
+        // Auto-fill lead passenger from profile
+        list.push({
+          fullName: user.fullName.toUpperCase(),
+          passportNumber: user.passportNumber || '',
+          passportExpiry: user.passportExpiry || '2030-01-01',
+          dob: '1992-05-15',
+          gender: 'male',
+          nationality: 'Việt Nam',
+          isLead: true
+        });
+      } else if (i === 1 && user?.companions && user.companions.length > 0) {
+        const comp = user.companions[0];
+        list.push({
+          fullName: comp.fullName.toUpperCase(),
+          passportNumber: comp.passportNumber,
+          passportExpiry: comp.passportExpiry,
+          dob: '1994-08-20',
+          gender: 'female',
+          nationality: 'Việt Nam',
+          isLead: false
+        });
+      } else {
+        list.push({
+          fullName: '',
+          passportNumber: '',
+          passportExpiry: '',
+          dob: '1995-01-01',
+          gender: 'male',
+          nationality: 'Việt Nam',
+          isLead: i === 0
+        });
+      }
+    }
+    return list;
+  });
+
+  const [contactEmail, setContactEmail] = useState(user?.email || 'tominhquan.kt@gmail.com');
+  const [contactPhone, setContactPhone] = useState(user?.phone || '0908 123 456');
+
+  const updatePassenger = (index: number, field: keyof Passenger, value: any) => {
+    setPassengers(prev => {
+      const updated = [...prev];
+      updated[index] = { ...updated[index], [field]: value };
+      return updated;
+    });
+  };
+
+  const autofillLeadFromProfile = () => {
+    if (!user) return;
+    setPassengers(prev => {
+      const updated = [...prev];
+      updated[0] = {
+        ...updated[0],
+        fullName: user.fullName.toUpperCase(),
+        passportNumber: user.passportNumber,
+        passportExpiry: user.passportExpiry,
+        nationality: user.nationality
+      };
+      return updated;
+    });
+  };
+
+  const autofillCompanion = (passengerIndex: number, companionIndex: number) => {
+    if (!user?.companions || !user.companions[companionIndex]) return;
+    const comp = user.companions[companionIndex];
+    setPassengers(prev => {
+      const updated = [...prev];
+      updated[passengerIndex] = {
+        ...updated[passengerIndex],
+        fullName: comp.fullName.toUpperCase(),
+        passportNumber: comp.passportNumber,
+        passportExpiry: comp.passportExpiry,
+        nationality: comp.nationality
+      };
+      return updated;
+    });
+  };
+
+  // Validation
+  const checkPassportValidity = (expiryDate: string) => {
+    if (!expiryDate) return true;
+    const expiry = new Date(expiryDate);
+    const dep = new Date(departureDate);
+    const diffMonths = (expiry.getTime() - dep.getTime()) / (1000 * 60 * 60 * 24 * 30);
+    return diffMonths >= 6;
+  };
+
+  const handleProceedToPayment = (e: React.FormEvent) => {
+    e.preventDefault();
+    setStep('payment');
+  };
+
+  const handleExecutePayment = () => {
+    setIsProcessing(true);
+
+    setTimeout(() => {
+      // Calculate return date ~ 4-5 days after departure
+      const dep = new Date(departureDate);
+      const ret = new Date(dep);
+      ret.setDate(ret.getDate() + 4);
+      const returnDateStr = ret.toISOString().split('T')[0];
+
+      const newBooking = createBooking({
+        tourId: tour.id,
+        tourTitle: tour.title,
+        destination: tour.destination,
+        departureDate,
+        returnDate: returnDateStr,
+        passengers,
+        totalPrice: tour.pricePerPerson * guestCount,
+        paymentMethod,
+        paymentStatus: 'paid',
+        driverInfo: {
+          name: tour.transfer.vehicleType.includes('Alphard') ? 'Michael Tan' : 'Mr. Somchai',
+          phone: '+65 8234 5678',
+          licensePlate: 'VORA-TRANS-01',
+          pickupSign: `VORA ĐÓN: ${passengers[0].fullName}`
+        },
+        guideInfo: {
+          name: tour.guide.name,
+          phone: tour.guide.phone,
+          zalo: `zalo.me/${tour.guide.name.toLowerCase().replace(/[^a-z]/g, '')}`
+        }
+      });
+
+      setIsProcessing(false);
+      setConfirmedBooking(newBooking);
+      setStep('success');
+    }, 1500);
+  };
+
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('vi-VN').format(price) + ' ₫';
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-slate-900/75 backdrop-blur-xs">
+      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8 flex flex-col">
+        {/* Header */}
+        <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">
+              {step === 'passengers' ? 'Bước 1/2: Thông Tin Hộ Chiếu' : step === 'payment' ? 'Bước 2/2: Thanh Toán Nhanh Gọn' : 'Hoàn Tất Đặt Tour'}
+            </span>
+            <h3 className="text-lg font-bold text-slate-900">{tour.title}</h3>
+          </div>
+          {step !== 'success' && (
+            <button
+              onClick={onClose}
+              className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+
+        {/* Body Content */}
+        <div className="p-6 overflow-y-auto max-h-[75vh]">
+          {/* STEP 1: PASSENGERS FORM */}
+          {step === 'passengers' && (
+            <form onSubmit={handleProceedToPayment} className="space-y-6">
+              {/* Tour Brief */}
+              <div className="p-3.5 rounded-xl bg-indigo-50/60 border border-indigo-100 flex items-center justify-between text-xs">
+                <div>
+                  <span className="text-slate-500">Khởi hành:</span>{' '}
+                  <strong className="text-slate-900">{departureDate}</strong>
+                  <span className="mx-2 text-slate-300">|</span>
+                  <span className="text-slate-500">Số khách:</span>{' '}
+                  <strong className="text-slate-900">{guestCount} người</strong>
+                </div>
+                <div className="font-bold text-indigo-700 tabular-nums">
+                  {formatPrice(tour.pricePerPerson * guestCount)}
+                </div>
+              </div>
+
+              {/* Autofill quick action */}
+              {user && (
+                <div className="flex flex-wrap items-center gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                  <UserCheck className="w-4 h-4 text-indigo-600 shrink-0" />
+                  <span className="text-slate-600">Điền nhanh từ hồ sơ VORA:</span>
+                  <button
+                    type="button"
+                    onClick={autofillLeadFromProfile}
+                    className="px-2.5 py-1 bg-white border border-slate-300 rounded hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-medium transition-colors"
+                  >
+                    Điền {user.fullName}
+                  </button>
+                  {user.companions.map((c, i) => (
+                    <button
+                      key={c.id}
+                      type="button"
+                      onClick={() => autofillCompanion(Math.min(1, passengers.length - 1), i)}
+                      className="px-2.5 py-1 bg-white border border-slate-300 rounded hover:bg-indigo-50 hover:text-indigo-600 text-slate-700 font-medium transition-colors"
+                    >
+                      Điền {c.fullName}
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {/* Passenger cards */}
+              <div className="space-y-5">
+                {passengers.map((p, idx) => {
+                  const isPassportValid = checkPassportValidity(p.passportExpiry);
+
+                  return (
+                    <div key={idx} className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+                      <div className="flex items-center justify-between text-xs font-bold text-slate-800 pb-2 border-b border-slate-100">
+                        <span>Hành Khách {idx + 1} {p.isLead && '(Trưởng Đoàn)'}</span>
+                        <span className="text-[11px] text-slate-400 font-normal">Họ tên viết hoa không dấu</span>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                          <label className="block text-slate-700 font-semibold mb-1">
+                            Họ và Tên (Theo Hộ Chiếu) *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="VD: NGUYEN VAN A"
+                            value={p.fullName}
+                            onChange={(e) => updatePassenger(idx, 'fullName', e.target.value.toUpperCase())}
+                            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none uppercase"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-slate-700 font-semibold mb-1">
+                            Số Hộ Chiếu (Passport No) *
+                          </label>
+                          <input
+                            type="text"
+                            required
+                            placeholder="VD: C8921472"
+                            value={p.passportNumber}
+                            onChange={(e) => updatePassenger(idx, 'passportNumber', e.target.value.toUpperCase())}
+                            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none uppercase"
+                          />
+                        </div>
+
+                        <div>
+                          <label className="block text-slate-700 font-semibold mb-1">
+                            Ngày Hết Hạn Hộ Chiếu *
+                          </label>
+                          <input
+                            type="date"
+                            required
+                            value={p.passportExpiry}
+                            onChange={(e) => updatePassenger(idx, 'passportExpiry', e.target.value)}
+                            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                          />
+                          {!isPassportValid && (
+                            <p className="text-[11px] text-amber-600 flex items-center gap-1 mt-1 font-medium">
+                              <AlertCircle className="w-3.5 h-3.5" />
+                              Lưu ý: Hộ chiếu cần còn hạn trên 6 tháng tính từ ngày đi!
+                            </p>
+                          )}
+                        </div>
+
+                        <div>
+                          <label className="block text-slate-700 font-semibold mb-1">
+                            Giới Tính & Quốc Tịch
+                          </label>
+                          <div className="grid grid-cols-2 gap-2">
+                            <select
+                              value={p.gender}
+                              onChange={(e) => updatePassenger(idx, 'gender', e.target.value)}
+                              className="w-full px-2 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                            >
+                              <option value="male">Nam</option>
+                              <option value="female">Nữ</option>
+                            </select>
+                            <input
+                              type="text"
+                              value={p.nationality}
+                              onChange={(e) => updatePassenger(idx, 'nationality', e.target.value)}
+                              className="w-full px-2 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Contact info for booking */}
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3 text-xs">
+                <div className="font-bold text-slate-900">Thông Tin Nhận E-Voucher & PNR Chuyến Bay</div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-1">Email nhận hồ sơ số *</label>
+                    <input
+                      type="email"
+                      required
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 bg-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-1">Số điện thoại liên hệ *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={contactPhone}
+                      onChange={(e) => setContactPhone(e.target.value)}
+                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 bg-white"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Submit */}
+              <div className="flex items-center justify-between pt-2">
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="px-4 py-2.5 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                >
+                  Quay lại
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5"
+                >
+                  <span>Chuyển Sang Thanh Toán</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* STEP 2: PAYMENT METHODS */}
+          {step === 'payment' && (
+            <div className="space-y-6">
+              <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div className="flex justify-between font-bold text-sm text-slate-900 pb-2 border-b border-slate-200">
+                  <span>Số tiền cần thanh toán:</span>
+                  <span className="text-indigo-600 tabular-nums">{formatPrice(tour.pricePerPerson * guestCount)}</span>
+                </div>
+                <div className="pt-2 text-slate-500">
+                  Thanh toán an toàn bảo mật chuẩn PCI-DSS. Hệ thống VORA xuất vé máy bay và hồ sơ số tự động.
+                </div>
+              </div>
+
+              {/* Payment selector */}
+              <div className="space-y-3">
+                <label className="block text-xs font-bold text-slate-800">
+                  Chọn Cổng Thanh Toán Quen Thuộc:
+                </label>
+
+                {[
+                  {
+                    id: 'vnpay',
+                    name: 'Cổng VNPAY-QR',
+                    desc: 'Quét mã qua app của 40+ ngân hàng (Vietcombank, Techcombank, BIDV...)',
+                    icon: QrCode
+                  },
+                  {
+                    id: 'momo',
+                    name: 'Ví Điện Tử MoMo',
+                    desc: 'Thanh toán tức thì 1 chạm qua ứng dụng MoMo',
+                    icon: Sparkles
+                  },
+                  {
+                    id: 'card',
+                    name: 'Thẻ Quốc Tế Visa / MasterCard / JCB',
+                    desc: 'Miễn phí chuyển đổi ngoại tệ, hỗ trợ trả góp 0%',
+                    icon: CreditCard
+                  },
+                  {
+                    id: 'bank_transfer',
+                    name: 'Chuyển Khoản Ngân Hàng (VietQR 24/7)',
+                    desc: 'Chuyển tiền tự động nhận dạng giao dịch trong 3 giây',
+                    icon: Building
+                  }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <label
+                      key={item.id}
+                      onClick={() => setPaymentMethod(item.id as any)}
+                      className={`flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                        paymentMethod === item.id
+                          ? 'border-indigo-600 bg-indigo-50/50 shadow-xs'
+                          : 'border-slate-200 hover:border-slate-300 bg-white'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        checked={paymentMethod === item.id}
+                        onChange={() => setPaymentMethod(item.id as any)}
+                        className="mt-1 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <Icon className="w-4 h-4 text-indigo-600" />
+                          <span className="font-bold text-xs text-slate-900">{item.name}</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 mt-0.5">{item.desc}</p>
+                      </div>
+                    </label>
+                  );
+                })}
+              </div>
+
+              {/* Process button */}
+              <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  onClick={() => setStep('passengers')}
+                  className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
+                >
+                  Quay lại thông tin
+                </button>
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  onClick={handleExecutePayment}
+                  className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
+                >
+                  {isProcessing ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <span>Đang kết nối hệ thống & xuất vé...</span>
+                    </>
+                  ) : (
+                    <>
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Xác Nhận Thanh Toán {formatPrice(tour.pricePerPerson * guestCount)}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3: SUCCESS CONFIRMATION */}
+          {step === 'success' && confirmedBooking && (
+            <div className="text-center py-4 space-y-5">
+              <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-xs">
+                <CheckCircle2 className="w-8 h-8" />
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold text-slate-900">Chốt Đơn Thành Công Trong Vài Giây!</h3>
+                <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
+                  Bạn không phải thấp thỏm chờ đợi lâu! Hệ thống VORA đã tự động kết nối đối tác và xuất vé bay, giữ phòng khách sạn và phân công HDV cho bạn.
+                </p>
+              </div>
+
+              {/* Instant Package Codes */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-md mx-auto text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div>
+                  <span className="text-slate-500">Mã Đặt Chỗ:</span>
+                  <div className="font-mono font-bold text-indigo-700 text-sm">{confirmedBooking.id}</div>
+                </div>
+                <div>
+                  <span className="text-slate-500">Mã PNR Chuyến Bay:</span>
+                  <div className="font-mono font-bold text-emerald-700 text-sm">{confirmedBooking.pnrCode}</div>
+                </div>
+                <div>
+                  <span className="text-slate-500">Voucher Khách Sạn:</span>
+                  <div className="font-mono font-bold text-slate-800">{confirmedBooking.hotelVoucherCode}</div>
+                </div>
+                <div>
+                  <span className="text-slate-500">HDV Bản Địa:</span>
+                  <div className="font-bold text-slate-800">{confirmedBooking.guideInfo.name}</div>
+                </div>
+              </div>
+
+              <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button
+                  onClick={() => onBookingSuccess(confirmedBooking)}
+                  className="w-full sm:w-auto px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <span>Mở Hồ Sơ Du Lịch Số Ngay</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

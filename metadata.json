@@ -1,0 +1,6 @@
+{
+  "name": "VORA - Nền Tảng Du Lịch Quốc Tế Tự Túc",
+  "description": "Nền tảng du lịch quốc tế tự túc trọn gói All-in-One: Gom vé máy bay, khách sạn, xe đưa đón, HDV bản địa, hồ sơ du lịch số và bộ hướng dẫn tự khai báo xuất nhập cảnh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

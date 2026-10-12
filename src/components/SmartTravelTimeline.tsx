@@ -1,0 +1,258 @@
+import React, { useState, useEffect } from 'react';
+import {
+  Plane, Clock, MapPin, PhoneCall, CheckCircle2, AlertCircle,
+  Car, UserCheck, ShieldCheck, MessageCircle, ExternalLink
+} from 'lucide-react';
+import { Booking } from '../types';
+import { MOCK_TOURS } from '../data/mockTours';
+
+interface SmartTravelTimelineProps {
+  bookings: Booking[];
+  activeBookingId?: string;
+  onOpenGuide: () => void;
+}
+
+export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
+  bookings,
+  activeBookingId,
+  onOpenGuide
+}) => {
+  const currentBooking = bookings.find(b => b.id === activeBookingId) || bookings[0];
+  const tour = MOCK_TOURS.find(t => t.id === currentBooking?.tourId) || MOCK_TOURS[0];
+
+  // Checklist state for reminders
+  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({
+    'passport-check': true,
+    'immigration-done': false,
+    'online-checkin': false,
+    'luggage-pack': true
+  });
+
+  // Countdown state
+  const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number }>({
+    days: 3,
+    hours: 14,
+    minutes: 42,
+    seconds: 15
+  });
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(prev => {
+        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
+        if (prev.minutes > 0) return { ...prev, minutes: prev.minutes - 1, seconds: 59 };
+        if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
+        if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
+        return prev;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  if (!currentBooking) {
+    return (
+      <div className="max-w-4xl mx-auto p-12 text-center bg-white rounded-2xl border border-slate-200">
+        <h3 className="text-lg font-bold text-slate-800">Chưa có chuyến đi nào sắp khởi hành</h3>
+      </div>
+    );
+  }
+
+  const toggleStep = (key: string) => {
+    setCompletedSteps(prev => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  return (
+    <div className="max-w-5xl mx-auto space-y-8">
+      {/* Title */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-sky-600">
+            <Plane className="w-4 h-4" />
+            <span>Xách Balo Lên & Đi</span>
+            <span aria-hidden="true">·</span>
+            <span>Trải Nghiệm Mượt Mà Không Bỡ Ngỡ</span>
+          </div>
+          <h1 className="text-2xl font-black text-slate-900 mt-1">
+            Hành Trình Khởi Hành: {currentBooking.destination}
+          </h1>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Lịch bay: <strong className="text-slate-800">{currentBooking.departureDate}</strong> · Mã vé:{' '}
+            <strong className="text-slate-800 font-mono">{currentBooking.pnrCode}</strong>
+          </p>
+        </div>
+      </div>
+
+      {/* Countdown Card (Single-elevation, Tabular figures) */}
+      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left space-y-1">
+            <span className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
+              Hệ Thống Đếm Ngược Giờ Bay Tự Động
+            </span>
+            <h3 className="text-xl font-bold">Chuyến bay VN651 khởi hành sau:</h3>
+            <p className="text-xs text-slate-300">
+              VORA tự động gửi tin nhắn SMS/Zalo nhắc nhở kiểm tra giấy tờ vào các mốc quan trọng.
+            </p>
+          </div>
+
+          {/* Time digits */}
+          <div className="flex items-center gap-3">
+            {[
+              { val: timeLeft.days, label: 'Ngày' },
+              { val: timeLeft.hours, label: 'Giờ' },
+              { val: timeLeft.minutes, label: 'Phút' },
+              { val: timeLeft.seconds, label: 'Giây' }
+            ].map((unit, idx) => (
+              <div key={idx} className="flex flex-col items-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-2xl sm:text-3xl font-black font-mono tabular-nums text-white shadow-inner">
+                  {String(unit.val).padStart(2, '0')}
+                </div>
+                <span className="text-[11px] font-medium text-slate-300 mt-1.5">{unit.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Grid: 1. Smart Timeline Reminders + 2. Meet & Greet Airport Card */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Col 1: Smart Timeline Reminders */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+          <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <Clock className="w-4 h-4 text-indigo-600" />
+              <span>Timeline Nhắc Nhở Tự Động</span>
+            </h3>
+            <span className="text-[11px] text-slate-500 font-medium">Đồng bộ theo giờ bay thực tế</span>
+          </div>
+
+          <div className="space-y-4">
+            {/* T-72h */}
+            <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 font-mono text-[10px] font-bold">
+                    T - 72 Giờ
+                  </span>
+                  <span className="font-bold text-xs text-slate-900">Tự khai báo nhập cảnh điện tử</span>
+                </div>
+                <button
+                  onClick={() => toggleStep('immigration-done')}
+                  className={`text-xs flex items-center gap-1 font-semibold ${
+                    completedSteps['immigration-done'] ? 'text-emerald-600' : 'text-slate-400 hover:text-slate-700'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{completedSteps['immigration-done'] ? 'Đã khai báo' : 'Chưa khai'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-600">
+                Truy cập cổng chính thức để điền {tour.immigrationGuide.systemName} theo cẩm nang VORA.
+              </p>
+              <button
+                onClick={onOpenGuide}
+                className="text-[11px] font-bold text-indigo-600 hover:underline flex items-center gap-1"
+              >
+                <span>Mở lại mẫu điền sẵn</span>
+                <ExternalLink className="w-3 h-3" />
+              </button>
+            </div>
+
+            {/* T-24h */}
+            <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-sky-100 text-sky-700 font-mono text-[10px] font-bold">
+                    T - 24 Giờ
+                  </span>
+                  <span className="font-bold text-xs text-slate-900">Check-in online chuyến bay {tour.flight.airline}</span>
+                </div>
+                <button
+                  onClick={() => toggleStep('online-checkin')}
+                  className={`text-xs flex items-center gap-1 font-semibold ${
+                    completedSteps['online-checkin'] ? 'text-emerald-600' : 'text-slate-400 hover:text-slate-700'
+                  }`}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>{completedSteps['online-checkin'] ? 'Đã check-in' : 'Chưa làm'}</span>
+                </button>
+              </div>
+              <p className="text-[11px] text-slate-600">
+                Dùng mã PNR <strong className="font-mono">{currentBooking.pnrCode}</strong> để chọn ghế ngồi gần cửa sổ hoặc lối đi trên website hãng bay.
+              </p>
+            </div>
+
+            {/* T-3h */}
+            <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-700 font-mono text-[10px] font-bold">
+                    T - 3 Giờ
+                  </span>
+                  <span className="font-bold text-xs text-slate-900">Có mặt tại ga quốc tế sân bay Việt Nam</span>
+                </div>
+              </div>
+              <p className="text-[11px] text-slate-600">
+                Gửi hành lý ký gửi tiêu chuẩn 23kg và xuất trình hộ chiếu gốc + mã xác nhận nhập cảnh trên điện thoại.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Col 2: Airport Meet & Greet (Thẻ Đón Tại Sân Bay Nước Ngoài) */}
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-5">
+          <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
+            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+              <Car className="w-4 h-4 text-emerald-600" />
+              <span>Đón Khách Tại Sân Bay Nước Ngoài</span>
+            </h3>
+            <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
+              Không Bỡ Ngỡ Khi Hạ Cánh
+            </span>
+          </div>
+
+          {/* Realistic Physical Pickup Sign Mockup */}
+          <div className="p-6 rounded-2xl bg-amber-50/60 border-2 border-dashed border-amber-300 text-center space-y-2">
+            <span className="text-[10px] uppercase font-bold text-amber-800 tracking-wider">
+              Mô Phỏng Biển Đón Của Tài Xế & HDV:
+            </span>
+            <div className="p-4 rounded-xl bg-white shadow-xs border border-amber-200">
+              <div className="text-xs font-bold text-indigo-700 tracking-widest">★ VORA TRAVEL ★</div>
+              <div className="text-base font-black text-slate-900 mt-1 uppercase">
+                {currentBooking.driverInfo.pickupSign}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-1 font-mono">
+                Xe: {currentBooking.driverInfo.licensePlate} · Chuyến bay {currentBooking.pnrCode}
+              </div>
+            </div>
+          </div>
+
+          {/* Driver & Guide Contact details */}
+          <div className="space-y-3 text-xs">
+            <div className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <MapPin className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+              <div>
+                <strong className="text-slate-900">Vị trí điểm hẹn tại sân bay đến:</strong>
+                <p className="text-slate-600 mt-0.5">{tour.transfer.pickupAirport}</p>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <div className="font-bold text-slate-900">{currentBooking.guideInfo.name} (HDV Bản Địa)</div>
+                <div className="text-slate-500 text-[11px]">Sẵn sàng đón và đưa về tận sảnh khách sạn</div>
+              </div>
+              <a
+                href={`tel:${currentBooking.guideInfo.phone}`}
+                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg font-bold text-xs flex items-center gap-1"
+              >
+                <PhoneCall className="w-3 h-3" />
+                <span>Gọi HDV</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
