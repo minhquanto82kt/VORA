@@ -1,0 +1,20 @@
+@use "tokens" as t;
+@use "mixins" as m;
+
+// Opt-in utilities; existing markup is unchanged unless these classes are added.
+.vora-focus-ring {
+  @include m.focus-ring;
+}
+
+.vora-surface {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+}
+
+.vora-transition {
+  transition: color t.$transition-fast, background-color t.$transition-fast,
+    border-color t.$transition-fast, box-shadow t.$transition-fast,
+    transform t.$transition-fast;
+  @include m.reduce-motion;
+}
