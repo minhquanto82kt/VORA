@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { BookingProvider, useBooking } from './context/BookingContext';
 import { Header } from './components/Header';
@@ -12,6 +12,7 @@ import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
+import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
   ShieldCheck, Plane, Building, Car, UserCheck, CheckCircle2,
@@ -24,6 +25,20 @@ const MainAppContent: React.FC = () => {
 
   const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
+  const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
+  const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
+  const [catalogMessage, setCatalogMessage] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    let cancelled = false;
+    getTourCatalog().then((result) => {
+      if (cancelled) return;
+      setCatalogTours(result.tours);
+      setCatalogSource(result.source);
+      setCatalogMessage(result.message);
+    });
+    return () => { cancelled = true; };
+  }, []);
   
   // Modals state
   const [selectedTourForDetail, setSelectedTourForDetail] = useState<TourPackage | null>(null);
@@ -35,8 +50,8 @@ const MainAppContent: React.FC = () => {
 
   // Filtered tours
   const filteredTours = selectedDestinationFilter === 'all'
-    ? MOCK_TOURS
-    : MOCK_TOURS.filter(t => t.destination.toLowerCase() === selectedDestinationFilter.toLowerCase());
+    ? catalogTours
+    : catalogTours.filter(t => t.destination.toLowerCase() === selectedDestinationFilter.toLowerCase());
 
   const handleStartBooking = (tour: TourPackage, date?: string, guests?: number) => {
     setSelectedTourForDetail(null);
@@ -279,6 +294,11 @@ const MainAppContent: React.FC = () => {
               </div>
 
               {/* Product Card Grid */}
+              {catalogMessage && (
+                <div className={`mb-4 rounded-xl border px-4 py-3 text-xs ${catalogSource === 'supabase' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`} role="status">
+                  {catalogSource === 'supabase' ? 'Đang tải danh sách tour từ Supabase.' : catalogMessage}
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filteredTours.map((tour) => (
                   <TourCard
