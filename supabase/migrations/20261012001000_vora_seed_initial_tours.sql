@@ -9,11 +9,11 @@ values
 '{"vehicleType":"Xe Toyota Alphard / HiAce 7-10 chỗ đưa đón riêng","pickupAirport":"Sân bay Quốc tế Changi Terminal 3","dropoffHotel":"Hotel Jen Orchardgateway","includedTrips":"Đón sân bay và tiễn sân bay","driverNote":"Tài xế cầm biển đón tên VORA"}'::jsonb,
 '{"name":"Kenji Nguyễn (Nguyễn Hoàng Long)","languages":["Tiếng Việt","Tiếng Anh","Tiếng Hoa"],"role":"HDV thường trú tại Singapore, hỗ trợ 24/7","phone":"+65 9123 4567","avatar":"https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80","experienceYears":8}'::jsonb,
 '{"country":"Singapore","systemName":"Singapore Arrival Card (SGAC)","officialUrl":"https://eservices.ica.gov.sg/sgarrivalcard/","requiredTimeframe":"Trong vòng 3 ngày trước khi hạ cánh"}'::jsonb,'published'),
-('korea-seoul-4n3d','Tour Tự Túc Hàn Quốc: Seoul & Trải Nghiệm Văn Hóa','Hàn Quốc','4 Ngày 3 Đêm','Khám phá Seoul với gói dịch vụ du lịch và cẩm nang nhập cảnh tích hợp.',null,15990000,'VND',4.8,267,
+('seoul-nami-hanok-5n4d','Tour Tự Túc Hàn Quốc: Seoul & Trải Nghiệm Văn Hóa','Hàn Quốc','4 Ngày 3 Đêm','Khám phá Seoul với gói dịch vụ du lịch và cẩm nang nhập cảnh tích hợp.',null,15990000,'VND',4.8,267,
 '["Vé bay khứ hồi","Khách sạn trung tâm","Xe đón tiễn sân bay","HDV bản địa","Cẩm nang nhập cảnh Hàn Quốc"]'::jsonb,
 '[]'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,
 '{"country":"Hàn Quốc","systemName":"Hướng dẫn nhập cảnh Hàn Quốc"}'::jsonb,'published'),
-('japan-tokyo-kyoto-5n4d','Tour Tự Túc Nhật Bản: Tokyo & Kyoto','Nhật Bản','5 Ngày 4 Đêm','Hành trình Nhật Bản kết hợp Tokyo, Kyoto và hướng dẫn chuẩn bị nhập cảnh.',null,22990000,'VND',4.9,312,
+('tokyo-fuji-kyoto-5n4d','Tour Tự Túc Nhật Bản: Tokyo & Kyoto','Nhật Bản','5 Ngày 4 Đêm','Hành trình Nhật Bản kết hợp Tokyo, Kyoto và hướng dẫn chuẩn bị nhập cảnh.',null,22990000,'VND',4.9,312,
 '["Vé bay khứ hồi","Khách sạn tiện di chuyển","Hỗ trợ xe đưa đón","HDV bản địa","Cẩm nang nhập cảnh Nhật Bản"]'::jsonb,
 '[]'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,'{}'::jsonb,
 '{"country":"Nhật Bản","systemName":"Visit Japan Web"}'::jsonb,'published')
