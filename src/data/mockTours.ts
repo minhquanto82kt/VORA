@@ -1,6 +1,10 @@
 import { TourPackage } from '../types';
+import heroImage from '../assets/images/vora_hero_travel_1791808407832.jpg';
+import singaporeImage from '../assets/images/tour_singapore_allinone_1791808422416.jpg';
+import koreaImage from '../assets/images/tour_korea_allinone_1791808434075.jpg';
+import japanImage from '../assets/images/tour_japan_allinone_1791808444301.jpg';
 
-export const HERO_IMAGE = '/src/assets/images/vora_hero_travel_1791808407832.jpg';
+export const HERO_IMAGE = heroImage;
 
 export const MOCK_TOURS: TourPackage[] = [
   {
@@ -9,7 +13,7 @@ export const MOCK_TOURS: TourPackage[] = [
     title: 'Tour Tự Túc Singapore: Marina Bay & Gardens by the Bay',
     destination: 'Singapore',
     duration: '4 Ngày 3 Đêm',
-    image: '/src/assets/images/tour_singapore_allinone_1791808422416.jpg',
+    image: singaporeImage,
     pricePerPerson: 11990000,
     rating: 4.9,
     reviewCount: 384,
@@ -169,7 +173,7 @@ export const MOCK_TOURS: TourPackage[] = [
     title: 'Tour Tự Túc Hàn Quốc: Seoul & Đảo Nami, Làng Cổ Hanok',
     destination: 'Hàn Quốc',
     duration: '5 Ngày 4 Đêm',
-    image: '/src/assets/images/tour_korea_allinone_1791808434075.jpg',
+    image: koreaImage,
     pricePerPerson: 14500000,
     rating: 4.88,
     reviewCount: 295,
@@ -313,7 +317,7 @@ export const MOCK_TOURS: TourPackage[] = [
     title: 'Tour Tự Túc Nhật Bản: Tokyo, Núi Phú Sĩ & Trải Nghiệm Shinkansen',
     destination: 'Nhật Bản',
     duration: '5 Ngày 4 Đêm',
-    image: '/src/assets/images/tour_japan_allinone_1791808444301.jpg',
+    image: japanImage,
     pricePerPerson: 22800000,
     rating: 4.95,
     reviewCount: 412,
