@@ -15,7 +15,7 @@ import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
-  ShieldCheck, Plane, Building, Car, UserCheck, CheckCircle2,
+  ShieldCheck, Plane, Building, UserCheck, CheckCircle2,
   ArrowRight, Search, Sparkles, BookOpen, Clock, HeartHandshake
 } from 'lucide-react';
 
@@ -118,11 +118,6 @@ const MainAppContent: React.FC = () => {
                         <Building className="w-4 h-4 text-indigo-600 mb-1" />
                         <span className="font-bold text-slate-900 block">Khách Sạn 4-5★</span>
                         <span className="text-[11px] text-slate-500">Gần MRT · Buffet sáng</span>
-                      </div>
-                      <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                        <Car className="w-4 h-4 text-indigo-600 mb-1" />
-                        <span className="font-bold text-slate-900 block">Xe Đón Tiễn Riêng</span>
-                        <span className="text-[11px] text-slate-500">Cầm biển đón tận cổng</span>
                       </div>
                       <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
                         <ShieldCheck className="w-4 h-4 text-emerald-600 mb-1" />
