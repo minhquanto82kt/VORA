@@ -1,145 +1,141 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import type { User } from '@supabase/supabase-js';
 import { UserProfile, Companion } from '../types';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
 interface AuthContextType {
   user: UserProfile | null;
   isAuthenticated: boolean;
-  login: (email: string, fullName?: string) => void;
-  register: (fullName: string, email: string, phone: string, passportNumber: string, passportExpiry: string) => void;
-  logout: () => void;
-  updateProfile: (updatedData: Partial<UserProfile>) => void;
+  login: (email: string, password: string) => Promise<void>;
+  register: (fullName: string, email: string, phone: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
+  updateProfile: (updatedData: Partial<UserProfile>) => Promise<void>;
   addCompanion: (companion: Omit<Companion, 'id'>) => void;
   removeCompanion: (id: string) => void;
 }
 
-const DEFAULT_USER: UserProfile = {
-  id: 'usr-vora-101',
-  fullName: 'Tô Minh Quân',
-  email: 'tominhquan.kt@gmail.com',
-  phone: '0908 123 456',
-  passportNumber: 'C8921472',
-  passportExpiry: '2031-08-15',
-  nationality: 'Việt Nam',
-  avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
-  rewardPoints: 1250,
-  companions: [
-    {
-      id: 'comp-01',
-      fullName: 'Nguyễn Thị Mai Phương',
-      relation: 'Vợ / Chồng',
-      passportNumber: 'C7481920',
-      passportExpiry: '2030-11-20',
-      nationality: 'Việt Nam',
-      phone: '0912 345 678'
-    },
-    {
-      id: 'comp-02',
-      fullName: 'Tô Gia Bảo',
-      relation: 'Con',
-      passportNumber: 'C9932145',
-      passportExpiry: '2029-04-12',
-      nationality: 'Việt Nam'
-    }
-  ]
-};
-
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function toProfile(user: User, profile?: { full_name?: string | null; phone?: string | null; avatar_url?: string | null }): UserProfile {
+  return {
+    id: user.id,
+    fullName: profile?.full_name || String(user.user_metadata?.full_name || user.email?.split('@')[0] || 'Khách hàng'),
+    email: user.email || '',
+    phone: profile?.phone || String(user.user_metadata?.phone || ''),
+    // Passport data is intentionally not stored in the profile table or browser storage.
+    passportNumber: '',
+    passportExpiry: '',
+    nationality: 'Việt Nam',
+    avatar: profile?.avatar_url || undefined,
+    rewardPoints: 0,
+    companions: [],
+  };
+}
+
+async function loadProfile(user: User): Promise<UserProfile> {
+  if (!supabase) throw new Error('Supabase chưa được cấu hình.');
+  const { data, error } = await supabase
+    .from('profiles')
+    .select('full_name,phone,avatar_url')
+    .eq('id', user.id)
+    .maybeSingle();
+  if (error) throw error;
+  return toProfile(user, data || undefined);
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<UserProfile | null>(() => {
-    try {
-      const saved = localStorage.getItem('vora_user_profile');
-      if (saved) return JSON.parse(saved);
-    } catch {
-      // Fallback
-    }
-    return DEFAULT_USER;
-  });
+  const [user, setUser] = useState<UserProfile | null>(null);
 
   useEffect(() => {
-    if (user) {
-      localStorage.setItem('vora_user_profile', JSON.stringify(user));
-    } else {
-      localStorage.removeItem('vora_user_profile');
-    }
-  }, [user]);
+    if (!supabase || !isSupabaseConfigured) return;
+    let mounted = true;
 
-  const login = (email: string, fullName?: string) => {
-    if (user && user.email === email) {
-      return;
-    }
-    const newUser: UserProfile = {
-      ...DEFAULT_USER,
-      id: `usr-${Date.now()}`,
-      email,
-      fullName: fullName || (email.split('@')[0].toUpperCase())
+    void supabase.auth.getSession().then(async ({ data, error }) => {
+      if (error || !data.session?.user || !mounted) return;
+      try {
+        const profile = await loadProfile(data.session.user);
+        if (mounted) setUser(profile);
+      } catch (profileError) {
+        console.error('Không tải được hồ sơ VORA:', profileError);
+      }
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        if (mounted) setUser(null);
+        return;
+      }
+      // Defer database reads until the auth callback has returned.
+      window.setTimeout(() => {
+        void loadProfile(session.user).then((profile) => {
+          if (mounted) setUser(profile);
+        }).catch((profileError) => console.error('Không tải được hồ sơ VORA:', profileError));
+      }, 0);
+    });
+
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
     };
-    setUser(newUser);
+  }, []);
+
+  const login = async (email: string, password: string) => {
+    if (!supabase || !isSupabaseConfigured) throw new Error('Chưa cấu hình kết nối Supabase.');
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) throw error;
   };
 
-  const register = (
-    fullName: string,
-    email: string,
-    phone: string,
-    passportNumber: string,
-    passportExpiry: string
-  ) => {
-    const newUser: UserProfile = {
-      id: `usr-${Date.now()}`,
-      fullName,
-      email,
-      phone,
-      passportNumber,
-      passportExpiry,
-      nationality: 'Việt Nam',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80',
-      rewardPoints: 500, // Tặng 500 điểm chào mừng
-      companions: []
-    };
-    setUser(newUser);
+  const register = async (fullName: string, email: string, phone: string, password: string) => {
+    if (!supabase || !isSupabaseConfigured) throw new Error('Chưa cấu hình kết nối Supabase.');
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { full_name: fullName.trim(), phone: phone.trim() } },
+    });
+    if (error) throw error;
+    if (!data.session || !data.user) {
+      throw new Error('Tài khoản đã được tạo. Vui lòng xác nhận email theo hướng dẫn nhận được rồi đăng nhập.');
+    }
+    const { error: profileError } = await supabase.from('profiles').upsert({
+      id: data.user.id,
+      full_name: fullName.trim(),
+      phone: phone.trim(),
+    });
+    if (profileError) throw profileError;
+    setUser(await loadProfile(data.user));
   };
 
-  const logout = () => {
+  const logout = async () => {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
     setUser(null);
   };
 
-  const updateProfile = (updatedData: Partial<UserProfile>) => {
-    setUser(prev => (prev ? { ...prev, ...updatedData } : null));
+  const updateProfile = async (updatedData: Partial<UserProfile>) => {
+    if (!user || !supabase) return;
+    const patch = {
+      full_name: updatedData.fullName ?? user.fullName,
+      phone: updatedData.phone ?? user.phone,
+      avatar_url: updatedData.avatar ?? user.avatar ?? null,
+    };
+    const { error } = await supabase.from('profiles').upsert({ id: user.id, ...patch });
+    if (error) throw error;
+    setUser({ ...user, fullName: patch.full_name, phone: patch.phone, avatar: patch.avatar_url || undefined });
   };
 
-  const addCompanion = (compData: Omit<Companion, 'id'>) => {
+  const addCompanion = (companion: Omit<Companion, 'id'>) => {
     if (!user) return;
-    const newComp: Companion = {
-      ...compData,
-      id: `comp-${Date.now()}`
-    };
-    setUser({
-      ...user,
-      companions: [...user.companions, newComp]
-    });
+    setUser({ ...user, companions: [...user.companions, { ...companion, id: crypto.randomUUID() }] });
   };
 
   const removeCompanion = (id: string) => {
     if (!user) return;
-    setUser({
-      ...user,
-      companions: user.companions.filter(c => c.id !== id)
-    });
+    setUser({ ...user, companions: user.companions.filter((companion) => companion.id !== id) });
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: !!user,
-        login,
-        register,
-        logout,
-        updateProfile,
-        addCompanion,
-        removeCompanion
-      }}
-    >
+    <AuthContext.Provider value={{ user, isAuthenticated: !!user, login, register, logout, updateProfile, addCompanion, removeCompanion }}>
       {children}
     </AuthContext.Provider>
   );
@@ -147,8 +143,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };
