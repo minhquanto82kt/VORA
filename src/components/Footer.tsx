@@ -8,11 +8,12 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Brand & Security Commitment */}
           <div className="md:col-span-2 space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-extrabold text-base">
-                V
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">VORA Travel</span>
+            <div className="flex items-center">
+              <img
+                src="/VORA-logo.svg"
+                alt="VORA Travel"
+                className="block h-10 w-auto max-w-[180px] object-contain brightness-0 invert"
+              />
             </div>
             <p className="text-slate-400 text-xs leading-relaxed max-w-md">
               Nền tảng du lịch quốc tế tự túc tiên phong gom trọn Vé máy bay, Khách sạn trung tâm, Xe đưa đón riêng, Hướng dẫn viên bản địa và Bộ công cụ tự khai báo nhập cảnh số chuẩn 100%.
