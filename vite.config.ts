@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // GitHub Pages serves this project under /Quan-tri-tac-nghiep-tmdt/.
+    base: '/Quan-tri-tac-nghiep-tmdt/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
