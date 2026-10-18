@@ -40,7 +40,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         list.push({
           fullName: user.fullName.toUpperCase(),
           passportNumber: user.passportNumber || '',
-          passportExpiry: user.passportExpiry || '2030-01-01',
+          passportExpiry: user.passportExpiry || '',
           dob: '1992-05-15',
           gender: 'male',
           nationality: 'Việt Nam',
