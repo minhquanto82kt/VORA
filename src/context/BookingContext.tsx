@@ -11,6 +11,8 @@ type CreateBookingInput = {
   returnDate: string;
   passengers: Booking['passengers'];
   totalPrice: number;
+  singleRoomCount: number;
+  addonCodes: string[];
   paymentMethod: Booking['paymentMethod'];
   paymentStatus: 'unpaid';
   contactEmail: string;
@@ -25,6 +27,7 @@ interface BookingContextType {
   createBooking: (data: CreateBookingInput) => Promise<Booking>;
   submitCSAT: (feedback: CSATFeedback) => Promise<void>;
   cancelBooking: (id: string) => Promise<void>;
+  simulatePayment: (bookingCode: string) => Promise<Booking>;
 }
 
 type BookingRow = {
@@ -136,6 +139,8 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       p_contact_phone: data.contactPhone.trim(),
       p_special_requests: data.specialRequests || null,
       p_payment_method: data.paymentMethod,
+      p_single_room_count: data.singleRoomCount,
+      p_addons: data.addonCodes,
       p_travelers: data.passengers.map((passenger) => ({
         full_name: passenger.fullName.trim(),
         nationality: passenger.nationality || 'Chưa cung cấp',
@@ -147,6 +152,26 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const created = toBooking(row as unknown as BookingRow);
     const refreshed = await refreshBookings();
     const saved = refreshed.find((booking) => booking.dbId === created.dbId || booking.id === created.id) || created;
+    setActiveBooking(saved);
+    return saved;
+  };
+
+  const simulatePayment = async (bookingCode: string) => {
+    if (!supabase || !isSupabaseConfigured || !user) {
+      throw new Error('Vui lòng đăng nhập và kiểm tra kết nối Supabase.');
+    }
+    const { data, error } = await supabase.rpc('simulate_vora_payment', {
+      p_booking_code: bookingCode,
+    });
+    if (error) throw error;
+    await refreshBookings();
+    const row = data as unknown as BookingRow;
+    const paidBooking = toBooking(row);
+    const refreshed = await refreshBookings();
+    const saved = refreshed.find((booking) => booking.id === bookingCode) || {
+      ...paidBooking,
+      paymentStatus: 'paid' as const,
+    };
     setActiveBooking(saved);
     return saved;
   };
@@ -184,7 +209,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   };
 
   return (
-    <BookingContext.Provider value={{ bookings, activeBooking, setActiveBooking, createBooking, submitCSAT, cancelBooking }}>
+    <BookingContext.Provider value={{ bookings, activeBooking, setActiveBooking, createBooking, submitCSAT, cancelBooking, simulatePayment }}>
       {children}
     </BookingContext.Provider>
   );
