@@ -29,6 +29,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [paymentMethod, setPaymentMethod] = useState<'vnpay' | 'momo' | 'card' | 'bank_transfer'>('vnpay');
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
+  const [bookingError, setBookingError] = useState('');
 
   // Initialize passengers array
   const [passengers, setPassengers] = useState<Passenger[]>(() => {
@@ -71,8 +72,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     return list;
   });
 
-  const [contactEmail, setContactEmail] = useState(user?.email || 'tominhquan.kt@gmail.com');
-  const [contactPhone, setContactPhone] = useState(user?.phone || '0908 123 456');
+  const [contactEmail, setContactEmail] = useState(user?.email || '');
+  const [contactPhone, setContactPhone] = useState(user?.phone || '');
 
   const updatePassenger = (index: number, field: keyof Passenger, value: any) => {
     setPassengers(prev => {
@@ -124,20 +125,28 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();
+    setBookingError('');
+    const invalidPassenger = passengers.find((passenger) => !passenger.fullName.trim() || (passenger.passportExpiry && !checkPassportValidity(passenger.passportExpiry)));
+    if (invalidPassenger) {
+      setBookingError('Vui lòng kiểm tra họ tên và hạn hộ chiếu (nếu cung cấp) của từng hành khách.');
+      return;
+    }
+    if (!user) {
+      setBookingError('Vui lòng đăng nhập hoặc tạo tài khoản trước khi gửi yêu cầu đặt tour.');
+      return;
+    }
     setStep('payment');
   };
 
-  const handleExecutePayment = () => {
+  const handleExecutePayment = async () => {
     setIsProcessing(true);
-
-    setTimeout(() => {
-      // Calculate return date ~ 4-5 days after departure
-      const dep = new Date(departureDate);
-      const ret = new Date(dep);
-      ret.setDate(ret.getDate() + 4);
-      const returnDateStr = ret.toISOString().split('T')[0];
-
-      const newBooking = createBooking({
+    setBookingError('');
+    try {
+      const dep = new Date(`${departureDate}T12:00:00`);
+      const durationDays = Number(tour.duration.match(/(\\d+)\\s*Ngày/i)?.[1] || 1);
+      dep.setDate(dep.getDate() + Math.max(0, durationDays - 1));
+      const returnDateStr = dep.toISOString().slice(0, 10);
+      const newBooking = await createBooking({
         tourId: tour.id,
         tourTitle: tour.title,
         destination: tour.destination,
@@ -146,24 +155,17 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         passengers,
         totalPrice: tour.pricePerPerson * guestCount,
         paymentMethod,
-        paymentStatus: 'paid',
-        driverInfo: {
-          name: tour.transfer.vehicleType.includes('Alphard') ? 'Michael Tan' : 'Mr. Somchai',
-          phone: '+65 8234 5678',
-          licensePlate: 'VORA-TRANS-01',
-          pickupSign: `VORA ĐÓN: ${passengers[0].fullName}`
-        },
-        guideInfo: {
-          name: tour.guide.name,
-          phone: tour.guide.phone,
-          zalo: `zalo.me/${tour.guide.name.toLowerCase().replace(/[^a-z]/g, '')}`
-        }
+        paymentStatus: 'unpaid',
+        contactEmail,
+        contactPhone,
       });
-
-      setIsProcessing(false);
       setConfirmedBooking(newBooking);
       setStep('success');
-    }, 1500);
+    } catch (error) {
+      setBookingError(error instanceof Error ? error.message : 'Không thể tạo yêu cầu đặt tour. Vui lòng thử lại.');
+    } finally {
+      setIsProcessing(false);
+    }
   };
 
   const formatPrice = (price: number) => {
@@ -264,25 +266,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                         <div>
                           <label className="block text-slate-700 font-semibold mb-1">
-                            Số Hộ Chiếu (Passport No) *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="VD: C8921472"
-                            value={p.passportNumber}
-                            onChange={(e) => updatePassenger(idx, 'passportNumber', e.target.value.toUpperCase())}
-                            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none uppercase"
-                          />
-                        </div>
-
-                        <div>
-                          <label className="block text-slate-700 font-semibold mb-1">
                             Ngày Hết Hạn Hộ Chiếu *
                           </label>
                           <input
                             type="date"
-                            required
                             value={p.passportExpiry}
                             onChange={(e) => updatePassenger(idx, 'passportExpiry', e.target.value)}
                             className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
@@ -349,6 +336,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               </div>
 
+              {bookingError && <p role="alert" className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-3">{bookingError}</p>}
+
               {/* Submit */}
               <div className="flex items-center justify-between pt-2">
                 <button
@@ -378,14 +367,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <span className="text-indigo-600 tabular-nums">{formatPrice(tour.pricePerPerson * guestCount)}</span>
                 </div>
                 <div className="pt-2 text-slate-500">
-                  Thanh toán an toàn bảo mật chuẩn PCI-DSS. Hệ thống VORA xuất vé máy bay và hồ sơ số tự động.
+                  Đây là yêu cầu đặt tour, chưa thu tiền. Nhân viên VORA sẽ kiểm tra chỗ và liên hệ xác nhận trước khi hướng dẫn thanh toán. Chưa tích hợp cổng thanh toán trực tuyến.
                 </div>
               </div>
 
               {/* Payment selector */}
               <div className="space-y-3">
                 <label className="block text-xs font-bold text-slate-800">
-                  Chọn Cổng Thanh Toán Quen Thuộc:
+                  Chọn phương thức thanh toán mong muốn (chưa thực hiện thanh toán):
                 </label>
 
                 {[
@@ -445,6 +434,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               {/* Process button */}
+              {bookingError && <p role="alert" className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-3">{bookingError}</p>}
               <div className="flex items-center justify-between pt-4 border-t border-slate-200">
                 <button
                   type="button"
@@ -463,12 +453,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   {isProcessing ? (
                     <>
                       <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Đang kết nối hệ thống & xuất vé...</span>
+                      <span>Đang gửi yêu cầu đặt tour...</span>
                     </>
                   ) : (
                     <>
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Xác Nhận Thanh Toán {formatPrice(tour.pricePerPerson * guestCount)}</span>
+                      <span>Gửi yêu cầu đặt tour · {formatPrice(tour.pricePerPerson * guestCount)}</span>
                     </>
                   )}
                 </button>
@@ -484,29 +474,29 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-slate-900">Chốt Đơn Thành Công Trong Vài Giây!</h3>
+                <h3 className="text-xl font-bold text-slate-900">VORA đã nhận yêu cầu đặt tour</h3>
                 <p className="text-xs text-slate-600 mt-1 max-w-md mx-auto">
-                  Bạn không phải thấp thỏm chờ đợi lâu! Hệ thống VORA đã tự động kết nối đối tác và xuất vé bay, giữ phòng khách sạn và phân công HDV cho bạn.
+                  Yêu cầu đã được lưu vào hệ thống. Đơn đang chờ VORA kiểm tra lịch khởi hành và xác nhận dịch vụ; bạn chưa bị thu tiền và chưa có vé hoặc voucher nhà cung cấp.
                 </p>
               </div>
 
-              {/* Instant Package Codes */}
+              {/* Booking reference and actual statuses */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-md mx-auto text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
                 <div>
                   <span className="text-slate-500">Mã Đặt Chỗ:</span>
                   <div className="font-mono font-bold text-indigo-700 text-sm">{confirmedBooking.id}</div>
                 </div>
                 <div>
-                  <span className="text-slate-500">Mã PNR Chuyến Bay:</span>
-                  <div className="font-mono font-bold text-emerald-700 text-sm">{confirmedBooking.pnrCode}</div>
+                  <span className="text-slate-500">Thanh toán:</span>
+                  <div className="font-bold text-amber-700 text-sm">Chưa thanh toán</div>
                 </div>
                 <div>
-                  <span className="text-slate-500">Voucher Khách Sạn:</span>
-                  <div className="font-mono font-bold text-slate-800">{confirmedBooking.hotelVoucherCode}</div>
+                  <span className="text-slate-500">Trạng thái đơn:</span>
+                  <div className="font-bold text-amber-700">Chờ xác nhận</div>
                 </div>
                 <div>
-                  <span className="text-slate-500">HDV Bản Địa:</span>
-                  <div className="font-bold text-slate-800">{confirmedBooking.guideInfo.name}</div>
+                  <span className="text-slate-500">Phương thức ưu tiên:</span>
+                  <div className="font-bold text-slate-800">{({vnpay:'VNPAY-QR',momo:'MoMo',card:'Thẻ quốc tế',bank_transfer:'Chuyển khoản ngân hàng'})[confirmedBooking.paymentMethod]}</div>
                 </div>
               </div>
 
