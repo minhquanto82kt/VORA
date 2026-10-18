@@ -103,7 +103,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     }
     const { data, error } = await supabase
       .from('bookings')
-      .select('id,booking_code,user_id,tour_id,departure_date,adults,children,contact_name,contact_email,contact_phone,subtotal,booking_status,payment_status,created_at,tours(title,destination,duration),booking_travelers(full_name,nationality,passport_expiry)')
+      .select('id,booking_code,user_id,tour_id,departure_date,adults,children,contact_name,contact_email,contact_phone,subtotal,booking_status,payment_status,preferred_payment_method,created_at,tours(title,destination,duration),booking_travelers(full_name,nationality,passport_expiry)')
       .eq('user_id', user.id)
       .order('created_at', { ascending: false });
     if (error) {
