@@ -30,6 +30,7 @@ interface BookingContextType {
 type BookingRow = {
   id: string;
   booking_code: string;
+  preferred_payment_method?: Booking['paymentMethod'];
   tour_id: string;
   departure_date: string;
   adults: number;
@@ -77,7 +78,7 @@ function toBooking(row: BookingRow): Booking {
       isLead: index === 0,
     })),
     totalPrice: Number(row.subtotal),
-    paymentMethod: 'bank_transfer',
+    paymentMethod: row.preferred_payment_method || 'bank_transfer',
     paymentStatus: row.payment_status,
     bookingDate: row.created_at.slice(0, 10),
     driverInfo: { name: '', phone: '', licensePlate: '', pickupSign: '' },
