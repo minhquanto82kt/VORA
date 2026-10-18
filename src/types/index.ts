@@ -121,6 +121,7 @@ export interface Passenger {
 
 export interface Booking {
   id: string;
+  dbId?: string;
   tourId: string;
   tourTitle: string;
   destination: string;
@@ -131,7 +132,7 @@ export interface Booking {
   passengers: Passenger[];
   totalPrice: number;
   paymentMethod: 'vnpay' | 'momo' | 'card' | 'bank_transfer';
-  paymentStatus: 'paid' | 'pending';
+  paymentStatus: 'unpaid' | 'pending' | 'paid' | 'failed' | 'refunded' | 'partially_refunded';
   bookingDate: string;
   driverInfo: {
     name: string;
@@ -144,7 +145,7 @@ export interface Booking {
     phone: string;
     zalo: string;
   };
-  status: 'upcoming' | 'ongoing' | 'completed';
+  status: 'pending' | 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
   csatReviewed?: boolean;
 }
 
