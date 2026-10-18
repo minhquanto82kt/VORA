@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
           <div className="lg:col-span-5">
             <button onClick={() => navigate('tours')} className="inline-flex items-center gap-3 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">
-              <img src="/VORA-logo-OG.webp" alt="VORA Travel" className="block h-10 w-auto max-w-[180px] object-contain" />
+              <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-11 w-auto max-w-[190px] object-contain" />
             </button>
             <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">Khám phá tour, quản lý hồ sơ chuyến đi và chuẩn bị thông tin cần thiết trước ngày khởi hành — tập trung trong một giao diện.</p>
             <div className="mt-5 inline-flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 max-w-md">
