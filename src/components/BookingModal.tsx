@@ -189,7 +189,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const addonsTotal = addonOptions
     .filter((item) => addonCodes.includes(item.code))
     .reduce((sum, item) => sum + item.price * guestCount, 0);
-  const estimatedTotal = estimatedTotal + roomSupplement + addonsTotal;
+  const estimatedTotal = tour.pricePerPerson * guestCount + roomSupplement + addonsTotal;
 
   const handleDemoPayment = async () => {
     if (!confirmedBooking) return;
