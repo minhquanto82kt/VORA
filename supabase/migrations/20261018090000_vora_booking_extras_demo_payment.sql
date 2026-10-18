@@ -16,8 +16,8 @@ create or replace function public.create_vora_booking(
   p_special_requests text,
   p_payment_method text,
   p_travelers jsonb,
-  p_single_room_count integer default 0,
-  p_addons jsonb default '[]'::jsonb
+  p_single_room_count integer,
+  p_addons jsonb
 )
 returns public.bookings
 language plpgsql
