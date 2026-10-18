@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   PlaneTakeoff, Compass, FileText, PackageCheck, CalendarDays,
-  Headset, ArrowUpRight, ShieldCheck
+  Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles
 } from 'lucide-react';
 
 type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat';
@@ -16,52 +16,70 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const linkClass = 'group inline-flex items-center gap-2.5 text-sm text-slate-400 transition-colors hover:text-[#D8BD82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8BD82] rounded-sm';
+
   return (
-    <footer className="mt-16 bg-slate-950 text-slate-300">
-      <div className="h-1 bg-gradient-to-r from-[#0C1B2E] via-[#C4A35A] to-[#F0EDE5]" />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-10">
-          <div className="lg:col-span-5">
-            <button onClick={() => navigate('tours')} className="inline-flex items-center gap-3 text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]">
-              <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-20 w-auto max-w-[240px] object-contain mix-blend-multiply" />
+    <footer className="relative mt-20 overflow-hidden bg-[#0B1726] text-slate-300">
+      <div className="h-1 w-full bg-gradient-to-r from-[#0B1726] via-[#C4A35A] to-[#F0EDE5]" />
+      <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C4A35A]/[0.06] blur-3xl" />
+      <div className="relative mx-auto max-w-7xl px-5 pb-7 pt-12 sm:px-8 sm:pt-14 lg:px-10">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          <div className="lg:col-span-4">
+            <button
+              type="button"
+              onClick={() => navigate('tours')}
+              aria-label="Về đầu trang khám phá tour VORA"
+              className="group inline-flex items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8BD82]"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C4A35A]/40 bg-white/[0.04] text-[#D8BD82] transition-colors group-hover:bg-[#C4A35A]/10">
+                <PlaneTakeoff className="h-5 w-5" strokeWidth={1.7} />
+              </span>
+              <span className="block">
+                <span className="block text-2xl font-semibold tracking-[0.2em] text-white">VORA</span>
+                <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.24em] text-[#D8BD82]">Travel with confidence</span>
+              </span>
             </button>
-            <p className="mt-5 max-w-md text-sm leading-6 text-slate-400">Khám phá tour, quản lý hồ sơ chuyến đi và chuẩn bị thông tin cần thiết trước ngày khởi hành — tập trung trong một giao diện.</p>
-            <div className="mt-5 inline-flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-900/70 p-3.5 max-w-md">
-              <ShieldCheck className="w-5 h-5 text-[#C4A35A] shrink-0 mt-0.5" />
-              <div><p className="text-sm font-semibold text-white">Minh bạch thông tin</p><p className="text-xs leading-5 text-slate-400 mt-1">Vui lòng kiểm tra trạng thái đơn và xác nhận từ nhà cung cấp. Nội dung mô phỏng trong bản demo không thay thế vé hoặc xác nhận dịch vụ thực tế.</p></div>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">Lên kế hoạch chuyến đi, khám phá dịch vụ và chuẩn bị hành trang cần thiết — trong một trải nghiệm rõ ràng, dễ theo dõi.</p>
+            <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-4">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#D8BD82]" />
+              <div>
+                <p className="text-sm font-semibold text-slate-100">Đặt dịch vụ có thông tin rõ ràng</p>
+                <p className="mt-1 text-xs leading-5 text-slate-400">Kiểm tra giá, điều kiện và xác nhận của nhà cung cấp trước khi giao dịch. Các bước mô phỏng trên website không thay thế xác nhận dịch vụ thực tế.</p>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-4">Khám phá</h2>
-            <ul className="space-y-3">
-              <li><button onClick={() => navigate('tours')} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#C4A35A] transition-colors"><Compass className="w-4 h-4" />Khám phá tour</button></li>
-              <li><button onClick={() => navigate('guidebook')} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#C4A35A] transition-colors"><FileText className="w-4 h-4" />Cẩm nang du lịch</button></li>
-              <li><button onClick={() => navigate('timeline')} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#C4A35A] transition-colors"><CalendarDays className="w-4 h-4" />Lịch trình</button></li>
+          <div className="lg:col-span-2 lg:pl-3">
+            <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-white">Khám phá</h2>
+            <ul className="space-y-4">
+              <li><button type="button" onClick={() => navigate('tours')} className={linkClass}><Compass className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Khám phá tour</button></li>
+              <li><button type="button" onClick={() => navigate('guidebook')} className={linkClass}><FileText className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Cẩm nang du lịch</button></li>
+              <li><button type="button" onClick={() => navigate('timeline')} className={linkClass}><CalendarDays className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Lịch trình</button></li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-4">Chuyến đi</h2>
-            <ul className="space-y-3">
-              <li><button onClick={() => navigate('digital-package')} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#C4A35A] transition-colors"><PackageCheck className="w-4 h-4" />Đơn & hồ sơ</button></li>
-              <li><button onClick={() => navigate('csat')} className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-[#C4A35A] transition-colors"><Headset className="w-4 h-4" />Đánh giá dịch vụ</button></li>
+            <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-white">Quản lý chuyến đi</h2>
+            <ul className="space-y-4">
+              <li><button type="button" onClick={() => navigate('digital-package')} className={linkClass}><PackageCheck className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Đơn & hồ sơ</button></li>
+              <li><button type="button" onClick={() => navigate('csat')} className={linkClass}><Headset className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Đánh giá dịch vụ</button></li>
+              <li><button type="button" onClick={() => navigate('guidebook')} className={linkClass}><Sparkles className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Chuẩn bị khởi hành</button></li>
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
-            <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-white mb-4">Hỗ trợ & lưu ý</h2>
-            <p className="text-sm leading-6 text-slate-400">Trước khi đặt dịch vụ, hãy đọc kỹ giá, điều kiện áp dụng, chính sách đổi/hủy và các khoản phụ thu của từng tour.</p>
-            <button onClick={() => navigate('guidebook')} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#C4A35A] hover:text-white transition-colors">Mở cẩm nang chuẩn bị chuyến đi <ArrowUpRight className="w-4 h-4" /></button>
-            <p className="mt-4 text-xs leading-5 text-slate-500">Thông tin liên hệ chính thức sẽ được bổ sung sau khi được xác minh. Không sử dụng thông tin liên hệ minh họa cho giao dịch thực tế.</p>
+          <div className="lg:col-span-4">
+            <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-white">Trước khi bạn đặt</h2>
+            <p className="max-w-md text-sm leading-7 text-slate-400">Đọc kỹ lịch trình, dịch vụ bao gồm, khoản phụ thu và chính sách đổi hoặc hủy. Điều kiện có thể khác nhau tùy tour và nhà cung cấp.</p>
+            <button type="button" onClick={() => navigate('guidebook')} className="mt-5 inline-flex items-center gap-2 rounded-lg border border-[#C4A35A]/40 px-4 py-3 text-sm font-semibold text-[#D8BD82] transition-all hover:border-[#D8BD82] hover:bg-[#C4A35A]/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8BD82]">
+              Xem cẩm nang du lịch <ArrowUpRight className="h-4 w-4" />
+            </button>
+            <p className="mt-4 flex items-start gap-2 text-xs leading-5 text-slate-500"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />Thông tin liên hệ chính thức sẽ được cập nhật sau khi xác minh.</p>
           </div>
         </div>
 
-        <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} VORA. Bản quyền thuộc về chủ sở hữu tương ứng.</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span>Website dự án học thuật</span><span className="hidden sm:inline text-slate-700">•</span><span>Thông tin cần xác minh trước khi giao dịch thật</span>
-          </div>
+        <div className="flex flex-col gap-3 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} VORA. Dự án học thuật.</p>
+          <p className="max-w-2xl leading-5 sm:text-right">Nội dung mang tính tham khảo. Vui lòng xác minh thông tin và điều kiện dịch vụ với nhà cung cấp trước khi giao dịch thực tế.</p>
         </div>
       </div>
     </footer>
