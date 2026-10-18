@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Star, Sparkles, CheckCircle2, Gift, Send, ArrowRight, Heart } from 'lucide-react';
 import { Booking, CSATFeedback } from '../types';
 import { useBooking } from '../context/BookingContext';
-import { useAuth } from '../context/AuthContext';
 
 interface CSATModalProps {
   completedBookings: Booking[];
@@ -11,7 +10,6 @@ interface CSATModalProps {
 
 export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone }) => {
   const { submitCSAT } = useBooking();
-  const { user, updateProfile } = useAuth();
 
   const [selectedBookingId, setSelectedBookingId] = useState<string>(
     completedBookings[0]?.id || ''
@@ -26,8 +24,10 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
     guide: 5,
     immigration: 5
   });
-  const [comment, setComment] = useState('Chuyến đi rất tuyệt vời! Không phải mở nhiều tab săn vé, HDV nhiệt tình và cẩm nang tự khai báo nhập cảnh SGAC cực kỳ dễ hiểu!');
+  const [comment, setComment] = useState('Chia sẻ cảm nhận của bạn về chuyến đi.');
   const [isSubmitted, setIsSubmitted] = useState(currentBooking?.csatReviewed || false);
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!currentBooking) {
     return (
@@ -45,7 +45,7 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
     setRatings(prev => ({ ...prev, [category]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const feedback: CSATFeedback = {
       bookingId: currentBooking.id,
@@ -59,14 +59,15 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
       createdAt: new Date().toISOString()
     };
 
-    submitCSAT(feedback);
-    setIsSubmitted(true);
-
-    // Add reward points to user profile
-    if (user) {
-      updateProfile({
-        rewardPoints: (user.rewardPoints || 0) + 500
-      });
+    setSubmitError('');
+    setIsSubmitting(true);
+    try {
+      await submitCSAT(feedback);
+      setIsSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Không thể lưu đánh giá.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -111,15 +112,15 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
             </div>
             <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-amber-200">
               <div>
-                <div className="text-[10px] text-slate-400 font-bold uppercase">Mã Giảm Giá 500.000 ₫ Cho Chuyến Tiếp Theo</div>
-                <div className="text-sm font-black font-mono text-indigo-700">VORA-THANKYOU-500K</div>
+                <div className="text-[10px] text-slate-400 font-bold uppercase">Trạng thái đánh giá</div>
+                <div className="text-sm font-black text-indigo-700">Đã lưu vào hệ thống</div>
               </div>
-              <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">
-                +500 Điểm Thưởng
+              <span className="text-xs font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded">
+                Đã ghi nhận
               </span>
             </div>
             <p className="text-[11px] text-slate-500">
-              Mã voucher đã tự động lưu vào ví ưu đãi trong hồ sơ cá nhân của bạn.
+Cảm ơn bạn đã dành thời gian phản hồi. VORA dùng ý kiến này để cải thiện dịch vụ.
             </p>
           </div>
 
@@ -134,7 +135,9 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
           )}
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+        <div className="space-y-4">
+          {submitError && <p role="alert" className="text-sm text-rose-600">{submitError}</p>}
+          <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
           {/* Trip Selector if multiple */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div>
@@ -226,18 +229,20 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
           <div className="flex items-center justify-between pt-2">
             <div className="flex items-center gap-1.5 text-xs text-emerald-600 font-medium">
               <Gift className="w-4 h-4" />
-              <span>Gửi đánh giá nhận ngay Voucher 500K + 500 điểm thưởng!</span>
+              <span>Đánh giá của bạn sẽ được lưu vào hồ sơ booking.</span>
             </div>
 
             <button
               type="submit"
+              disabled={isSubmitting}
               className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors flex items-center gap-1.5"
             >
               <span>Gửi Đánh Giá CSAT</span>
               <Send className="w-3.5 h-3.5" />
             </button>
           </div>
-        </form>
+          </form>
+        </div>
       )}
     </div>
   );

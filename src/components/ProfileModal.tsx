@@ -26,20 +26,27 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
   
   // Register form state
   const [regFullName, setRegFullName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPhone, setRegPhone] = useState('');
-  const [regPassport, setRegPassport] = useState('');
-  const [regPassportExpiry, setRegPassportExpiry] = useState('');
 
   // Profile edit state
   const [editFullName, setEditFullName] = useState(user?.fullName || '');
   const [editPhone, setEditPhone] = useState(user?.phone || '');
-  const [editPassport, setEditPassport] = useState(user?.passportNumber || '');
-  const [editPassportExpiry, setEditPassportExpiry] = useState(user?.passportExpiry || '');
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  React.useEffect(() => {
+    if (user) {
+      setEditFullName(user.fullName);
+      setEditPhone(user.phone);
+    }
+  }, [user]);
 
   // New Companion state
   const [showAddCompanion, setShowAddCompanion] = useState(false);
@@ -50,16 +57,16 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({
-      fullName: editFullName,
-      phone: editPhone,
-      passportNumber: editPassport,
-      passportExpiry: editPassportExpiry
-    });
-    setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 2000);
+    setAuthError('');
+    try {
+      await updateProfile({ fullName: editFullName, phone: editPhone });
+      setSavedSuccess(true);
+      setTimeout(() => setSavedSuccess(false), 2000);
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Không thể lưu hồ sơ.');
+    }
   };
 
   const handleAddCompanionSubmit = (e: React.FormEvent) => {
@@ -78,19 +85,31 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
     setShowAddCompanion(false);
   };
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loginEmail) {
-      login(loginEmail);
+    setAuthError('');
+    setAuthBusy(true);
+    try {
+      await login(loginEmail, loginPassword);
       setActiveTab('profile');
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Đăng nhập thất bại.');
+    } finally {
+      setAuthBusy(false);
     }
   };
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (regFullName && regEmail && regPassport) {
-      register(regFullName, regEmail, regPhone, regPassport, regPassportExpiry);
+    setAuthError('');
+    setAuthBusy(true);
+    try {
+      await register(regFullName, regEmail, regPhone, regPassword);
       setActiveTab('profile');
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Đăng ký thất bại.');
+    } finally {
+      setAuthBusy(false);
     }
   };
 
@@ -109,7 +128,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               </h3>
               <p className="text-xs text-slate-500">
                 {isAuthenticated
-                  ? `Thành viên VORA · ${user?.rewardPoints || 0} Điểm thưởng`
+                  ? 'Tài khoản VORA đã xác thực'
                   : 'Lưu sẵn thông tin hộ chiếu để gom tour chỉ với 1 chạm'}
               </p>
             </div>
@@ -172,7 +191,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 <p className="text-xs text-slate-500">
                   {authMode === 'login'
                     ? 'Nhập email để truy cập hồ sơ du lịch số và các ưu đãi'
-                    : 'Tạo tài khoản để lưu thông tin hộ chiếu và nhận ngay 500 điểm thưởng!'}
+                    : 'Tạo tài khoản để quản lý thông tin liên hệ và yêu cầu đặt tour.'}
                 </p>
               </div>
 
@@ -192,7 +211,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     authMode === 'register' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
                   }`}
                 >
-                  Đăng Ký Mới (+500 Điểm)
+                  Đăng Ký Mới
                 </button>
               </div>
 
@@ -210,25 +229,14 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
                     />
                   </div>
-                  <button
-                    type="submit"
-                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs transition-colors"
-                  >
-                    Đăng Nhập Ngay
-                  </button>
-
-                  <div className="pt-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        login('tominhquan.kt@gmail.com', 'Tô Minh Quân');
-                        setActiveTab('profile');
-                      }}
-                      className="text-xs text-indigo-600 hover:underline font-semibold"
-                    >
-                      ⚡ Đăng nhập nhanh với tài khoản Demo (Tô Minh Quân)
-                    </button>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-1">Mật khẩu</label>
+                    <input type="password" required minLength={6} autoComplete="current-password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
                   </div>
+                  {authError && <p role="alert" className="text-rose-600 text-xs">{authError}</p>}
+                  <button type="submit" disabled={authBusy} className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs transition-colors disabled:opacity-60">
+                    {authBusy ? 'Đang xử lý…' : 'Đăng Nhập Ngay'}
+                  </button>
                 </form>
               ) : (
                 /* Registration Form */
@@ -268,35 +276,17 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       />
                     </div>
                   </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <label className="block text-slate-700 font-semibold mb-1">Số Hộ Chiếu *</label>
-                      <input
-                        type="text"
-                        required
-                        placeholder="VD: C8921472"
-                        value={regPassport}
-                        onChange={(e) => setRegPassport(e.target.value.toUpperCase())}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none uppercase"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-slate-700 font-semibold mb-1">Hạn Hộ Chiếu *</label>
-                      <input
-                        type="date"
-                        required
-                        value={regPassportExpiry}
-                        onChange={(e) => setRegPassportExpiry(e.target.value)}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
-                      />
-                    </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-1">Mật khẩu (ít nhất 6 ký tự) *</label>
+                    <input type="password" required minLength={6} autoComplete="new-password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
                   </div>
+                  {authError && <p role="alert" className="text-rose-600 text-xs">{authError}</p>}
                   <button
                     type="submit"
                     className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs transition-colors flex items-center justify-center gap-1.5"
                   >
                     <Sparkles className="w-4 h-4 text-amber-300" />
-                    <span>Hoàn Tất Đăng Ký & Nhận 500 Điểm</span>
+                    <span>{authBusy ? 'Đang tạo tài khoản…' : 'Tạo Tài Khoản VORA'}</span>
                   </button>
                 </form>
               )}
@@ -315,15 +305,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     <p className="text-slate-500 text-[11px]">Được quy đổi trực tiếp giảm giá khi book tour</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-lg font-black text-indigo-700 tabular-nums">{user.rewardPoints} Điểm</span>
-                </div>
+
               </div>
 
               {/* Profile Details Edit Form */}
               <form onSubmit={handleSaveProfile} className="space-y-4 text-xs">
                 <h4 className="font-bold text-slate-900 text-sm pb-1 border-b border-slate-100">
-                  Thông Tin Cá Nhân & Hộ Chiếu Đã Lưu
+                  Thông Tin Cá Nhân
                 </h4>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -364,26 +352,9 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-50 text-slate-500"
                     />
                   </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Số Hộ Chiếu Lưu Sẵn (Tự điền khi book)</label>
-                    <input
-                      type="text"
-                      value={editPassport}
-                      onChange={(e) => setEditPassport(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 uppercase"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Ngày Hết Hạn Hộ Chiếu</label>
-                    <input
-                      type="date"
-                      value={editPassportExpiry}
-                      onChange={(e) => setEditPassportExpiry(e.target.value)}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600"
-                    />
-                  </div>
                 </div>
 
+                {authError && <p role="alert" className="text-rose-600 text-xs">{authError}</p>}
                 <div className="flex items-center justify-between pt-3">
                   {savedSuccess ? (
                     <span className="text-emerald-600 font-bold flex items-center gap-1 text-xs">
