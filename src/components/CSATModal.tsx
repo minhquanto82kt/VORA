@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Star, Sparkles, CheckCircle2, Gift, Send, ArrowRight, Heart } from 'lucide-react';
 import { Booking, CSATFeedback } from '../types';
 import { useBooking } from '../context/BookingContext';
-import { useAuth } from '../context/AuthContext';
 
 interface CSATModalProps {
   completedBookings: Booking[];
@@ -11,7 +10,6 @@ interface CSATModalProps {
 
 export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone }) => {
   const { submitCSAT } = useBooking();
-  const { user, updateProfile } = useAuth();
 
   const [selectedBookingId, setSelectedBookingId] = useState<string>(
     completedBookings[0]?.id || ''
@@ -45,7 +43,10 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
     setRatings(prev => ({ ...prev, [category]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const feedback: CSATFeedback = {
       bookingId: currentBooking.id,
@@ -59,14 +60,15 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
       createdAt: new Date().toISOString()
     };
 
-    submitCSAT(feedback);
-    setIsSubmitted(true);
-
-    // Add reward points to user profile
-    if (user) {
-      updateProfile({
-        rewardPoints: (user.rewardPoints || 0) + 500
-      });
+    setSubmitError('');
+    setIsSubmitting(true);
+    try {
+      await submitCSAT(feedback);
+      setIsSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'Không thể lưu đánh giá.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -134,7 +136,8 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
           )}
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
+        {submitError && <p role="alert" className="text-sm text-rose-600">{submitError}</p>}
+      <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
           {/* Trip Selector if multiple */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
             <div>
