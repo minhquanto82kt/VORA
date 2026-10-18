@@ -62,12 +62,12 @@ function mapTourRow(row: TourRow): TourPackage {
     tagline: row.description || '',
     highlights: row.highlights || [],
     departureDates: [],
-    flight: (row.flight_info || {}) as TourPackage['flight'],
-    hotel: (row.hotel_info || {}) as TourPackage['hotel'],
-    transfer: (row.transfer_info || {}) as TourPackage['transfer'],
-    guide: (row.guide_info || {}) as TourPackage['guide'],
+    flight: (row.flight_info || {}) as unknown as TourPackage['flight'],
+    hotel: (row.hotel_info || {}) as unknown as TourPackage['hotel'],
+    transfer: (row.transfer_info || {}) as unknown as TourPackage['transfer'],
+    guide: (row.guide_info || {}) as unknown as TourPackage['guide'],
     itinerary: (row.itinerary || []) as TourPackage['itinerary'],
-    immigrationGuide: (row.immigration_guide || {}) as TourPackage['immigrationGuide'],
+    immigrationGuide: (row.immigration_guide || {}) as unknown as TourPackage['immigrationGuide'],
   };
 }
 
