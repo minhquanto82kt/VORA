@@ -41,6 +41,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   const [editPhone, setEditPhone] = useState(user?.phone || '');
   const [savedSuccess, setSavedSuccess] = useState(false);
 
+  React.useEffect(() => {
+    if (user) {
+      setEditFullName(user.fullName);
+      setEditPhone(user.phone);
+    }
+  }, [user]);
+
   // New Companion state
   const [showAddCompanion, setShowAddCompanion] = useState(false);
   const [compName, setCompName] = useState('');
