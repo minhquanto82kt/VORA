@@ -94,11 +94,11 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [activeBooking, setActiveBooking] = useState<Booking | null>(null);
 
-  const refreshBookings = useCallback(async () => {
+  const refreshBookings = useCallback(async (): Promise<Booking[]> => {
     if (!supabase || !user) {
       setBookings([]);
       setActiveBooking(null);
-      return;
+      return [];
     }
     const { data, error } = await supabase
       .from('bookings')
@@ -112,6 +112,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const mapped = ((data || []) as unknown as BookingRow[]).map(toBooking);
     setBookings(mapped);
     setActiveBooking((current) => current ? mapped.find((booking) => booking.id === current.id) || mapped[0] || null : mapped[0] || null);
+    return mapped;
   }, [user]);
 
   useEffect(() => {
@@ -141,13 +142,28 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
     });
     if (error) throw error;
     const created = toBooking(row as unknown as BookingRow);
-    await refreshBookings();
-    setActiveBooking(created);
-    return created;
+    const refreshed = await refreshBookings();
+    const saved = refreshed.find((booking) => booking.dbId === created.dbId || booking.id === created.id) || created;
+    setActiveBooking(saved);
+    return saved;
   };
 
-  const submitCSAT = async (_feedback: CSATFeedback) => {
-    throw new Error('Đánh giá CSAT sẽ được kết nối sau khi booking có trạng thái hoàn thành được xác nhận.');
+  const submitCSAT = async (feedback: CSATFeedback) => {
+    if (!supabase || !user) throw new Error('Vui lòng đăng nhập để gửi đánh giá.');
+    const booking = bookings.find((item) => item.id === feedback.bookingId);
+    if (!booking?.dbId || booking.status !== 'completed') throw new Error('Chỉ có thể đánh giá booking đã hoàn thành trong hệ thống.');
+    const serviceScore = Math.round((feedback.ratingFlight + feedback.ratingHotel + feedback.ratingGuide + feedback.ratingImmigrationGuide) / 4);
+    const { error } = await supabase.from('csat_reviews').insert({
+      user_id: user.id,
+      booking_id: booking.dbId,
+      overall_score: feedback.ratingOverall,
+      service_score: serviceScore,
+      support_score: feedback.ratingGuide,
+      value_score: feedback.ratingHotel,
+      comments: feedback.comment,
+    });
+    if (error) throw error;
+    setBookings((current) => current.map((item) => item.id === feedback.bookingId ? { ...item, csatReviewed: true } : item));
   };
 
   const cancelBooking = async (id: string) => {
