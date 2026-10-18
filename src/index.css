@@ -1,1 +1,44 @@
 @import "tailwindcss";
+
+/* VORA — Premium Travel design tokens */
+@theme {
+  --color-slate-50: #FAF9F6;
+  --color-slate-100: #F0EDE5;
+  --color-slate-200: #E4E0D7;
+  --color-slate-300: #D1CCC1;
+  --color-slate-400: #8A929B;
+  --color-slate-500: #6B7480;
+  --color-slate-600: #596574;
+  --color-slate-700: #354454;
+  --color-slate-800: #243546;
+  --color-slate-900: #1A2A3A;
+  --color-slate-950: #0C1B2E;
+
+  --color-indigo-50: #F4F1E8;
+  --color-indigo-100: #EAE1CA;
+  --color-indigo-200: #D8C69B;
+  --color-indigo-300: #C4A35A;
+  --color-indigo-400: #B38F43;
+  --color-indigo-500: #9F7D35;
+  --color-indigo-600: #0C1B2E;
+  --color-indigo-700: #10243A;
+  --color-indigo-800: #142C45;
+  --color-indigo-900: #1A2A3A;
+  --color-indigo-950: #081421;
+
+  --color-sky-200: #E8D8B4;
+  --color-sky-300: #C4A35A;
+  --color-sky-400: #C4A35A;
+  --color-sky-500: #B38F43;
+  --color-sky-600: #9F7D35;
+}
+
+/* Keep page canvas aligned with the warm, premium palette. */
+html {
+  background: #FAF9F6;
+}
+
+body {
+  color: #1A2A3A;
+  background: #FAF9F6;
+}
