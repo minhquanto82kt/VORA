@@ -75,7 +75,7 @@ const MainAppContent: React.FC = () => {
   const completedBookings = bookings.filter(b => b.status === 'completed');
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans text-slate-900">
+    <div className="min-h-screen bg-[#FAF9F6] flex flex-col font-sans text-[#1A2A3A]">
       {/* Top Bar Header adhering to 3-zone contract */}
       <Header
         currentTab={currentTab}
@@ -89,13 +89,13 @@ const MainAppContent: React.FC = () => {
         {currentTab === 'tours' && (
           <div>
             {/* Hero Section */}
-            <section className="relative overflow-hidden bg-white border-b border-slate-200">
+            <section className="relative overflow-hidden bg-[#FAF9F6] border-b border-[#E4E0D7]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                   {/* Left Column: Value Proposition & Anti-slop Typography */}
                   <div className="lg:col-span-7 space-y-6">
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-lg border border-indigo-100">
-                      <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#9F7D35] bg-[#F0EDE5] px-3 py-1.5 rounded-lg border border-[#EAE1CA]">
+                      <Sparkles className="w-3.5 h-3.5 text-[#9F7D35]" />
                       <span>Nền Tảng Du Lịch Quốc Tế Tự Túc Trọn Gói VORA</span>
                     </div>
 
@@ -129,7 +129,7 @@ const MainAppContent: React.FC = () => {
                     <div className="flex flex-wrap items-center gap-3 pt-2">
                       <a
                         href="#tour-collection"
-                        className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2"
+                        className="px-6 py-3 bg-[#0C1B2E] hover:bg-[#142C45] text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2"
                       >
                         <span>Khám Phá Các Gói Tour Quốc Tế</span>
                         <ArrowRight className="w-4 h-4" />
@@ -170,7 +170,7 @@ const MainAppContent: React.FC = () => {
             </section>
 
             {/* 6-Step Workflow Roadmap: Trực Quan 6 Bước */}
-            <section className="bg-slate-100/70 border-b border-slate-200 py-10">
+            <section className="bg-[#F0EDE5] border-b border-[#E4E0D7] py-10">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-8">
                   <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
