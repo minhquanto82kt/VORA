@@ -35,14 +35,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   const [regFullName, setRegFullName] = useState('');
   const [regEmail, setRegEmail] = useState('');
   const [regPhone, setRegPhone] = useState('');
-  const [regPassport, setRegPassport] = useState('');
-  const [regPassportExpiry, setRegPassportExpiry] = useState('');
 
   // Profile edit state
   const [editFullName, setEditFullName] = useState(user?.fullName || '');
   const [editPhone, setEditPhone] = useState(user?.phone || '');
-  const [editPassport, setEditPassport] = useState(user?.passportNumber || '');
-  const [editPassportExpiry, setEditPassportExpiry] = useState(user?.passportExpiry || '');
   const [savedSuccess, setSavedSuccess] = useState(false);
 
   // New Companion state
@@ -186,7 +182,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                 <p className="text-xs text-slate-500">
                   {authMode === 'login'
                     ? 'Nhập email để truy cập hồ sơ du lịch số và các ưu đãi'
-                    : 'Tạo tài khoản để lưu thông tin hộ chiếu và nhận ngay 500 điểm thưởng!'}
+                    : 'Tạo tài khoản để quản lý thông tin liên hệ và yêu cầu đặt tour.'}
                 </p>
               </div>
 
@@ -300,9 +296,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     <p className="text-slate-500 text-[11px]">Được quy đổi trực tiếp giảm giá khi book tour</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <span className="text-lg font-black text-indigo-700 tabular-nums">{user.rewardPoints} Điểm</span>
-                </div>
+
               </div>
 
               {/* Profile Details Edit Form */}
@@ -347,24 +341,6 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                       disabled
                       value={user.nationality}
                       className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-slate-50 text-slate-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Số Hộ Chiếu Lưu Sẵn (Tự điền khi book)</label>
-                    <input
-                      type="text"
-                      value={editPassport}
-                      onChange={(e) => setEditPassport(e.target.value.toUpperCase())}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 uppercase"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Ngày Hết Hạn Hộ Chiếu</label>
-                    <input
-                      type="date"
-                      value={editPassportExpiry}
-                      onChange={(e) => setEditPassportExpiry(e.target.value)}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600"
                     />
                   </div>
                 </div>
