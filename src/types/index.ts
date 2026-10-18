@@ -145,7 +145,7 @@ export interface Booking {
     phone: string;
     zalo: string;
   };
-  status: 'pending' | 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+  status: 'pending' | 'upcoming' | 'ongoing' | 'completed' | 'cancelled' | 'confirmed';
   csatReviewed?: boolean;
 }
 
