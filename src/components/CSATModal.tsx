@@ -24,8 +24,10 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
     guide: 5,
     immigration: 5
   });
-  const [comment, setComment] = useState('Chuyến đi rất tuyệt vời! Không phải mở nhiều tab săn vé, HDV nhiệt tình và cẩm nang tự khai báo nhập cảnh SGAC cực kỳ dễ hiểu!');
+  const [comment, setComment] = useState('Chia sẻ cảm nhận của bạn về chuyến đi.');
   const [isSubmitted, setIsSubmitted] = useState(currentBooking?.csatReviewed || false);
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!currentBooking) {
     return (
@@ -42,9 +44,6 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
   const handleRatingChange = (category: keyof typeof ratings, value: number) => {
     setRatings(prev => ({ ...prev, [category]: value }));
   };
-
-  const [submitError, setSubmitError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,10 +113,10 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
             <div className="flex items-center justify-between bg-white p-3 rounded-xl border border-amber-200">
               <div>
                 <div className="text-[10px] text-slate-400 font-bold uppercase">Mã Giảm Giá 500.000 ₫ Cho Chuyến Tiếp Theo</div>
-                <div className="text-sm font-black font-mono text-indigo-700">VORA-THANKYOU-500K</div>
+                <div className="text-sm font-black font-mono text-indigo-700">Cảm ơn bạn đã đánh giá</div>
               </div>
-              <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded">
-                +500 Điểm Thưởng
+              <span className="text-xs font-bold text-slate-600 bg-slate-50 px-2 py-1 rounded">
+                Đã ghi nhận
               </span>
             </div>
             <p className="text-[11px] text-slate-500">
