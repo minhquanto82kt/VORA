@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
               aria-label="Về trang khám phá tour VORA"
               className="flex items-center gap-3 text-left shrink-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
             >
-              <img src="/VORA-logo-OG.webp" alt="VORA Travel" className="block h-11 w-auto max-w-[180px] object-contain" />
+              <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-12 w-auto max-w-[200px] object-contain" />
             </button>
 
             <nav aria-label="Điều hướng chính" className="hidden lg:flex h-full items-center gap-1">
