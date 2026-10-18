@@ -75,6 +75,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [contactEmail, setContactEmail] = useState(user?.email || '');
   const [contactPhone, setContactPhone] = useState(user?.phone || '');
 
+  React.useEffect(() => {
+    if (user) {
+      setContactEmail((current) => current || user.email);
+      setContactPhone((current) => current || user.phone);
+    }
+  }, [user]);
+
   const updatePassenger = (index: number, field: keyof Passenger, value: any) => {
     setPassengers(prev => {
       const updated = [...prev];
