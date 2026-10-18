@@ -550,11 +550,11 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
                 <div>
                   <span className="text-slate-500">Thanh toán:</span>
-                  <div className="font-bold text-amber-700 text-sm">Chưa thanh toán</div>
+                  <div className={`font-bold text-sm ${confirmedBooking.paymentStatus === 'paid' ? 'text-emerald-700' : 'text-amber-700'}`}>{confirmedBooking.paymentStatus === 'paid' ? 'Đã thanh toán (demo)' : 'Chưa thanh toán'}</div>
                 </div>
                 <div>
                   <span className="text-slate-500">Trạng thái đơn:</span>
-                  <div className="font-bold text-amber-700">Chờ xác nhận</div>
+                  <div className={`font-bold ${confirmedBooking.status === 'cancelled' ? 'text-rose-700' : confirmedBooking.status === 'confirmed' ? 'text-indigo-700' : 'text-amber-700'}`}>{confirmedBooking.status === 'cancelled' ? 'Đã hủy' : confirmedBooking.status === 'confirmed' ? (confirmedBooking.paymentStatus === 'paid' ? 'Đã thanh toán' : 'Chờ thanh toán') : 'Chờ xác nhận'}</div>
                 </div>
                 <div>
                   <span className="text-slate-500">Phương thức ưu tiên:</span>
