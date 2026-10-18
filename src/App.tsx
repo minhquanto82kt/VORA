@@ -359,7 +359,7 @@ const MainAppContent: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <Footer />
+      <Footer onSelectTab={setCurrentTab} />
 
       {/* Step 1 Modal: Tour Detail All-In-One */}
       <TourDetailModal
