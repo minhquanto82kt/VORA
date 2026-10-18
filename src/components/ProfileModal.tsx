@@ -128,7 +128,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
               </h3>
               <p className="text-xs text-slate-500">
                 {isAuthenticated
-                  ? `Thành viên VORA · ${user?.rewardPoints || 0} Điểm thưởng`
+                  ? 'Tài khoản VORA đã xác thực'
                   : 'Lưu sẵn thông tin hộ chiếu để gom tour chỉ với 1 chạm'}
               </p>
             </div>
@@ -211,7 +211,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     authMode === 'register' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600'
                   }`}
                 >
-                  Đăng Ký Mới (+500 Điểm)
+                  Đăng Ký Mới
                 </button>
               </div>
 
