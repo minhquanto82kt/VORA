@@ -1,93 +1,126 @@
-# VORA — Quản trị tác nghiệp thương mại điện tử dịch vụ du lịch quốc tế
+# VORA — Nền tảng thương mại điện tử dịch vụ du lịch
 
-> Dự án học thuật xây dựng và phân tích mô hình quản trị tác nghiệp cho nền tảng thương mại điện tử dịch vụ du lịch quốc tế, lấy **VORA** làm trường hợp nghiên cứu.
+> Dự án học thuật về quản trị tác nghiệp thương mại điện tử, xây dựng website minh họa cho dịch vụ du lịch quốc tế dưới thương hiệu **VORA**.
 
-## 1. Tổng quan dự án
+## Tổng quan
 
-VORA được định hướng là nền tảng trực tuyến hỗ trợ khách hàng tìm hiểu, lựa chọn và đặt các dịch vụ du lịch quốc tế. Dự án tập trung vào cách tổ chức quy trình tác nghiệp xuyên suốt: từ tiếp nhận nhu cầu và tư vấn, đặt dịch vụ và thanh toán, phối hợp nhà cung cấp, bàn giao thông tin chuyến đi, hỗ trợ trong hành trình đến hậu mãi.
+VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt là người tự lên kế hoạch du lịch nước ngoài hoặc lần đầu đi quốc tế. Website định hướng hỗ trợ người dùng tìm hiểu dịch vụ, tham khảo lịch trình và chuẩn bị thông tin cần thiết trước chuyến đi.
 
-Repository này phục vụ việc phối hợp xây dựng website minh họa và phát triển nội dung tiểu luận môn Quản trị tác nghiệp thương mại điện tử. Các chức năng đang được mô tả trong tài liệu là phạm vi thiết kế dự kiến; chỉ xem là chức năng đã vận hành khi có triển khai và kiểm thử thực tế.
+Ý tưởng dịch vụ bao gồm tour, khách sạn, vé máy bay/phương tiện di chuyển, dịch vụ bổ sung và nội dung hướng dẫn thủ tục nhập cảnh/lưu trú. Đây là phạm vi định hướng của dự án; các tính năng hoặc tích hợp chỉ được xem là hoạt động thực tế khi đã được triển khai và kiểm thử trong mã nguồn.
 
-## 2. Mục tiêu
+## Mục tiêu dự án
 
-- Mô tả mô hình kinh doanh và bài toán tác nghiệp của VORA.
-- Áp dụng các khung phân tích quản trị tác nghiệp như **I-T-O (Đầu vào – Chuyển đổi – Đầu ra)** và **4Vs**.
-- Mô hình hóa quy trình dịch vụ bằng sơ đồ tổng thể/Swimlane.
-- Xác định các điểm kiểm soát, chỉ số đo lường hiệu quả (KPI) và rủi ro vận hành.
-- Thiết kế website minh họa để thể hiện cấu trúc thông tin và hành trình khách hàng.
-- Đối chiếu nội dung tiểu luận với các trang và chức năng được thể hiện trên website.
+- Xây dựng giao diện website thương mại điện tử dịch vụ du lịch rõ ràng, dễ sử dụng.
+- Minh họa hành trình khách hàng từ tìm hiểu dịch vụ đến đặt dịch vụ và theo dõi thông tin.
+- Vận dụng kiến thức quản trị tác nghiệp thương mại điện tử vào quy trình phục vụ khách hàng.
+- Phân tích quy trình, nguồn lực, chất lượng dịch vụ, rủi ro và các chỉ số đánh giá hiệu quả.
 
-## 3. Phạm vi nghiệp vụ dự kiến
+## Công nghệ
 
-Quy trình tác nghiệp được nghiên cứu theo các bước chính:
+| Thành phần | Công nghệ |
+|---|---|
+| Giao diện | React, TypeScript, Vite |
+| Kiểu dáng | Tailwind CSS, Sass/SCSS |
+| Biểu tượng | Lucide React |
+| Hiệu ứng giao diện | Motion |
+| Dữ liệu và dịch vụ backend | Supabase JS (khi được cấu hình) |
+| Công cụ AI | Google GenAI SDK (khi được cấu hình) |
+| Máy chủ phụ trợ | Express (theo cấu hình dự án) |
+| Quản lý mã nguồn | Git, GitHub |
+| Triển khai | Vercel |
 
-1. **Tiếp nhận nhu cầu và tư vấn trực tuyến:** khách hàng tìm hiểu điểm đến, tour và dịch vụ.
-2. **Đặt dịch vụ và thanh toán:** khách hàng cung cấp thông tin cần thiết và gửi yêu cầu đặt dịch vụ.
-3. **Điều phối nhà cung cấp:** phối hợp các dịch vụ thành phần như vận chuyển, lưu trú, hoạt động hoặc đối tác liên quan theo phạm vi tour.
-4. **Bàn giao sản phẩm số:** cung cấp xác nhận, lịch trình, voucher hoặc thông tin chuyến đi khi phù hợp.
-5. **Hỗ trợ trước chuyến đi:** hướng dẫn khách hàng chuẩn bị thông tin và giải đáp thắc mắc.
-6. **Hỗ trợ trong hành trình:** tiếp nhận yêu cầu phát sinh và điều phối xử lý.
-7. **Hậu mãi và đánh giá:** thu thập phản hồi, xử lý khiếu nại và đánh giá chất lượng dịch vụ.
-8. **Xử lý ngoại lệ:** xây dựng phương án cho các trường hợp như thay đổi lịch trình, nhà cung cấp không đáp ứng, thanh toán không thành công hoặc yêu cầu hỗ trợ khẩn cấp.
+## Nhóm chức năng định hướng
 
-Phạm vi trên là khung nghiệp vụ cho bài nghiên cứu; quy trình cụ thể cần được thống nhất trong tiểu luận và thể hiện nhất quán trên website.
+- **Khám phá dịch vụ:** giới thiệu dịch vụ du lịch, thông tin điểm đến và các lựa chọn phù hợp.
+- **Hỗ trợ quyết định:** cung cấp thông tin cần thiết để khách hàng so sánh và chuẩn bị chuyến đi.
+- **Đặt dịch vụ:** minh họa luồng đặt tour/dịch vụ và thu thập thông tin đặt chỗ.
+- **Thanh toán demo:** phục vụ trình diễn quy trình trong phạm vi bài tập; không mặc định là giao dịch tiền thật.
+- **Hỗ trợ trước chuyến đi:** nội dung hướng dẫn nhập cảnh/lưu trú bằng video hoặc infographic, checklist và lưu ý cần thiết.
+- **Hỗ trợ khách hàng:** định hướng xây dựng FAQ, chính sách dịch vụ, hỗ trợ sự cố và tiếp nhận đánh giá.
 
-## 4. Cấu trúc tiểu luận
+> Lưu ý: danh sách trên mô tả phạm vi và định hướng sản phẩm. Hãy kiểm tra trực tiếp website và mã nguồn để xác nhận trạng thái của từng tính năng; không nên hiểu mọi chức năng hoặc cổng thanh toán là đã hoạt động đầy đủ.
 
-- **Phần Mở đầu:** lý do chọn đề tài, mục tiêu, câu hỏi, đối tượng, phạm vi và phương pháp nghiên cứu.
-- **Chương 1 — Bối cảnh dự án VORA và bài toán tác nghiệp:** mô hình kinh doanh, vấn đề vận hành và giả định/phạm vi kiểm soát.
-- **Chương 2 — Cơ sở lý luận và khung phân tích:** quản trị tác nghiệp trong thương mại điện tử dịch vụ, I-T-O và 4Vs.
-- **Chương 3 — Thiết kế quy trình tác nghiệp:** sơ đồ Swimlane, các bước vận hành và xử lý ngoại lệ.
-- **Chương 4 — Đánh giá hiệu quả và quản trị rủi ro:** hệ thống KPI, rủi ro và biện pháp kiểm soát.
-- **Chương 5 — Kết luận và đề xuất triển khai:** kết luận nghiên cứu và lộ trình triển khai theo giai đoạn.
+## Cấu trúc và quy trình tác nghiệp
 
-## 5. Định hướng website
+Quy trình nghiệp vụ được nghiên cứu theo hành trình:
 
-Website được xây dựng như giao diện minh họa cho mô hình VORA. Các trang có thể bao gồm, tùy phạm vi cuối cùng của nhóm:
+1. Khách hàng tìm kiếm và xem thông tin dịch vụ.
+2. Khách hàng lựa chọn phương án và cung cấp thông tin cần thiết.
+3. Hệ thống ghi nhận yêu cầu đặt dịch vụ và hiển thị trạng thái phù hợp.
+4. Khách hàng nhận thông tin xác nhận theo phạm vi triển khai.
+5. Đơn vị cung cấp dịch vụ thực hiện việc phục vụ; khách hàng nhận hướng dẫn trước chuyến đi.
+6. Sau dịch vụ, khách hàng có thể gửi phản hồi để hỗ trợ cải tiến chất lượng.
 
-- Trang chủ và giới thiệu VORA.
-- Khám phá điểm đến/danh sách tour.
-- Chi tiết tour hoặc gói dịch vụ.
-- Đặt dịch vụ và xác nhận yêu cầu.
-- Thông tin đơn đặt dịch vụ hoặc hướng dẫn chuyến đi.
-- Các nội dung hỗ trợ khách hàng.
+Trong báo cáo học thuật, quy trình có thể được phân tích bằng mô hình đầu vào – quy trình – đầu ra (I–T–O), mô hình 4Vs, sơ đồ Swimlane, KPI và ma trận rủi ro.
 
-Không mặc định rằng thanh toán trực tuyến, xác nhận chỗ theo thời gian thực, tích hợp nhà cung cấp hoặc quản lý đơn hàng đã hoạt động thật. Chỉ mô tả các tích hợp này là đã triển khai nếu repository có mã nguồn tương ứng và đã được kiểm thử.
+## Cài đặt và chạy trên máy
 
-## 6. Công nghệ
+### Yêu cầu
 
-Công nghệ, framework, dịch vụ lưu trữ và cơ sở dữ liệu sẽ được cập nhật theo cấu hình thực tế của repository. Không nên ghi tên công nghệ hoặc dịch vụ là thành phần chính thức trước khi nhóm xác nhận và triển khai.
+- Node.js phiên bản tương thích với các dependency trong dự án.
+- npm.
+- Git.
 
-## 7. Phối hợp nhóm
+### Các bước
 
-Dự án có 9 thành viên, chia thành hai mảng phối hợp:
+```bash
+git clone https://github.com/minhquanto82kt/Quan-tri-tac-nghiep-tmdt.git
+cd Quan-tri-tac-nghiep-tmdt
+npm install
+npm run dev
+```
 
-- **Nội dung tiểu luận:** Mở đầu, Chương 1, Chương 2, Chương 3 (chia hai phần), Chương 4, Chương 5 và rà soát báo cáo.
-- **Website (3 người):** trưởng nhóm phụ trách định hướng UX/UI, trang chủ và tích hợp; hai thành viên phối hợp triển khai các trang khách hàng/chức năng và kiểm thử.
+Mở địa chỉ được Vite hiển thị trong terminal. Theo cấu hình hiện tại, máy chủ phát triển sử dụng cổng `3000`.
 
-Mỗi thành viên cần bàn giao bản thảo hoặc phần giao diện đúng hạn, ghi rõ nguồn tham khảo khi sử dụng tài liệu và phối hợp để thuật ngữ, quy trình trong báo cáo khớp với website.
+### Kiểm tra trước khi triển khai
 
-## 8. Trạng thái dự án
+```bash
+npm run lint
+npm run build
+```
 
-Repository hiện được dùng làm không gian lưu trữ dự án. Hãy cập nhật mục này khi có sản phẩm thực tế:
+- `npm run lint`: kiểm tra TypeScript bằng `tsc --noEmit`.
+- `npm run build`: tạo bản build production bằng Vite.
 
-- [ ] Chốt đề cương và phạm vi nghiệp vụ.
-- [ ] Hoàn thiện nội dung tiểu luận.
-- [ ] Chốt sitemap và wireframe website.
-- [ ] Xây dựng các trang giao diện.
-- [ ] Kiểm thử điều hướng, biểu mẫu và khả năng hiển thị trên thiết bị.
-- [ ] Đối chiếu website với báo cáo.
-- [ ] Hoàn thiện tài liệu và chuẩn bị trình bày.
+Nếu dự án cần biến môi trường cho Supabase, Google GenAI hoặc dịch vụ khác, hãy kiểm tra tên biến được đọc trong mã nguồn và cấu hình chúng trong file `.env.local` theo đúng yêu cầu. Không đưa khóa bí mật vào GitHub hoặc mã nguồn phía trình duyệt.
 
-## 9. Nguyên tắc tài liệu
+## Triển khai trên Vercel
 
-- Ưu tiên nguồn đáng tin cậy và ghi đầy đủ thông tin trích dẫn.
-- Phân biệt rõ giả định nghiên cứu, chức năng mô phỏng và chức năng đã triển khai.
-- Không đưa thông tin khách hàng, thông tin thanh toán hoặc thông tin cá nhân nhạy cảm vào repository.
-- Cập nhật README khi phạm vi, công nghệ hoặc trạng thái dự án thay đổi.
+1. Kết nối repository GitHub với dự án Vercel.
+2. Chọn nhánh `main` làm Production Branch.
+3. Kiểm tra Build Command là `npm run build` và Output Directory là `dist` nếu Vercel không tự nhận diện.
+4. Đảm bảo các biến môi trường cần thiết đã được cấu hình trong Vercel.
+5. Sau mỗi commit được đẩy lên `main`, kiểm tra deployment mới nhất, commit SHA, trạng thái build và log nếu thất bại.
+
+**Lưu ý về quyền triển khai:** nếu Vercel báo commit author không có quyền đóng góp hoặc deployment bị `Blocked`, việc cập nhật README không tự khắc phục được vấn đề quyền. Cần xử lý riêng tài khoản GitHub liên kết, quyền truy cập repository và giới hạn của gói Vercel đang sử dụng.
+
+## Bảo mật và dữ liệu
+
+- Không commit `.env`, access token, API key, mật khẩu hoặc dữ liệu khách hàng thật.
+- Chỉ sử dụng dữ liệu mẫu khi trình diễn chức năng demo.
+- Nếu kết nối Supabase, cần cấu hình Row Level Security (RLS) và chính sách quyền truy cập phù hợp.
+- Không tuyên bố thanh toán, đặt chỗ hoặc gửi email là giao dịch thực tế nếu chưa tích hợp và kiểm thử với nhà cung cấp.
+
+## Phạm vi học thuật
+
+Dự án phục vụ bài tập về quản trị tác nghiệp thương mại điện tử. Các nội dung phân tích có thể bao gồm:
+
+- Quy trình cung cấp dịch vụ và phối hợp giữa khách hàng, website, bộ phận hỗ trợ và nhà cung cấp.
+- Nguồn lực đầu vào, các bước xử lý và đầu ra của quy trình.
+- Chất lượng dịch vụ, thời gian phản hồi và trải nghiệm khách hàng.
+- KPI vận hành, rủi ro phát sinh và phương án kiểm soát.
+- Đề xuất cải tiến quy trình dựa trên dữ liệu được ghi nhận; không tự tạo số liệu thị trường hoặc kết quả kinh doanh.
+
+## Nhóm thực hiện
+
+Dự án được thực hiện theo nhóm **5 thành viên**. Phân công chi tiết, tên thành viên và phần việc nên được cập nhật theo nhiệm vụ thực tế của nhóm.
+
+## Thông tin repository
+
+- GitHub: https://github.com/minhquanto82kt/Quan-tri-tac-nghiep-tmdt
+- Nhánh triển khai chính: `main`
+- Nền tảng triển khai: Vercel
 
 ---
 
-**Tên dự án:** VORA  
-**Chủ đề:** Quản trị tác nghiệp thương mại điện tử dịch vụ du lịch quốc tế  
-**Mục đích:** Phục vụ tiểu luận học thuật và website minh họa quy trình tác nghiệp.
+**VORA — Lên kế hoạch rõ ràng hơn, sẵn sàng cho hành trình của bạn.**
