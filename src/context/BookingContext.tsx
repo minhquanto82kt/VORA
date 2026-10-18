@@ -55,9 +55,11 @@ function toBooking(row: BookingRow): Booking {
     ? 'completed'
     : row.booking_status === 'in_progress'
       ? 'ongoing'
-      : row.booking_status === 'cancelled' || row.booking_status === 'rejected'
-        ? 'cancelled'
-        : 'pending';
+      : row.booking_status === 'confirmed'
+        ? 'confirmed'
+        : row.booking_status === 'cancelled' || row.booking_status === 'rejected'
+          ? 'cancelled'
+          : 'pending';
   return {
     id: row.booking_code,
     dbId: row.id,
