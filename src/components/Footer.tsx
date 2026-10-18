@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  PlaneTakeoff, Compass, FileText, PackageCheck, CalendarDays,
+  Compass, FileText, PackageCheck, CalendarDays,
   Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles
 } from 'lucide-react';
 
@@ -25,21 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
       <div className="relative mx-auto max-w-7xl px-5 pb-7 pt-12 sm:px-8 sm:pt-14 lg:px-10">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <button
-              type="button"
-              onClick={() => navigate('tours')}
-              aria-label="Về đầu trang khám phá tour VORA"
-              className="group inline-flex items-center gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8BD82]"
-            >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#C4A35A]/40 bg-white/[0.04] text-[#D8BD82] transition-colors group-hover:bg-[#C4A35A]/10">
-                <PlaneTakeoff className="h-5 w-5" strokeWidth={1.7} />
-              </span>
-              <span className="block">
-                <span className="block text-2xl font-semibold tracking-[0.2em] text-white">VORA</span>
-                <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.24em] text-[#D8BD82]">Travel with confidence</span>
-              </span>
-            </button>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-400">Lên kế hoạch chuyến đi, khám phá dịch vụ và chuẩn bị hành trang cần thiết — trong một trải nghiệm rõ ràng, dễ theo dõi.</p>
+            <p className="max-w-sm text-sm leading-7 text-slate-400">Lên kế hoạch chuyến đi, khám phá dịch vụ và chuẩn bị hành trang cần thiết — trong một trải nghiệm rõ ràng, dễ theo dõi.</p>
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-4">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#D8BD82]" />
               <div>
