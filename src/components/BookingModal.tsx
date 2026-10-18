@@ -23,13 +23,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   onBookingSuccess
 }) => {
   const { user } = useAuth();
-  const { createBooking } = useBooking();
+  const { createBooking, simulatePayment } = useBooking();
 
   const [step, setStep] = useState<'passengers' | 'payment' | 'success'>('passengers');
-  const [paymentMethod, setPaymentMethod] = useState<'vnpay' | 'momo' | 'card' | 'bank_transfer'>('vnpay');
+  const [paymentMethod, setPaymentMethod] = useState<'vnpay' | 'momo' | 'card' | 'bank_transfer'>('bank_transfer');
+  const [singleRoomCount, setSingleRoomCount] = useState(0);
+  const [addonCodes, setAddonCodes] = useState<string[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
   const [confirmedBooking, setConfirmedBooking] = useState<Booking | null>(null);
   const [bookingError, setBookingError] = useState('');
+  const [isPaying, setIsPaying] = useState(false);
 
   // Initialize passengers array
   const [passengers, setPassengers] = useState<Passenger[]>(() => {
@@ -160,7 +163,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         departureDate,
         returnDate: returnDateStr,
         passengers,
-        totalPrice: tour.pricePerPerson * guestCount,
+        totalPrice: estimatedTotal,
+        singleRoomCount,
+        addonCodes,
         paymentMethod,
         paymentStatus: 'unpaid',
         contactEmail,
@@ -172,6 +177,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       setBookingError(error instanceof Error ? error.message : 'Không thể tạo yêu cầu đặt tour. Vui lòng thử lại.');
     } finally {
       setIsProcessing(false);
+    }
+  };
+
+  const addonOptions = [
+    { code: 'airport_transfer', label: 'Đưa đón sân bay nâng cao', price: 350000 },
+    { code: 'travel_insurance', label: 'Bảo hiểm du lịch', price: 150000 },
+    { code: 'hotel_upgrade', label: 'Nâng hạng khách sạn', price: 800000 },
+  ];
+  const roomSupplement = singleRoomCount * 1500000;
+  const addonsTotal = addonOptions
+    .filter((item) => addonCodes.includes(item.code))
+    .reduce((sum, item) => sum + item.price * guestCount, 0);
+  const estimatedTotal = estimatedTotal + roomSupplement + addonsTotal;
+
+  const handleDemoPayment = async () => {
+    if (!confirmedBooking) return;
+    setIsPaying(true);
+    setBookingError('');
+    try {
+      const paid = await simulatePayment(confirmedBooking.id);
+      setConfirmedBooking(paid);
+    } catch (error) {
+      setBookingError(error instanceof Error ? error.message : 'Không thể mô phỏng thanh toán.');
+    } finally {
+      setIsPaying(false);
     }
   };
 
@@ -215,7 +245,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   <strong className="text-slate-900">{guestCount} người</strong>
                 </div>
                 <div className="font-bold text-indigo-700 tabular-nums">
-                  {formatPrice(tour.pricePerPerson * guestCount)}
+                  {formatPrice(estimatedTotal)}
                 </div>
               </div>
 
@@ -316,6 +346,31 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 })}
               </div>
 
+              <div className="p-4 rounded-xl border border-slate-200 bg-white space-y-3 text-xs">
+                <div className="font-bold text-slate-900">Phụ thu và dịch vụ bổ sung</div>
+                <div>
+                  <label className="block text-slate-700 font-semibold mb-1">Số phòng đơn (phụ thu 1.500.000 ₫/phòng)</label>
+                  <select value={singleRoomCount} onChange={(e) => setSingleRoomCount(Math.min(guestCount, Number(e.target.value)))} className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white">
+                    {Array.from({ length: guestCount + 1 }, (_, i) => <option key={i} value={i}>{i} phòng đơn</option>)}
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  {addonOptions.map((item) => (
+                    <label key={item.code} className="flex items-center gap-2 p-2 rounded-lg border border-slate-100">
+                      <input type="checkbox" checked={addonCodes.includes(item.code)} onChange={(e) => setAddonCodes((current) => e.target.checked ? [...current, item.code] : current.filter((code) => code !== item.code))} />
+                      <span className="flex-1">{item.label} · {formatPrice(item.price)}/khách</span>
+                    </label>
+                  ))}
+                </div>
+                <div className="border-t pt-3 space-y-1">
+                  <div className="flex justify-between"><span>Tour ({guestCount} khách)</span><strong>{formatPrice(tour.pricePerPerson * guestCount)}</strong></div>
+                  <div className="flex justify-between"><span>Phụ thu phòng đơn</span><strong>{formatPrice(roomSupplement)}</strong></div>
+                  <div className="flex justify-between"><span>Dịch vụ bổ sung</span><strong>{formatPrice(addonsTotal)}</strong></div>
+                  <div className="flex justify-between text-sm text-indigo-700 pt-1"><strong>Tổng cộng dự kiến</strong><strong>{formatPrice(estimatedTotal)}</strong></div>
+                  <p className="text-[11px] text-slate-500">Giá demo: đưa đón 350.000 ₫/khách, bảo hiểm 150.000 ₫/khách, nâng hạng khách sạn 800.000 ₫/khách. Supabase sẽ tính lại tổng tiền.</p>
+                </div>
+              </div>
+
               {/* Contact info for booking */}
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-3 text-xs">
                 <div className="font-bold text-slate-900">Thông Tin Nhận E-Voucher & PNR Chuyến Bay</div>
@@ -371,7 +426,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                 <div className="flex justify-between font-bold text-sm text-slate-900 pb-2 border-b border-slate-200">
                   <span>Số tiền cần thanh toán:</span>
-                  <span className="text-indigo-600 tabular-nums">{formatPrice(tour.pricePerPerson * guestCount)}</span>
+                  <span className="text-indigo-600 tabular-nums">{formatPrice(estimatedTotal)}</span>
                 </div>
                 <div className="pt-2 text-slate-500">
                   Đây là yêu cầu đặt tour, chưa thu tiền. Nhân viên VORA sẽ kiểm tra chỗ và liên hệ xác nhận trước khi hướng dẫn thanh toán. Chưa tích hợp cổng thanh toán trực tuyến.
@@ -465,7 +520,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   ) : (
                     <>
                       <ShieldCheck className="w-4 h-4" />
-                      <span>Gửi yêu cầu đặt tour · {formatPrice(tour.pricePerPerson * guestCount)}</span>
+                      <span>Gửi yêu cầu đặt tour · {formatPrice(estimatedTotal)}</span>
                     </>
                   )}
                 </button>
@@ -507,6 +562,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
               </div>
 
+              {confirmedBooking.paymentStatus !== 'paid' && (
+                <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-left text-xs space-y-2">
+                  <p className="font-bold text-amber-900">Thanh toán mô phỏng cho bài demo</p>
+                  <p className="text-amber-800">Nút này chỉ lưu giao dịch thử nghiệm thành công vào Supabase. Không kết nối ngân hàng và không thu tiền thật.</p>
+                  <button type="button" disabled={isPaying} onClick={handleDemoPayment} className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold disabled:opacity-50">
+                    {isPaying ? 'Đang xử lý...' : 'Mô phỏng thanh toán thành công'}
+                  </button>
+                </div>
+              )}
+              {bookingError && <p role="alert" className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-3">{bookingError}</p>}
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
                 <button
                   onClick={() => onBookingSuccess(confirmedBooking)}
