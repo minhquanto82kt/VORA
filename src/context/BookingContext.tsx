@@ -164,14 +164,10 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       p_booking_code: bookingCode,
     });
     if (error) throw error;
-    await refreshBookings();
     const row = data as unknown as BookingRow;
-    const paidBooking = toBooking(row);
+    const paidBooking = { ...toBooking(row), paymentStatus: 'paid' as const };
     const refreshed = await refreshBookings();
-    const saved = refreshed.find((booking) => booking.id === bookingCode) || {
-      ...paidBooking,
-      paymentStatus: 'paid' as const,
-    };
+    const saved = refreshed.find((booking) => booking.id === bookingCode) || paidBooking;
     setActiveBooking(saved);
     return saved;
   };
