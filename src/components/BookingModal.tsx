@@ -150,7 +150,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     setBookingError('');
     try {
       const dep = new Date(`${departureDate}T12:00:00`);
-      const durationDays = Number(tour.duration.match(/(\\d+)\\s*Ngày/i)?.[1] || 1);
+      const durationDays = Number(tour.duration.match(/(\d+)\s*Ngày/i)?.[1] || 1);
       dep.setDate(dep.getDate() + Math.max(0, durationDays - 1));
       const returnDateStr = dep.toISOString().slice(0, 10);
       const newBooking = await createBooking({
