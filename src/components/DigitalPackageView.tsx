@@ -30,8 +30,69 @@ export const DigitalPackageView: React.FC<DigitalPackageViewProps> = ({
   if (!currentBooking) {
     return (
       <div className="max-w-4xl mx-auto p-12 text-center bg-white rounded-2xl border border-slate-200">
-        <h3 className="text-lg font-bold text-slate-800">Chưa có Hồ sơ du lịch số nào</h3>
-        <p className="text-xs text-slate-500 mt-1">Hãy đặt tour để hệ thống tự động đóng gói Digital Tour Package cho bạn!</p>
+        <h3 className="text-lg font-bold text-slate-800">Chưa có yêu cầu đặt tour nào</h3>
+        <p className="text-xs text-slate-500 mt-1">Sau khi đăng nhập và gửi yêu cầu đặt tour, trạng thái đơn sẽ xuất hiện tại đây.</p>
+      </div>
+    );
+  }
+
+  if (!currentBooking.pnrCode || !currentBooking.hotelVoucherCode) {
+    const statusLabel = currentBooking.status === 'cancelled'
+      ? 'Đã hủy'
+      : currentBooking.status === 'completed'
+        ? 'Đã hoàn thành'
+        : currentBooking.status === 'confirmed'
+          ? 'Đã xác nhận dịch vụ'
+          : 'Chờ VORA xác nhận';
+    const paymentLabel = currentBooking.paymentStatus === 'paid'
+      ? 'Đã thanh toán'
+      : currentBooking.paymentStatus === 'failed'
+        ? 'Thanh toán thất bại'
+        : currentBooking.paymentStatus === 'refunded' || currentBooking.paymentStatus === 'partially_refunded'
+          ? 'Đã hoàn tiền / hoàn tiền một phần'
+          : 'Chưa thanh toán';
+    return (
+      <div className="max-w-4xl mx-auto space-y-5">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8">
+          <div className="flex items-start gap-3">
+            <div className="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            <div className="flex-1">
+              <p className="text-xs font-bold text-indigo-600 uppercase tracking-wide">Yêu cầu đặt tour VORA</p>
+              <h1 className="text-2xl font-black text-slate-900 mt-1">{currentBooking.tourTitle}</h1>
+              <p className="text-sm text-slate-600 mt-2">Mã booking: <strong className="font-mono">{currentBooking.id}</strong></p>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6">
+            <div className="rounded-xl border border-slate-200 p-4">
+              <p className="text-xs text-slate-500">Khởi hành</p>
+              <p className="font-bold mt-1">{currentBooking.departureDate}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <p className="text-xs text-slate-500">Trạng thái đơn</p>
+              <p className="font-bold text-amber-700 mt-1">{statusLabel}</p>
+            </div>
+            <div className="rounded-xl border border-slate-200 p-4">
+              <p className="text-xs text-slate-500">Thanh toán</p>
+              <p className="font-bold mt-1">{paymentLabel}</p>
+            </div>
+          </div>
+          <div className="mt-5 rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm text-slate-600 leading-relaxed">
+            Yêu cầu đã được lưu. Mã PNR, voucher khách sạn và thông tin đón chỉ xuất hiện sau khi dịch vụ được xác nhận và chứng từ thật được cập nhật. Việc gửi yêu cầu này chưa thực hiện thanh toán.
+          </div>
+          {bookings.length > 1 && (
+            <div className="mt-5">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Chọn booking khác</label>
+              <select value={currentBooking.id} onChange={(e) => {
+                const selected = bookings.find((item) => item.id === e.target.value);
+                if (selected) onSelectBooking(selected);
+              }} className="w-full sm:w-auto text-xs px-3 py-2 bg-white border border-slate-300 rounded-lg">
+                {bookings.map((item) => <option key={item.id} value={item.id}>{item.id} — {item.tourTitle}</option>)}
+              </select>
+            </div>
+          )}
+        </div>
       </div>
     );
   }
