@@ -60,9 +60,9 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                   key={item.id}
                   onClick={() => navigate(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative h-full px-3 xl:px-3.5 flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:rounded-t-full after:transition-colors ${active ? 'text-indigo-700 after:bg-indigo-600' : 'text-slate-600 hover:text-slate-950 after:bg-transparent'}`}
+                  className={`relative h-full px-3 xl:px-3.5 flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:rounded-t-full after:transition-colors ${active ? 'text-slate-950 after:bg-[#C4A35A]' : 'text-slate-600 hover:text-slate-950 after:bg-transparent'}`}
                 >
-                  <item.icon className={`w-4 h-4 ${active ? 'text-indigo-600' : 'text-slate-400'}`} />
+                  <item.icon className={`w-4 h-4 ${active ? 'text-[#9F7D35]' : 'text-slate-400'}`} />
                   {item.label}
                 </button>;
               })}
@@ -71,10 +71,10 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={onOpenProfile}
-                className="hidden sm:flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 hover:border-indigo-200 hover:bg-indigo-50/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="hidden sm:flex items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2 hover:border-[#C4A35A] hover:bg-[#FAF9F6] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
                 title="Mở tài khoản và hồ sơ hành khách"
               >
-                <span className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center overflow-hidden ring-1 ring-indigo-100">
+                <span className="w-8 h-8 rounded-full bg-[#F0EDE5] text-slate-950 flex items-center justify-center overflow-hidden ring-1 ring-[#EAE1CA]">
                   {user?.avatar ? <img src={user.avatar} alt="" referrerPolicy="no-referrer" className="w-full h-full object-cover" /> : user?.fullName ? <span className="text-xs font-bold">{user.fullName.charAt(0).toUpperCase()}</span> : <UserRound className="w-4 h-4" />}
                 </span>
                 <span className="text-left max-w-28">
@@ -90,7 +90,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
                 aria-expanded={mobileMenuOpen}
-                className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -105,11 +105,11 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                   key={item.id}
                   onClick={() => navigate(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors ${active ? 'bg-indigo-50 text-indigo-700' : 'text-slate-700 hover:bg-slate-50'}`}
+                  className={`flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold transition-colors ${active ? 'bg-[#F0EDE5] text-slate-950' : 'text-slate-700 hover:bg-slate-50'}`}
                 >
-                  <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${active ? 'bg-white text-indigo-600' : 'bg-slate-100 text-slate-500'}`}><item.icon className="w-4 h-4" /></span>
+                  <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${active ? 'bg-white text-[#9F7D35]' : 'bg-slate-100 text-slate-500'}`}><item.icon className="w-4 h-4" /></span>
                   <span>{item.label}</span>
-                  {active && <span className="ml-auto text-[10px] uppercase tracking-wider">Đang xem</span>}
+                  {active && <span className="ml-auto text-[10px] uppercase tracking-wider text-[#9F7D35]">Đang xem</span>}
                 </button>;
               })}
               <button onClick={() => { setMobileMenuOpen(false); onOpenProfile(); }} className="sm:hidden flex items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50">
