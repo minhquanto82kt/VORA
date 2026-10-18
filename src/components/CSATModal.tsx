@@ -136,6 +136,7 @@ export const CSATModal: React.FC<CSATModalProps> = ({ completedBookings, onDone 
         </div>
       ) : (
         {submitError && <p role="alert" className="text-sm text-rose-600">{submitError}</p>}
+      {submitError && <p role="alert" className="text-sm text-rose-600">{submitError}</p>}
       <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6 shadow-xs">
           {/* Trip Selector if multiple */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
