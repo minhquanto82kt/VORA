@@ -112,7 +112,7 @@ const MainAppContent: React.FC = () => {
                       <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         <Plane className="w-4 h-4 text-indigo-600 mb-1" />
                         <span className="font-bold text-slate-900 block">Vé Bay Khứ Hồi</span>
-                        <span className="text-[11px] text-slate-500">23kg ký gửi · PNR tự động</span>
+                        <span className="text-[11px] text-slate-500">Thông tin vé sau khi xác nhận</span>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         <Building className="w-4 h-4 text-indigo-600 mb-1" />
@@ -200,15 +200,15 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '02',
-                      title: 'Chốt Đơn & Thanh Toán Nhanh',
-                      desc: 'Chọn ngày bay, điền hộ chiếu, thanh toán qua VNPay, MoMo, Visa. Xác nhận trong vài giây.',
-                      action: () => handleStartBooking(MOCK_TOURS[0]),
+                      title: 'Gửi yêu cầu đặt tour',
+                      desc: 'Chọn ngày khởi hành, nhập thông tin liên hệ và gửi yêu cầu. VORA kiểm tra dịch vụ rồi liên hệ xác nhận.',
+                      action: () => { if (catalogTours[0]) handleStartBooking(catalogTours[0]); },
                       actionLabel: 'Thử đặt vé'
                     },
                     {
                       step: '03',
                       title: 'Nhận Hồ Sơ Du Lịch Số',
-                      desc: 'Hệ thống tự động xuất mã PNR, voucher khách sạn, QR code và thông tin đón của HDV.',
+                      desc: 'Sau khi nhà cung cấp xác nhận, hồ sơ chuyến đi và chứng từ liên quan mới được cập nhật.',
                       action: () => setCurrentTab('digital-package'),
                       actionLabel: 'Xem Hồ sơ số'
                     },
