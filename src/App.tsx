@@ -104,7 +104,7 @@ const MainAppContent: React.FC = () => {
                     </h1>
 
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                      Bạn không cần phải mở hàng chục tab trình duyệt để săn vé máy bay hãng này, chọn khách sạn hãng kia, rồi loay hoay tìm xe đón hay người hướng dẫn. Mọi cấu phần gồm <strong>Vé máy bay</strong>, <strong>Khách sạn trung tâm</strong>, <strong>Xe riêng</strong>, <strong>HDV bản địa</strong> và <strong>Lịch trình chi tiết</strong> đã được VORA tích hợp sẵn gọn gàng.
+                      VORA giúp bạn khám phá tour quốc tế, xem thông tin hành trình và gửi yêu cầu đặt dịch vụ tại một nơi. Sau khi tiếp nhận, đội ngũ VORA sẽ kiểm tra khả năng cung ứng và xác nhận các dịch vụ trước khi phát hành chứng từ.
                     </p>
 
                     {/* 4 Feature Highlights */}
@@ -165,7 +165,7 @@ const MainAppContent: React.FC = () => {
                           <span>Hồ Sơ Du Lịch Số Tích Hợp Sẵn</span>
                         </div>
                         <p className="text-xs text-slate-200 mt-0.5">
-                          E-Voucher QR Code · Thông tin tài xế đón · Zalo kết nối HDV bản địa
+                          Theo dõi booking · Trạng thái thanh toán · Hướng dẫn trước chuyến đi
                         </p>
                       </div>
                     </div>
@@ -215,14 +215,14 @@ const MainAppContent: React.FC = () => {
                     {
                       step: '04',
                       title: 'Chủ Động Tự Khai Báo Thủ Tục',
-                      desc: 'Bảo mật 100% dữ liệu hộ chiếu với cẩm nang dịch chuẩn SGAC, Visit Japan Web, K-ETA.',
+                      desc: 'Tham khảo hướng dẫn nhập cảnh và kiểm tra nguồn chính thức trước khi khai báo.',
                       action: () => setCurrentTab('guidebook'),
                       actionLabel: 'Mở cẩm nang'
                     },
                     {
                       step: '05',
                       title: 'Xách Balo Lên & Đón Tại Sân Bay',
-                      desc: 'Hệ thống tự động đếm ngược, nhắc check-in T-24h và chuẩn bị biển đón tại sân bay đến.',
+                      desc: 'Xem lịch trình và thông tin hỗ trợ sau khi booking được xác nhận.',
                       action: () => setCurrentTab('timeline'),
                       actionLabel: 'Xem đếm ngược'
                     },
