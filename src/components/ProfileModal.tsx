@@ -57,14 +57,16 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSaveProfile = (e: React.FormEvent) => {
+  const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
-    updateProfile({
-      fullName: editFullName,
-      phone: editPhone,
-    });
-    setSavedSuccess(true);
-    setTimeout(() => setSavedSuccess(false), 2000);
+    setAuthError('');
+    try {
+      await updateProfile({ fullName: editFullName, phone: editPhone });
+      setSavedSuccess(true);
+      setTimeout(() => setSavedSuccess(false), 2000);
+    } catch (error) {
+      setAuthError(error instanceof Error ? error.message : 'Không thể lưu hồ sơ.');
+    }
   };
 
   const handleAddCompanionSubmit = (e: React.FormEvent) => {
@@ -352,6 +354,7 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                   </div>
                 </div>
 
+                {authError && <p role="alert" className="text-rose-600 text-xs">{authError}</p>}
                 <div className="flex items-center justify-between pt-3">
                   {savedSuccess ? (
                     <span className="text-emerald-600 font-bold flex items-center gap-1 text-xs">
