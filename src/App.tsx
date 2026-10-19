@@ -9,6 +9,7 @@ import { BookingModal } from './components/BookingModal';
 import { DigitalPackageView } from './components/DigitalPackageView';
 import { ImmigrationGuideView } from './components/ImmigrationGuideView';
 import { SmartTravelTimeline } from './components/SmartTravelTimeline';
+import { ItineraryPlanner } from './components/ItineraryPlanner';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
@@ -23,7 +24,7 @@ const MainAppContent: React.FC = () => {
   const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat'>('tours');
+  const [currentTab, setCurrentTab] = useState<'tours' | 'planner' | 'digital-package' | 'guidebook' | 'timeline' | 'csat'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
@@ -140,6 +141,13 @@ const MainAppContent: React.FC = () => {
                       >
                         <BookOpen className="w-4 h-4 text-emerald-600" />
                         <span>Xem Cẩm Nang Tự Khai Báo</span>
+                      </button>
+                      <button
+                        onClick={() => setCurrentTab('planner')}
+                        className="px-5 py-3 bg-[#F0EDE5] hover:bg-[#EAE1CA] text-slate-900 font-bold text-xs rounded-xl transition-colors flex items-center gap-2"
+                      >
+                        <Clock className="w-4 h-4 text-[#9F7D35]" />
+                        <span>Lập Lịch Trình Tự Túc</span>
                       </button>
                     </div>
                   </div>
@@ -308,7 +316,14 @@ const MainAppContent: React.FC = () => {
           </div>
         )}
 
-        {/* VIEW 2: DIGITAL TOUR PACKAGE (Step 3) */}
+        {/* VIEW 2: SELF-GUIDED ITINERARY PLANNER */}
+        {currentTab === 'planner' && (
+          <div className="px-4 py-8 sm:px-6 lg:px-8">
+            <ItineraryPlanner />
+          </div>
+        )}
+
+        {/* VIEW 3: DIGITAL TOUR PACKAGE (Step 3) */}
         {currentTab === 'digital-package' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
             <DigitalPackageView
@@ -324,14 +339,14 @@ const MainAppContent: React.FC = () => {
           </div>
         )}
 
-        {/* VIEW 3: IMMIGRATION GUIDEBOOK & LIVE CSKH (Step 4) */}
+        {/* VIEW 4: IMMIGRATION GUIDEBOOK & LIVE CSKH (Step 4) */}
         {currentTab === 'guidebook' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
             <ImmigrationGuideView initialTour={guideInitialTour} />
           </div>
         )}
 
-        {/* VIEW 4: SMART TIMELINE & AIRPORT PICKUP (Step 5) */}
+        {/* VIEW 5: SMART TIMELINE & AIRPORT PICKUP (Step 5) */}
         {currentTab === 'timeline' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
             <SmartTravelTimeline
@@ -342,7 +357,7 @@ const MainAppContent: React.FC = () => {
           </div>
         )}
 
-        {/* VIEW 5: CSAT REVIEWS & REWARD VOUCHER (Step 6) */}
+        {/* VIEW 6: CSAT REVIEWS & REWARD VOUCHER (Step 6) */}
         {currentTab === 'csat' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
             <CSATModal
