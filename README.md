@@ -36,7 +36,7 @@ VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt
 - **Hỗ trợ quyết định:** cung cấp thông tin cần thiết để khách hàng so sánh và chuẩn bị chuyến đi.
 - **Đặt dịch vụ:** minh họa luồng đặt tour/dịch vụ và thu thập thông tin đặt chỗ.
 - **Thanh toán demo:** phục vụ trình diễn quy trình trong phạm vi bài tập; không mặc định là giao dịch tiền thật.
-- **Hỗ trợ trước chuyến đi:** nội dung hướng dẫn nhập cảnh/lưu trú bằng video hoặc infographic, checklist và lưu ý cần thiết.
+- **Hỗ trợ trước chuyến đi:** cẩm nang khai báo nhập cảnh cho Trung Quốc, Nhật Bản và Hàn Quốc, cùng checklist và lưu ý cần thiết. Tài liệu tham khảo được lưu tại [`docs/arrival-procedures/README.md`](docs/arrival-procedures/README.md).
 - **Hỗ trợ khách hàng:** định hướng xây dựng FAQ, chính sách dịch vụ, hỗ trợ sự cố và tiếp nhận đánh giá.
 
 > Lưu ý: danh sách trên mô tả phạm vi và định hướng sản phẩm. Hãy kiểm tra trực tiếp website và mã nguồn để xác nhận trạng thái của từng tính năng; không nên hiểu mọi chức năng hoặc cổng thanh toán là đã hoạt động đầy đủ.
