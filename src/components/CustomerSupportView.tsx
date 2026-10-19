@@ -135,7 +135,7 @@ export const CustomerSupportView: React.FC = () => {
                 <select aria-label="Trạng thái yêu cầu" id={"support-status-" + request.id} defaultValue={request.status} className="rounded-lg border border-slate-200 px-3 py-2 text-sm"><option value="pending">Chờ tiếp nhận</option><option value="in_progress">Đang xử lý</option><option value="answered">Đã phản hồi</option><option value="closed">Đã đóng</option></select>
                 <textarea aria-label="Phản hồi khách hàng" id={"support-reply-" + request.id} defaultValue={request.staff_response || ""} rows={2} maxLength={2000} placeholder="Nhập phản hồi cho khách hàng..." className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
                 <button type="button" onClick={() => { const status = document.getElementById("support-status-" + request.id) as HTMLSelectElement | null; const reply = document.getElementById("support-reply-" + request.id) as HTMLTextAreaElement | null; if (status) void updateRequest(request.id, status.value as SupportRequest["status"], reply?.value || ""); }} className="rounded-lg bg-[#0C1B2E] px-3 py-2 text-sm font-bold text-white">Lưu xử lý</button>
-              </div>
+              </div>}
               <p className="mt-3 text-xs text-slate-400">Cập nhật lần cuối: {new Date(request.updated_at).toLocaleString('vi-VN')}</p>
             </article>;
           })}
