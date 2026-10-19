@@ -11,6 +11,7 @@ import { ImmigrationGuideView } from './components/ImmigrationGuideView';
 import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
+import { GuideServicesView } from './components/GuideServicesView';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
@@ -23,7 +24,7 @@ const MainAppContent: React.FC = () => {
   const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat'>('tours');
+  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
@@ -344,6 +345,13 @@ const MainAppContent: React.FC = () => {
               activeBookingId={activeBooking?.id}
               onOpenGuide={() => setCurrentTab('guidebook')}
             />
+          </div>
+        )}
+
+        {/* VIEW: OPTIONAL GUIDE SERVICES, SELF-GUIDED ITINERARY AND TRAVEL SUPPORT */}
+        {currentTab === 'guide-services' && (
+          <div className="px-4 py-8 sm:px-6 lg:px-8">
+            <GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />
           </div>
         )}
 
