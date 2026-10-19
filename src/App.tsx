@@ -12,6 +12,7 @@ import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
 import { GuideServicesView } from './components/GuideServicesView';
+import { CustomerSupportView } from './components/CustomerSupportView';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
@@ -24,7 +25,7 @@ const MainAppContent: React.FC = () => {
   const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services'>('tours');
+  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
@@ -354,6 +355,9 @@ const MainAppContent: React.FC = () => {
             <GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />
           </div>
         )}
+
+        {/* CUSTOMER SUPPORT: FAQ, SUBMIT REQUEST AND TRACK REQUEST STATUS */}
+        {currentTab === 'support' && <CustomerSupportView />}
 
         {/* VIEW 5: CSAT REVIEWS & REWARD VOUCHER (Step 6) */}
         {currentTab === 'csat' && (
