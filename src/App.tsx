@@ -192,6 +192,8 @@ const MainAppContent: React.FC = () => {
                   {[
                     {
                       step: '01',
+                      image: MOCK_TOURS[0]?.image || HERO_IMAGE,
+                      imageAlt: 'Điểm đến du lịch quốc tế',
                       title: 'Tìm Kiếm & "Gom" Mọi Thứ',
                       desc: 'Vé bay, khách sạn, xe riêng, HDV, SIM/eSIM du lịch và lịch trình được giới thiệu trong cùng trải nghiệm.',
                       action: () => {
@@ -202,6 +204,8 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '02',
+                      image: MOCK_TOURS[1]?.image || HERO_IMAGE,
+                      imageAlt: 'Khám phá và lựa chọn tour',
                       title: 'Gửi yêu cầu đặt tour',
                       desc: 'Chọn ngày khởi hành, nhập thông tin liên hệ và gửi yêu cầu. VORA kiểm tra dịch vụ rồi liên hệ xác nhận.',
                       action: () => { if (catalogTours[0]) handleStartBooking(catalogTours[0]); },
@@ -209,6 +213,8 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '03',
+                      image: MOCK_TOURS[2]?.image || HERO_IMAGE,
+                      imageAlt: 'Hành trình du lịch được chuẩn bị',
                       title: 'Nhận Hồ Sơ Du Lịch Số',
                       desc: 'Sau khi nhà cung cấp xác nhận, hồ sơ chuyến đi và chứng từ liên quan mới được cập nhật.',
                       action: () => setCurrentTab('digital-package'),
@@ -216,6 +222,8 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '04',
+                      image: HERO_IMAGE,
+                      imageAlt: 'Chuẩn bị hành trình trước khi khởi hành',
                       title: 'Chủ Động Tự Khai Báo Thủ Tục',
                       desc: 'Tham khảo hướng dẫn nhập cảnh và kiểm tra nguồn chính thức trước khi khai báo.',
                       action: () => setCurrentTab('guidebook'),
@@ -223,6 +231,8 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '05',
+                      image: MOCK_TOURS[0]?.image || HERO_IMAGE,
+                      imageAlt: 'Trải nghiệm tại điểm đến',
                       title: 'Xách Balo Lên & Đón Tại Sân Bay',
                       desc: 'Xem lịch trình và thông tin hỗ trợ sau khi booking được xác nhận.',
                       action: () => setCurrentTab('timeline'),
@@ -230,6 +240,8 @@ const MainAppContent: React.FC = () => {
                     },
                     {
                       step: '06',
+                      image: MOCK_TOURS[1]?.image || HERO_IMAGE,
+                      imageAlt: 'Kỷ niệm trong chuyến đi',
                       title: 'Khép Lại Chuyến Đi & Nhận Quà',
                       desc: 'Hỏi thăm và đánh giá độ hài lòng CSAT, tặng voucher 500K cho hành trình tiếp theo.',
                       action: () => setCurrentTab('csat'),
@@ -238,21 +250,35 @@ const MainAppContent: React.FC = () => {
                   ].map((s) => (
                     <div
                       key={s.step}
-                      className="p-5 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-all"
+                      className="group relative isolate min-h-[280px] overflow-hidden rounded-2xl border border-white/60 bg-[#0C1B2E] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                     >
-                      <div>
-                        <div className="text-xl font-black text-indigo-600 font-mono mb-2">{s.step}</div>
-                        <h3 className="text-sm font-bold text-slate-900 mb-1">{s.title}</h3>
-                        <p className="text-xs text-slate-500 leading-relaxed">{s.desc}</p>
-                      </div>
-                      <div className="pt-4 mt-3 border-t border-slate-100">
-                        <button
-                          onClick={s.action}
-                          className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 transition-colors"
-                        >
-                          <span>{s.actionLabel}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                      <img
+                        src={s.image}
+                        alt={s.imageAlt}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081421]/95 via-[#081421]/55 to-[#081421]/10" />
+                      <div className="flex h-full min-h-[280px] flex-col justify-between p-5 sm:p-6">
+                        <div className="flex items-start justify-between gap-3">
+                          <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Bước {s.step}</span>
+                          <span className="rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">VORA Journey</span>
+                        </div>
+                        <div className="pt-16">
+                          <div className="mb-2 font-mono text-3xl font-black text-white/90">{s.step}</div>
+                          <h3 className="mb-2 text-base font-extrabold leading-snug text-white">{s.title}</h3>
+                          <p className="text-sm leading-relaxed text-white/85">{s.desc}</p>
+                        </div>
+                        <div className="mt-5 border-t border-white/25 pt-4">
+                          <button
+                            onClick={s.action}
+                            className="inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-[#E8D8B4]"
+                          >
+                            <span>{s.actionLabel}</span>
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
