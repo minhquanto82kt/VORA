@@ -111,7 +111,7 @@ export const MOCK_TOURS: TourPackage[] = [
     },
     hotel: {
       name: 'Khách sạn tại Seoul (cần xác nhận trước khi đặt)',
-      stars: 4,
+      stars: 0,
       location: 'Seoul, Hàn Quốc; địa chỉ sẽ xác nhận trước khi đặt',
       roomType: 'Theo tình trạng cung ứng và báo giá được xác nhận',
       amenities: ['Tiện ích theo khách sạn được xác nhận'],
@@ -259,9 +259,9 @@ export const MOCK_TOURS: TourPackage[] = [
       location: 'Tokyo, Nhật Bản; địa chỉ sẽ xác nhận trước khi đặt',
       roomType: 'Theo tình trạng cung ứng và báo giá được xác nhận',
       amenities: ['Tiện ích theo khách sạn được xác nhận'],
-      checkInTime: '15:00',
+      checkInTime: 'Theo chính sách khách sạn được xác nhận',
       checkOutTime: 'Theo chính sách khách sạn được xác nhận',
-      breakfastIncluded: true
+      breakfastIncluded: false
     },
     transfer: {
       vehicleType: 'Phương tiện sẽ xác nhận theo lịch trình',
