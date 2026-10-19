@@ -7,6 +7,80 @@ export const HERO_IMAGE = heroImage;
 
 export const MOCK_TOURS: TourPackage[] = [
   {
+    id: 'tour-china-01',
+    slug: 'shanghai-city-culture-4n3d',
+    title: 'Tour Tự Túc Trung Quốc: Thượng Hải & Trải Nghiệm Văn Hóa',
+    destination: 'Trung Quốc',
+    duration: '4 Ngày 3 Đêm',
+    image: heroImage,
+    pricePerPerson: 16990000,
+    rating: 4.8,
+    reviewCount: 0,
+    tagline: 'Hành trình tham khảo kết hợp lưu trú, di chuyển và hướng dẫn chuẩn bị trước chuyến đi',
+    highlights: [
+      'Khám phá các điểm tham quan nổi bật tại Thượng Hải',
+      'Gợi ý lưu trú và phương tiện di chuyển nội thành',
+      'Checklist giấy tờ cần chuẩn bị trước chuyến đi',
+      'Hướng dẫn kiểm tra yêu cầu visa và nhập cảnh từ nguồn chính thức'
+    ],
+    departureDates: ['2026-11-20', '2026-12-04', '2026-12-18'],
+    flight: {
+      airline: 'Cần xác nhận theo ngày khởi hành',
+      flightNumberOutbound: 'Sẽ được xác nhận khi đặt dịch vụ',
+      flightNumberReturn: 'Sẽ được xác nhận khi đặt dịch vụ',
+      route: 'Việt Nam ⇄ Thượng Hải',
+      departureTime: 'Theo lịch bay được xác nhận',
+      arrivalTime: 'Theo lịch bay được xác nhận',
+      baggage: 'Theo điều kiện vé của hãng hàng không',
+      class: 'Phổ thông'
+    },
+    hotel: {
+      name: 'Khách sạn tại Thượng Hải (sẽ xác nhận trước khi đặt)',
+      stars: 4,
+      location: 'Thượng Hải, Trung Quốc',
+      roomType: 'Phòng tiêu chuẩn đôi / twin, tùy tình trạng',
+      amenities: ['Wi-Fi', 'Tiện ích cơ bản theo khách sạn được xác nhận'],
+      checkInTime: 'Theo chính sách khách sạn',
+      checkOutTime: 'Theo chính sách khách sạn',
+      breakfastIncluded: false
+    },
+    transfer: {
+      vehicleType: 'Phương tiện sẽ được xác nhận theo lịch trình',
+      pickupAirport: 'Sân bay tại Thượng Hải theo vé đã xác nhận',
+      dropoffHotel: 'Khách sạn đã xác nhận',
+      includedTrips: 'Cần xác nhận trong báo giá cuối cùng',
+      driverNote: 'Không coi thông tin tham khảo là xác nhận dịch vụ thực tế'
+    },
+    guide: {
+      name: 'Điều phối viên VORA',
+      languages: ['Tiếng Việt', 'Tiếng Trung (theo tình trạng cung ứng)'],
+      role: 'Hỗ trợ chuẩn bị hành trình và kiểm tra thông tin trước chuyến đi',
+      phone: 'Xác nhận khi dịch vụ được triển khai',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80',
+      experienceYears: 0
+    },
+    itinerary: [
+      { day: 1, title: 'Đến Thượng Hải và nhận phòng', highlights: ['Di chuyển về nơi lưu trú đã xác nhận', 'Kiểm tra thông tin hành trình'], meals: 'Tự túc hoặc theo gói được xác nhận', stay: 'Thượng Hải' },
+      { day: 2, title: 'Khám phá khu vực trung tâm Thượng Hải', highlights: ['Tham quan theo lịch trình được chốt trước chuyến đi', 'Kiểm tra giờ mở cửa và điều kiện vé'], meals: 'Tự túc hoặc theo gói được xác nhận', stay: 'Thượng Hải' },
+      { day: 3, title: 'Trải nghiệm văn hóa và ẩm thực địa phương', highlights: ['Chọn hoạt động phù hợp với thời gian và ngân sách', 'Xác nhận phương tiện di chuyển trước khi khởi hành'], meals: 'Tự túc hoặc theo gói được xác nhận', stay: 'Thượng Hải' },
+      { day: 4, title: 'Trả phòng và khởi hành về Việt Nam', highlights: ['Kiểm tra giờ bay và phương án ra sân bay', 'Lưu giữ xác nhận dịch vụ'], meals: 'Theo lịch trình thực tế', stay: 'Kết thúc hành trình' }
+    ],
+    immigrationGuide: {
+      country: 'Trung Quốc',
+      systemName: 'Hướng dẫn chuẩn bị visa và nhập cảnh Trung Quốc',
+      officialUrl: 'https://www.visaforchina.cn/',
+      requiredTimeframe: 'Kiểm tra yêu cầu theo quốc tịch, loại hộ chiếu và ngày đi; xác minh trực tiếp từ nguồn chính thức',
+      steps: [
+        { stepNumber: 1, title: 'Kiểm tra yêu cầu visa', description: 'Đối chiếu yêu cầu hiện hành theo loại hộ chiếu và mục đích chuyến đi.', vietnameseTranslation: 'Không sử dụng thông tin visa cũ để quyết định cho chuyến đi mới.', sampleValue: 'Kiểm tra tại cổng thông tin visa chính thức.', tip: 'Điều kiện có thể thay đổi; xác minh trước khi thanh toán dịch vụ.' },
+        { stepNumber: 2, title: 'Chuẩn bị hồ sơ', description: 'Chuẩn bị hộ chiếu, lịch trình và giấy tờ theo hướng dẫn chính thức áp dụng cho trường hợp của bạn.', vietnameseTranslation: 'Danh sách giấy tờ cần căn cứ theo hướng dẫn hiện hành.', sampleValue: 'Dùng đúng thông tin trên hộ chiếu và hồ sơ đặt dịch vụ.', tip: 'Không gửi dữ liệu hộ chiếu qua kênh không cần thiết.' },
+        { stepNumber: 3, title: 'Xác nhận thông tin chuyến đi', description: 'Đối chiếu vé, nơi lưu trú và lịch trình trước ngày khởi hành.', vietnameseTranslation: 'Dữ liệu đặt dịch vụ phải khớp với hồ sơ cá nhân.', sampleValue: 'Lưu bản sao xác nhận vé và nơi lưu trú.', tip: 'Chỉ dùng booking đã được nhà cung cấp xác nhận.' },
+        { stepNumber: 4, title: 'Kiểm tra hướng dẫn mới nhất', description: 'Đọc thông báo từ cơ quan có thẩm quyền trước khi đi.', vietnameseTranslation: 'Cẩm nang VORA không thay thế quyết định của cơ quan xuất nhập cảnh.', sampleValue: 'Kiểm tra lại gần ngày khởi hành.', tip: 'Nếu không chắc, liên hệ cơ quan hoặc đơn vị tư vấn được cấp phép.' }
+      ],
+      requiredDocuments: ['Hộ chiếu còn hiệu lực theo yêu cầu áp dụng', 'Visa hoặc giấy tờ nhập cảnh phù hợp nếu được yêu cầu', 'Xác nhận vé và nơi lưu trú', 'Các giấy tờ bổ sung theo hướng dẫn chính thức'],
+      faq: [{ question: 'Tôi cần visa Trung Quốc không?', answer: 'Điều này phụ thuộc vào quốc tịch, loại hộ chiếu, mục đích và thời gian lưu trú. Hãy xác minh tại nguồn chính thức trước khi đặt.' }]
+    }
+  },
+  {
     id: 'tour-korea-02',
     slug: 'seoul-nami-hanok-5n4d',
     title: 'Tour Tự Túc Hàn Quốc: Seoul & Đảo Nami, Làng Cổ Hanok',
