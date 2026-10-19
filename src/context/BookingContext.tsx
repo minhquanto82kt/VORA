@@ -144,7 +144,7 @@ export const BookingProvider: React.FC<{ children: React.ReactNode }> = ({ child
       p_travelers: data.passengers.map((passenger) => ({
         full_name: passenger.fullName.trim(),
         nationality: passenger.nationality || 'Chưa cung cấp',
-        passport_expiry: passenger.passportExpiry || null,
+        passport_expiry: null, // Passport details are not required to book or pay.
         traveler_type: 'adult',
       })),
     });
