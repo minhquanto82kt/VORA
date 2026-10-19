@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   X, ShieldCheck, CheckCircle2, UserCheck, CreditCard, QrCode,
-  AlertCircle, ArrowRight, Sparkles, Plane, Building
+  ArrowRight, Sparkles, Plane, Building
 } from 'lucide-react';
 import { TourPackage, Passenger, Booking } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -124,14 +124,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     });
   };
 
-  // Validation
-  const checkPassportValidity = (expiryDate: string) => {
-    if (!expiryDate) return true;
-    const expiry = new Date(expiryDate);
-    const dep = new Date(departureDate);
-    const diffMonths = (expiry.getTime() - dep.getTime()) / (1000 * 60 * 60 * 24 * 30);
-    return diffMonths >= 6;
-  };
+  // Passport details are not required for booking or payment.
 
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();
@@ -277,8 +270,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               {/* Passenger cards */}
               <div className="space-y-5">
                 {passengers.map((p, idx) => {
-                  const isPassportValid = checkPassportValidity(p.passportExpiry);
-
                   return (
                     <div key={idx} className="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
                       <div className="flex items-center justify-between text-xs font-bold text-slate-800 pb-2 border-b border-slate-100">
