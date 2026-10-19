@@ -29,6 +29,7 @@ function toProfile(user: User, profile?: { full_name?: string | null; phone?: st
     avatar: profile?.avatar_url || undefined,
     rewardPoints: 0,
     companions: [],
+    role: typeof user.app_metadata?.role === 'string' ? user.app_metadata.role : undefined,
   };
 }
 
