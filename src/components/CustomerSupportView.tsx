@@ -12,6 +12,11 @@ type SupportRequest = {
   status: 'pending' | 'in_progress' | 'answered' | 'closed';
   created_at: string;
   updated_at: string;
+  user_id?: string;
+  contact_name?: string;
+  contact_email?: string;
+  contact_phone?: string;
+  staff_response?: string | null;
 };
 
 const FAQS = [
@@ -40,6 +45,7 @@ const TYPE_LABELS: Record<string, string> = {
 
 export const CustomerSupportView: React.FC = () => {
   const { user } = useAuth();
+  const isStaff = user?.role === 'staff' || user?.role === 'admin';
   const [requests, setRequests] = useState<SupportRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -53,11 +59,9 @@ export const CustomerSupportView: React.FC = () => {
     setLoading(true);
     setError('');
     try {
-      const { data, error: queryError } = await supabase
-        .from('travel_support_requests')
-        .select('id,destination,request_type,request_details,status,created_at,updated_at')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false });
+      let query = supabase.from('travel_support_requests').select('id,user_id,contact_name,contact_email,contact_phone,destination,request_type,request_details,status,staff_response,created_at,updated_at');
+      if (!isStaff) query = query.eq('user_id', user.id);
+      const { data, error: queryError } = await query.order('created_at', { ascending: false });
       if (queryError) throw queryError;
       setRequests((data || []) as SupportRequest[]);
     } catch (err) {
@@ -65,9 +69,22 @@ export const CustomerSupportView: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [user, isStaff]);
 
   useEffect(() => { void loadRequests(); }, [loadRequests]);
+
+  const updateRequest = async (requestId: string, status: SupportRequest['status'], staffResponse: string) => {
+    if (!supabase || !isSupabaseConfigured || !isStaff) return;
+    setError('');
+    try {
+      const { error: updateError } = await supabase.from('travel_support_requests')
+        .update({ status, staff_response: staffResponse.trim() || null }).eq('id', requestId);
+      if (updateError) throw updateError;
+      await loadRequests();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Không cập nhật được yêu cầu. Kiểm tra quyền staff/admin và migration Supabase.');
+    }
+  };
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
@@ -100,7 +117,7 @@ export const CustomerSupportView: React.FC = () => {
 
       <section className="rounded-2xl border border-[#E4E0D7] bg-white p-5 shadow-sm sm:p-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div><h2 className="text-xl font-black text-slate-900">Yêu cầu của tôi</h2><p className="mt-1 text-sm text-slate-500">Chỉ hiển thị yêu cầu thuộc tài khoản đang đăng nhập.</p></div>
+          <div><h2 className="text-xl font-black text-slate-900">{isStaff ? "Hàng đợi xử lý CSKH" : "Yêu cầu của tôi"}</h2><p className="mt-1 text-sm text-slate-500">{isStaff ? "Hàng đợi nhân viên; quyền truy cập được kiểm soát bằng Supabase app_metadata." : "Chỉ hiển thị yêu cầu thuộc tài khoản đang đăng nhập."}</p></div>
           <button type="button" onClick={() => void loadRequests()} disabled={loading || !user} className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"><RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} /> Làm mới</button>
         </div>
         {!user && <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><AlertCircle className="mr-2 inline h-4 w-4" />Đăng nhập để xem các yêu cầu đã gửi. Yêu cầu demo được lưu trên thiết bị sẽ không xuất hiện trong danh sách trực tuyến.</div>}
@@ -111,8 +128,14 @@ export const CustomerSupportView: React.FC = () => {
           {requests.map((request) => {
             const status = STATUS[request.status] || STATUS.pending;
             return <article key={request.id} className="rounded-xl border border-slate-200 p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-bold text-slate-900">{TYPE_LABELS[request.request_type] || request.request_type} · {request.destination}</p><p className="mt-1 text-xs text-slate-500">Mã: {request.id.slice(0, 8).toUpperCase()} · Gửi ngày {new Date(request.created_at).toLocaleDateString('vi-VN')}</p></div><span className={`rounded-full border px-3 py-1 text-xs font-bold ${status.className}`}>{status.label}</span></div>
+              <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="font-bold text-slate-900">{TYPE_LABELS[request.request_type] || request.request_type} · {request.destination}</p><p className="mt-1 text-xs text-slate-500">Mã: {request.id.slice(0, 8).toUpperCase()} · Gửi ngày {new Date(request.created_at).toLocaleDateString('vi-VN')}</p>{isStaff && <p className="mt-1 text-xs text-slate-500">Khách: {request.contact_name} · {request.contact_email} · {request.contact_phone}</p>}</div><span className={`rounded-full border px-3 py-1 text-xs font-bold ${status.className}`}>{status.label}</span></div>
               <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">{request.request_details}</p>
+              {request.staff_response && <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900"><strong>Phản hồi VORA:</strong> {request.staff_response}</p>}
+              {isStaff && <div className="mt-4 grid gap-2 sm:grid-cols-[180px_1fr_auto]">
+                <select aria-label="Trạng thái yêu cầu" id={"support-status-" + request.id} defaultValue={request.status} className="rounded-lg border border-slate-200 px-3 py-2 text-sm"><option value="pending">Chờ tiếp nhận</option><option value="in_progress">Đang xử lý</option><option value="answered">Đã phản hồi</option><option value="closed">Đã đóng</option></select>
+                <textarea aria-label="Phản hồi khách hàng" id={"support-reply-" + request.id} defaultValue={request.staff_response || ""} rows={2} maxLength={2000} placeholder="Nhập phản hồi cho khách hàng..." className="rounded-lg border border-slate-200 px-3 py-2 text-sm" />
+                <button type="button" onClick={() => { const status = document.getElementById("support-status-" + request.id) as HTMLSelectElement | null; const reply = document.getElementById("support-reply-" + request.id) as HTMLTextAreaElement | null; if (status) void updateRequest(request.id, status.value as SupportRequest["status"], reply?.value || ""); }} className="rounded-lg bg-[#0C1B2E] px-3 py-2 text-sm font-bold text-white">Lưu xử lý</button>
+              </div>
               <p className="mt-3 text-xs text-slate-400">Cập nhật lần cuối: {new Date(request.updated_at).toLocaleString('vi-VN')}</p>
             </article>;
           })}
