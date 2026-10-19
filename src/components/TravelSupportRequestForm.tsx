@@ -7,6 +7,7 @@ import type { Booking } from '../types';
 interface TravelSupportRequestFormProps {
   initialDestination?: string;
   relatedBooking?: Booking | null;
+  onSubmitted?: () => void;
 }
 
 interface SupportDraft {
@@ -31,6 +32,7 @@ const REQUEST_TYPES = [
 export const TravelSupportRequestForm: React.FC<TravelSupportRequestFormProps> = ({
   initialDestination = 'Singapore',
   relatedBooking = null,
+  onSubmitted,
 }) => {
   const { user } = useAuth();
   const [draft, setDraft] = useState<SupportDraft>({
@@ -86,6 +88,7 @@ export const TravelSupportRequestForm: React.FC<TravelSupportRequestFormProps> =
         });
         if (error) throw error;
         setSuccessMessage('Đã gửi yêu cầu lên hệ thống VORA. Yêu cầu đang chờ đội ngũ phụ trách phản hồi.');
+        onSubmitted?.();
       } else {
         const oldRequests = (() => {
           try {
