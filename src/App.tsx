@@ -259,7 +259,8 @@ const MainAppContent: React.FC = () => {
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081421]/95 via-[#081421]/55 to-[#081421]/10" />
+                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-white via-white/75 to-transparent" />
+                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081421]/45 via-transparent to-transparent" />
                       <div className="flex h-full min-h-[280px] flex-col justify-between p-5 sm:p-6">
                         <div className="flex items-start justify-between gap-3">
                           <span className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Bước {s.step}</span>
