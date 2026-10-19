@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import {
   UserRound, Compass, FileText, PlaneTakeoff, Menu, X, ChevronDown,
-  Headset, CalendarDays, PackageCheck
+  Headset, CalendarDays, PackageCheck, MapPin
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat';
+type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services';
 
 interface HeaderProps {
   currentTab: AppTab;
@@ -16,6 +16,7 @@ interface HeaderProps {
 const navItems: { id: AppTab; label: string; shortLabel: string; icon: React.ElementType }[] = [
   { id: 'tours', label: 'Khám phá tour', shortLabel: 'Tour', icon: Compass },
   { id: 'digital-package', label: 'Đơn & hồ sơ chuyến đi', shortLabel: 'Đơn hàng', icon: PackageCheck },
+  { id: 'guide-services', label: 'HDV & hỗ trợ tự túc', shortLabel: 'HDV & hỗ trợ', icon: MapPin },
   { id: 'guidebook', label: 'Cẩm nang du lịch', shortLabel: 'Cẩm nang', icon: FileText },
   { id: 'timeline', label: 'Lịch trình', shortLabel: 'Lịch trình', icon: CalendarDays },
   { id: 'csat', label: 'Đánh giá dịch vụ', shortLabel: 'Đánh giá', icon: Headset },

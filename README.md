@@ -36,7 +36,7 @@ VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt
 - **Hỗ trợ quyết định:** cung cấp thông tin cần thiết để khách hàng so sánh và chuẩn bị chuyến đi.
 - **Đặt dịch vụ:** minh họa luồng đặt tour/dịch vụ và thu thập thông tin đặt chỗ.
 - **Thanh toán demo:** phục vụ trình diễn quy trình trong phạm vi bài tập; không mặc định là giao dịch tiền thật.
-- **Hỗ trợ trước chuyến đi:** cẩm nang khai báo nhập cảnh cho Trung Quốc, Nhật Bản và Hàn Quốc, cùng checklist và lưu ý cần thiết. Tài liệu tham khảo được lưu tại [`docs/arrival-procedures/README.md`](docs/arrival-procedures/README.md).
+- **Hỗ trợ trước chuyến đi:** nội dung hướng dẫn nhập cảnh/lưu trú bằng video hoặc infographic, checklist và lưu ý cần thiết.
 - **Hỗ trợ khách hàng:** định hướng xây dựng FAQ, chính sách dịch vụ, hỗ trợ sự cố và tiếp nhận đánh giá.
 
 > Lưu ý: danh sách trên mô tả phạm vi và định hướng sản phẩm. Hãy kiểm tra trực tiếp website và mã nguồn để xác nhận trạng thái của từng tính năng; không nên hiểu mọi chức năng hoặc cổng thanh toán là đã hoạt động đầy đủ.
@@ -125,3 +125,16 @@ Dự án được thực hiện theo nhóm **5 thành viên**. Phân công chi t
 ---
 
 **VORA — Lên kế hoạch rõ ràng hơn, sẵn sàng cho hành trình của bạn.**
+
+
+## Module HDV và hỗ trợ du lịch tự túc
+
+- Tìm hồ sơ hướng dẫn viên theo điểm đến, ngôn ngữ, khu vực và mức giá mẫu; gửi yêu cầu theo giờ hoặc theo ngày.
+- Tạo, chỉnh sửa, thêm/xóa hoạt động trong lịch trình tự túc; lưu lịch trình trong trình duyệt.
+- Cẩm nang thực tế về giao thông, SIM/eSIM, lưu trú và checklist trước chuyến đi.
+- Form yêu cầu hỗ trợ nhập cảnh/visa/lưu trú độc lập với tour; có thể liên kết booking nếu có.
+- Các hồ sơ HDV và mức giá hiện là dữ liệu minh họa. Yêu cầu trực tuyến cần đăng nhập và áp dụng migration Supabase mới.
+
+### Migration Supabase
+
+Áp dụng supabase/migrations/20261019080000_vora_guide_and_travel_support.sql trước khi gửi yêu cầu trực tuyến. Bảng mới có Row Level Security và người dùng chỉ đọc được yêu cầu của chính mình. Khi chưa cấu hình backend hoặc chưa đăng nhập, form chỉ lưu dữ liệu demo trên thiết bị và hiển thị rõ trạng thái đó.

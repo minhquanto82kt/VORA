@@ -11,6 +11,7 @@ import { ImmigrationGuideView } from './components/ImmigrationGuideView';
 import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
+import { GuideServicesView } from './components/GuideServicesView';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
@@ -23,7 +24,7 @@ const MainAppContent: React.FC = () => {
   const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat'>('tours');
+  const [currentTab, setCurrentTab] = useState<'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
@@ -46,6 +47,7 @@ const MainAppContent: React.FC = () => {
   const [bookingDate, setBookingDate] = useState<string>('2026-11-15');
   const [bookingGuests, setBookingGuests] = useState<number>(2);
   const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
+  const [guideInitialTour, setGuideInitialTour] = useState<TourPackage | undefined>(undefined);
 
   // Filtered tours
   const filteredTours = selectedDestinationFilter === 'all'
@@ -61,6 +63,7 @@ const MainAppContent: React.FC = () => {
 
   const handleOpenGuideFromTour = (_tour: TourPackage) => {
     setSelectedTourForDetail(null);
+    setGuideInitialTour(tour);
     setCurrentTab('guidebook');
   };
 
@@ -319,6 +322,7 @@ const MainAppContent: React.FC = () => {
               activeBookingId={activeBooking?.id}
               onSelectBooking={(b) => setActiveBooking(b)}
               onOpenGuideBook={(t) => {
+                setGuideInitialTour(t);
                 setCurrentTab('guidebook');
               }}
               onGoToTimeline={() => setCurrentTab('timeline')}
@@ -329,7 +333,7 @@ const MainAppContent: React.FC = () => {
         {/* VIEW 3: IMMIGRATION GUIDEBOOK & LIVE CSKH (Step 4) */}
         {currentTab === 'guidebook' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
-            <ImmigrationGuideView />
+            <ImmigrationGuideView initialTour={guideInitialTour} />
           </div>
         )}
 
@@ -341,6 +345,13 @@ const MainAppContent: React.FC = () => {
               activeBookingId={activeBooking?.id}
               onOpenGuide={() => setCurrentTab('guidebook')}
             />
+          </div>
+        )}
+
+        {/* VIEW: OPTIONAL GUIDE SERVICES, SELF-GUIDED ITINERARY AND TRAVEL SUPPORT */}
+        {currentTab === 'guide-services' && (
+          <div className="px-4 py-8 sm:px-6 lg:px-8">
+            <GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />
           </div>
         )}
 
