@@ -16,7 +16,7 @@ import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
   ShieldCheck, Plane, Building, UserCheck, CheckCircle2,
-  ArrowRight, Search, Sparkles, BookOpen, Clock, HeartHandshake
+  ArrowRight, Search, Sparkles, BookOpen, Clock, HeartHandshake, Smartphone
 } from 'lucide-react';
 
 const MainAppContent: React.FC = () => {
@@ -122,7 +122,12 @@ const MainAppContent: React.FC = () => {
                       <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
                         <ShieldCheck className="w-4 h-4 text-emerald-600 mb-1" />
                         <span className="font-bold text-emerald-900 block">Tặng Cẩm Nang Số</span>
-                        <span className="text-[11px] text-emerald-700">Tự khai nhập cảnh 100%</span>
+                        <span className="text-[11px] text-emerald-700">Hướng dẫn chuẩn bị nhập cảnh</span>
+                      </div>
+                      <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs">
+                        <Smartphone className="w-4 h-4 text-sky-700 mb-1" />
+                        <span className="font-bold text-sky-950 block">SIM / eSIM Quốc Tế</span>
+                        <span className="text-[11px] text-sky-800">Kết nối dữ liệu khi ở nước ngoài</span>
                       </div>
                     </div>
 
@@ -186,7 +191,7 @@ const MainAppContent: React.FC = () => {
                     {
                       step: '01',
                       title: 'Tìm Kiếm & "Gom" Mọi Thứ',
-                      desc: 'Vé bay, khách sạn, xe riêng, HDV và lịch trình hiển thị trên 1 màn hình duy nhất.',
+                      desc: 'Vé bay, khách sạn, xe riêng, HDV, SIM/eSIM du lịch và lịch trình được giới thiệu trong cùng trải nghiệm.',
                       action: () => {
                         const el = document.getElementById('tour-collection');
                         el?.scrollIntoView({ behavior: 'smooth' });
