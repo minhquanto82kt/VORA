@@ -31,6 +31,7 @@ VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt
 
 ## Nhóm chức năng định hướng
 
+- **Lập lịch trình tự túc:** tạo gợi ý theo điểm đến, ngày đi, sở thích và ngân sách; chỉnh sửa hoạt động, ước tính chi phí và lưu trên trình duyệt.
 - **Khám phá dịch vụ:** giới thiệu dịch vụ du lịch, thông tin điểm đến và các lựa chọn phù hợp.
 - **Hỗ trợ quyết định:** cung cấp thông tin cần thiết để khách hàng so sánh và chuẩn bị chuyến đi.
 - **Đặt dịch vụ:** minh họa luồng đặt tour/dịch vụ và thu thập thông tin đặt chỗ.
@@ -100,6 +101,7 @@ Nếu dự án cần biến môi trường cho Supabase, Google GenAI hoặc d�
 - Chỉ sử dụng dữ liệu mẫu khi trình diễn chức năng demo.
 - Nếu kết nối Supabase, cần cấu hình Row Level Security (RLS) và chính sách quyền truy cập phù hợp.
 - Không tuyên bố thanh toán, đặt chỗ hoặc gửi email là giao dịch thực tế nếu chưa tích hợp và kiểm thử với nhà cung cấp.
+- Lịch trình tự túc phiên bản hiện tại lưu cục bộ trong trình duyệt; chưa đồng bộ giữa thiết bị hoặc tài khoản. Chi phí là ước tính tham khảo, không phải giá theo thời gian thực.
 
 ## Phạm vi học thuật
 
