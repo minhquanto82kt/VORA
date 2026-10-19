@@ -30,18 +30,22 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onViewDetail, onBookNo
           {tour.destination} · {tour.duration}
         </div>
 
-        {/* Rating */}
-        <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-bold text-amber-300 bg-black/40 backdrop-blur-md px-2 py-1 rounded-md">
-          <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
-          <span className="tabular-nums">{tour.rating}</span>
-          <span className="text-white/80 font-normal">({tour.reviewCount})</span>
+        {/* Show ratings only when there are real review records */}
+        <div className="absolute top-3 right-3 flex items-center gap-1 text-xs font-bold text-white bg-black/40 backdrop-blur-md px-2 py-1 rounded-md">
+          {tour.reviewCount > 0 ? (
+            <>
+              <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+              <span className="tabular-nums">{tour.rating.toFixed(1)}</span>
+              <span className="text-white/80 font-normal">({tour.reviewCount} đánh giá)</span>
+            </>
+          ) : <span>Chưa có đánh giá</span>}
         </div>
 
         {/* Bottom image caption */}
         <div className="absolute bottom-3 left-3 right-3 text-white">
           <p className="text-xs font-medium text-emerald-300 flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Tặng Bộ Hướng Dẫn Tự Khai Báo 100% Chuẩn</span>
+            <span>Cẩm nang tham khảo · đối chiếu nguồn chính thức</span>
           </p>
         </div>
       </div>
@@ -68,7 +72,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onViewDetail, onBookNo
             </div>
             <div className="flex items-center gap-2">
               <Car className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
-              <span className="truncate"><strong>Xe riêng:</strong> {tour.transfer.vehicleType} đón tiễn tận nơi</span>
+              <span className="truncate"><strong>Di chuyển:</strong> {tour.transfer.vehicleType} (cần xác nhận)</span>
             </div>
             <div className="flex items-center gap-2">
               <UserCheck className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
@@ -80,7 +84,7 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onViewDetail, onBookNo
         {/* Pricing & CTA */}
         <div className="mt-5 pt-3 flex items-center justify-between gap-3">
           <div>
-            <div className="text-[11px] text-slate-400 font-medium uppercase tracking-wide">Trọn gói từ</div>
+            <div className="text-[11px] text-slate-400 font-medium uppercase tracking-wide">Giá tham khảo</div>
             <div className="text-lg font-extrabold text-slate-900 tabular-nums">
               {formatPrice(tour.pricePerPerson)}
               <span className="text-xs font-normal text-slate-500 ml-1">/người</span>
@@ -92,13 +96,13 @@ export const TourCard: React.FC<TourCardProps> = ({ tour, onViewDetail, onBookNo
               onClick={() => onViewDetail(tour)}
               className="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap"
             >
-              Xem Gom Gói
+              Xem chi tiết
             </button>
             <button
               onClick={() => onBookNow(tour)}
               className="px-3.5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors flex items-center gap-1 shadow-xs whitespace-nowrap"
             >
-              <span>Chốt Đơn</span>
+              <span>Yêu cầu đặt tour</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
