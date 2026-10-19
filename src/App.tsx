@@ -98,7 +98,7 @@ const MainAppContent: React.FC = () => {
                   <div className="lg:col-span-7 space-y-6">
                     <div className="inline-flex items-center gap-2 text-xs font-bold text-[#9F7D35] bg-[#F0EDE5] px-3 py-1.5 rounded-lg border border-[#EAE1CA]">
                       <Sparkles className="w-3.5 h-3.5 text-[#9F7D35]" />
-                      <span>Nền Tảng Du Lịch Quốc Tế Tự Túc Trọn Gói VORA</span>
+                      <span>Trung Quốc · Nhật Bản · Hàn Quốc | VORA Travel Guide</span>
                     </div>
 
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
@@ -138,7 +138,7 @@ const MainAppContent: React.FC = () => {
                         href="#tour-collection"
                         className="px-6 py-3 bg-[#0C1B2E] hover:bg-[#142C45] text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2"
                       >
-                        <span>Khám Phá Các Gói Tour Quốc Tế</span>
+                        <span>Khám Phá Tour Trung · Nhật · Hàn</span>
                         <ArrowRight className="w-4 h-4" />
                       </a>
                       <button
@@ -295,7 +295,7 @@ const MainAppContent: React.FC = () => {
                     Điểm Đến Nổi Bật 2026
                   </span>
                   <h2 className="text-2xl font-black text-slate-900 mt-1">
-                    Các Tour Du Lịch Quốc Tế Tự Túc Đã "Gom" Trọn Gói
+                    Tour Trung Quốc, Nhật Bản và Hàn Quốc
                   </h2>
                 </div>
 
