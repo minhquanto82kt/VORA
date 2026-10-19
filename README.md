@@ -125,3 +125,16 @@ Dự án được thực hiện theo nhóm **5 thành viên**. Phân công chi t
 ---
 
 **VORA — Lên kế hoạch rõ ràng hơn, sẵn sàng cho hành trình của bạn.**
+
+
+## Module HDV và hỗ trợ du lịch tự túc
+
+- Tìm hồ sơ hướng dẫn viên theo điểm đến, ngôn ngữ, khu vực và mức giá mẫu; gửi yêu cầu theo giờ hoặc theo ngày.
+- Tạo, chỉnh sửa, thêm/xóa hoạt động trong lịch trình tự túc; lưu lịch trình trong trình duyệt.
+- Cẩm nang thực tế về giao thông, SIM/eSIM, lưu trú và checklist trước chuyến đi.
+- Form yêu cầu hỗ trợ nhập cảnh/visa/lưu trú độc lập với tour; có thể liên kết booking nếu có.
+- Các hồ sơ HDV và mức giá hiện là dữ liệu minh họa. Yêu cầu trực tuyến cần đăng nhập và áp dụng migration Supabase mới.
+
+### Migration Supabase
+
+Áp dụng supabase/migrations/20261019080000_vora_guide_and_travel_support.sql trước khi gửi yêu cầu trực tuyến. Bảng mới có Row Level Security và người dùng chỉ đọc được yêu cầu của chính mình. Khi chưa cấu hình backend hoặc chưa đăng nhập, form chỉ lưu dữ liệu demo trên thiết bị và hiển thị rõ trạng thái đó.
