@@ -17,13 +17,11 @@ interface GuideProfile {
 }
 interface Activity { id: string; time: string; title: string; cost: number; }
 interface DayPlan { id: string; date: string; activities: Activity[]; }
+// Dữ liệu minh họa cho giao diện; chưa phải hồ sơ đối tác đã xác minh.
 const guides: GuideProfile[] = [
-  { id:'guide-jp-01',name:'Lê Thu Hà',destination:'Nhật Bản',languages:['Tiếng Việt','Tiếng Nhật','Tiếng Anh'],experience:7,hourlyRate:600000,dailyRate:3800000,regions:['Tokyo','Asakusa','Shibuya'],bio:'Hỗ trợ khám phá văn hóa, tuyến tàu và các khu phố Tokyo.',rating:5.0,reviews:104 },
-  { id:'guide-jp-02',name:'Phạm Quốc Bảo',destination:'Nhật Bản',languages:['Tiếng Việt','Tiếng Nhật'],experience:5,hourlyRate:520000,dailyRate:3300000,regions:['Osaka','Kyoto','Nara'],bio:'Kinh nghiệm thiết kế tuyến tham quan Kansai và trải nghiệm địa phương.',rating:4.8,reviews:67 },
-  { id:'guide-kr-01',name:'Võ Ngọc Linh',destination:'Hàn Quốc',languages:['Tiếng Việt','Tiếng Hàn','Tiếng Anh'],experience:5,hourlyRate:500000,dailyRate:3200000,regions:['Seoul','Hongdae','Myeongdong'],bio:'Hỗ trợ du khách tự túc về tàu điện, mua sắm và văn hóa Hàn Quốc.',rating:4.9,reviews:73 },
-  { id:'guide-th-01',name:'Đặng Hoàng Nam',destination:'Thái Lan',languages:['Tiếng Việt','Tiếng Thái','Tiếng Anh'],experience:4,hourlyRate:400000,dailyRate:2500000,regions:['Bangkok','Chợ đêm','Ayutthaya'],bio:'Gợi ý hành trình linh hoạt, ẩm thực và phương tiện trong thành phố.',rating:4.7,reviews:41 },
-  { id:'guide-tw-01',name:'Nguyễn Khánh Vy',destination:'Đài Loan',languages:['Tiếng Việt','Tiếng Hoa','Tiếng Anh'],experience:4,hourlyRate:420000,dailyRate:2700000,regions:['Taipei','Jiufen','Tamsui'],bio:'Đồng hành khám phá phố cổ, chợ đêm và tuyến tàu địa phương.',rating:4.8,reviews:39 },
-  { id:'guide-other-01',name:'VORA Local Partner',destination:'Khác',languages:['Tiếng Việt','Tiếng Anh'],experience:3,hourlyRate:450000,dailyRate:2900000,regions:['Theo thỏa thuận'],bio:'Hồ sơ minh họa để gửi nhu cầu cho điểm đến chưa có hướng dẫn viên cụ thể.',rating:4.7,reviews:18 },
+  { id:'guide-cn-01',name:'Đối tác hướng dẫn viên Trung Quốc (mẫu)',destination:'Trung Quốc',languages:['Tiếng Việt','Tiếng Trung','Tiếng Anh'],experience:0,hourlyRate:500000,dailyRate:3200000,regions:['Thượng Hải','Bắc Kinh','Quảng Châu'],bio:'Hồ sơ mẫu để minh họa yêu cầu hướng dẫn viên cho khách du lịch tự túc; thông tin đối tác cần được VORA xác minh trước khi cung cấp dịch vụ.',rating:0,reviews:0 },
+  { id:'guide-jp-01',name:'Đối tác hướng dẫn viên Nhật Bản (mẫu)',destination:'Nhật Bản',languages:['Tiếng Việt','Tiếng Nhật','Tiếng Anh'],experience:0,hourlyRate:600000,dailyRate:3800000,regions:['Tokyo','Osaka','Kyoto'],bio:'Hồ sơ mẫu để minh họa nhu cầu khám phá văn hóa, tuyến tàu và các khu vực địa phương.',rating:0,reviews:0 },
+  { id:'guide-kr-01',name:'Đối tác hướng dẫn viên Hàn Quốc (mẫu)',destination:'Hàn Quốc',languages:['Tiếng Việt','Tiếng Hàn','Tiếng Anh'],experience:0,hourlyRate:500000,dailyRate:3200000,regions:['Seoul','Busan','Incheon'],bio:'Hồ sơ mẫu để minh họa hỗ trợ du khách tự túc về phương tiện và lịch trình tại điểm đến.',rating:0,reviews:0 },
 ];
 const destinations = ['Trung Quốc','Nhật Bản','Hàn Quốc'];
 const currency = (v:number) => new Intl.NumberFormat('vi-VN',{style:'currency',currency:'VND',maximumFractionDigits:0}).format(v);
@@ -58,14 +56,18 @@ export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, 
   const [dayCount,setDayCount] = useState(3);
   const [startDate,setStartDate] = useState(localDate(new Date(Date.now()+14*86400000)));
   const [pace,setPace] = useState<'relaxed'|'balanced'|'active'>('balanced');
-  const [planTitle,setPlanTitle] = useState('Hành trình tự túc của tôi');
+  const [planTitle,setPlanTitle] = useState('Hành trình của tôi');
+  const [tripPurpose,setTripPurpose] = useState<'leisure'|'business'>('leisure');
+  const [eventLocation,setEventLocation] = useState('');
+  const [freeTime,setFreeTime] = useState('');
+  const [guideNeeds,setGuideNeeds] = useState('');
   const [planDestination,setPlanDestination] = useState(destination);
   const [planDays,setPlanDays] = useState<DayPlan[]>([]);
-  const [savedPlans,setSavedPlans] = useState<Array<{id:string;title:string;destination:string;days:DayPlan[]}>>([]);
+  const [savedPlans,setSavedPlans] = useState<Array<{id:string;title:string;destination:string;days:DayPlan[];purpose:'leisure'|'business';eventLocation:string;freeTime:string;guideNeeds:string}>>([]);
   const [planMessage,setPlanMessage] = useState('');
 
   const filteredGuides = useMemo(()=>guides.filter((guide)=>
-    (guide.destination===destination || guide.destination==='Khác') &&
+    guide.destination===destination &&
     (language==='Tất cả ngôn ngữ' || guide.languages.includes(language)) &&
     (guide.name+' '+guide.bio+' '+guide.regions.join(' ')).toLowerCase().includes(query.toLowerCase())
   ),[destination,language,query]);
@@ -79,7 +81,7 @@ export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, 
       const d=new Date(startDate+'T12:00:00'); d.setDate(d.getDate()+i);
       return {id:newId(),date:localDate(d),activities:Array.from({length:activitiesPerDay},(_,j)=>({...templates[j%templates.length],id:newId()}))};
     });
-    setPlanDays(days); setPlanDestination(destination); setPlanTitle(planTitle.trim()||'Hành trình tự túc'); setPlanMessage('Đã tạo lịch trình mẫu. Hãy thay tên hoạt động và chi phí theo kế hoạch thực tế.');
+    setPlanDays(days); setPlanDestination(destination); setPlanTitle(planTitle.trim()||(tripPurpose==='business'?'Chuyến công tác ngắn hạn':'Hành trình tự túc')); setPlanMessage('Đã tạo lịch trình mẫu. Hãy thay tên hoạt động và chi phí theo kế hoạch thực tế.');
   };
   const updateActivity=(dayId:string,activityId:string,field:'time'|'title'|'cost',value:string)=>{
     setPlanDays(old=>old.map(day=>day.id!==dayId?day:{...day,activities:day.activities.map(a=>a.id!==activityId?a:{...a,[field]:field==='cost'?Math.max(0,Number(value)||0):value})}));
@@ -88,7 +90,7 @@ export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, 
   const removeActivity=(dayId:string,activityId:string)=>setPlanDays(old=>old.map(day=>day.id!==dayId?day:{...day,activities:day.activities.filter(a=>a.id!==activityId)}));
   const savePlan=()=>{
     if(!planDays.length){setPlanMessage('Hãy tạo lịch trình trước khi lưu.');return;}
-    const item={id:newId(),title:planTitle,destination:planDestination,days:planDays};
+    const item={id:newId(),title:planTitle,destination:planDestination,days:planDays,purpose:tripPurpose,eventLocation:eventLocation.trim(),freeTime:freeTime.trim(),guideNeeds:guideNeeds.trim()};
     const next=[item,...savedPlans];
     setSavedPlans(next);
     try{window.localStorage.setItem('vora-self-guided-itineraries-v1',JSON.stringify(next));setPlanMessage('Đã lưu lịch trình trên trình duyệt này.');}
@@ -187,21 +189,28 @@ export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, 
     {tab==='itinerary'&&<div className="grid items-start gap-5 lg:grid-cols-[0.75fr_1.25fr]">
       <section className="rounded-2xl border border-[#E4E0D7] bg-white p-5 sm:p-6"><h2 className="text-xl font-black text-slate-900">Tạo hành trình của riêng bạn</h2><p className="mt-1 text-sm leading-6 text-slate-500">Tạo lịch trình gợi ý, chỉnh sửa từng hoạt động và tự ước tính chi phí. Dữ liệu mẫu không phải lịch trình tối ưu theo giao thông thời gian thực.</p>
         <div className="mt-5 space-y-4">
+          <label className="block text-sm font-semibold text-slate-700">Mục đích chuyến đi<select value={tripPurpose} onChange={e=>setTripPurpose(e.target.value as typeof tripPurpose)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"><option value="leisure">Du lịch tự túc</option><option value="business">Công tác ngắn hạn / hội nghị / sự kiện kết hợp du lịch</option></select></label>
           <label className="block text-sm font-semibold text-slate-700">Tên chuyến đi<input value={planTitle} onChange={e=>setPlanTitle(e.target.value)} maxLength={100} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-3 font-normal"/></label>
           <label className="block text-sm font-semibold text-slate-700">Điểm đến<select value={destination} onChange={e=>setDestination(e.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal">{destinations.map(d=><option key={d}>{d}</option>)}</select></label>
           <label className="block text-sm font-semibold text-slate-700">Ngày bắt đầu<input type="date" min={localDate(new Date())} value={startDate} onChange={e=>setStartDate(e.target.value)} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-3 font-normal"/></label>
           <label className="block text-sm font-semibold text-slate-700">Số ngày (1–14)<input type="number" min={1} max={14} value={dayCount} onChange={e=>setDayCount(Math.min(14,Math.max(1,Number(e.target.value)||1)))} className="mt-1.5 w-full rounded-xl border border-slate-200 px-3 py-3 font-normal"/></label>
           <label className="block text-sm font-semibold text-slate-700">Nhịp độ<select value={pace} onChange={e=>setPace(e.target.value as typeof pace)} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"><option value="relaxed">Thư thả · 2 hoạt động/ngày</option><option value="balanced">Cân bằng · 3 hoạt động/ngày</option><option value="active">Khám phá nhiều · 4 hoạt động/ngày</option></select></label>
+          {tripPurpose==='business'&&<div className="space-y-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
+            <p className="text-sm font-bold text-sky-950">Thông tin bổ sung cho khách công tác</p>
+            <label className="block text-sm font-semibold text-slate-700">Địa điểm hội nghị / cuộc họp<input value={eventLocation} onChange={e=>setEventLocation(e.target.value)} maxLength={160} placeholder="Ví dụ: trung tâm hội nghị hoặc địa chỉ văn phòng" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"/></label>
+            <label className="block text-sm font-semibold text-slate-700">Khung giờ rảnh dự kiến<input value={freeTime} onChange={e=>setFreeTime(e.target.value)} maxLength={160} placeholder="Ví dụ: sau 17:00 hoặc chiều ngày cuối" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"/></label>
+            <label className="block text-sm font-semibold text-slate-700">Nhu cầu hướng dẫn viên / di chuyển<textarea value={guideNeeds} onChange={e=>setGuideNeeds(e.target.value)} maxLength={600} rows={2} placeholder="Ví dụ: đón tại khách sạn, hỗ trợ ngôn ngữ, đi cùng sau cuộc họp" className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-3 font-normal"/></label>
+          </div>}
           <button type="button" onClick={makePlan} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0C1B2E] px-4 py-3 font-bold text-white"><Route className="h-4 w-4"/>Tạo lịch trình</button>
         </div>
       </section>
       <section className="space-y-4">
         {!planDays.length?<div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center"><CalendarDays className="mx-auto h-8 w-8 text-slate-300"/><h3 className="mt-3 font-bold text-slate-800">Lịch trình sẽ hiện ở đây</h3><p className="mt-1 text-sm text-slate-500">Nhập thông tin và chọn “Tạo lịch trình”.</p></div>:<>
-          <div className="rounded-2xl border border-[#E4E0D7] bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-black text-slate-900">{planTitle}</h2><p className="mt-1 text-sm text-slate-500">{planDestination} · {planDays.length} ngày</p></div><button type="button" onClick={savePlan} className="rounded-xl bg-[#C4A35A] px-4 py-2.5 text-sm font-bold text-[#0C1B2E]">Lưu lịch trình</button></div><p className="mt-3 text-sm text-slate-600">Tổng chi phí hoạt động ước tính: <strong>{currency(planDays.reduce((sum,d)=>sum+d.activities.reduce((s,a)=>s+a.cost,0),0))}/người</strong></p></div>
+          <div className="rounded-2xl border border-[#E4E0D7] bg-white p-5"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-black text-slate-900">{planTitle}</h2><p className="mt-1 text-sm text-slate-500">{planDestination} · {planDays.length} ngày · {tripPurpose==='business'?'Công tác ngắn hạn':'Du lịch tự túc'}</p>{tripPurpose==='business'&&<div className="mt-3 space-y-1 text-sm text-slate-600">{eventLocation&&<p><strong>Địa điểm sự kiện:</strong> {eventLocation}</p>}{freeTime&&<p><strong>Thời gian rảnh:</strong> {freeTime}</p>}{guideNeeds&&<p><strong>Nhu cầu hỗ trợ:</strong> {guideNeeds}</p>}</div>}</div><button type="button" onClick={savePlan} className="rounded-xl bg-[#C4A35A] px-4 py-2.5 text-sm font-bold text-[#0C1B2E]">Lưu lịch trình</button></div><p className="mt-3 text-sm text-slate-600">Tổng chi phí hoạt động ước tính: <strong>{currency(planDays.reduce((sum,d)=>sum+d.activities.reduce((s,a)=>s+a.cost,0),0))}/người</strong></p></div>
           {planDays.map((day,index)=><section key={day.id} className="rounded-2xl border border-[#E4E0D7] bg-white p-4 sm:p-5"><div className="mb-3 flex items-center justify-between"><h3 className="font-black text-slate-900">Ngày {index+1} · {day.date}</h3><span className="text-xs text-slate-500">{day.activities.length} hoạt động</span></div><div className="space-y-3">{day.activities.map(activity=><div key={activity.id} className="grid gap-2 rounded-xl bg-slate-50 p-3 sm:grid-cols-[90px_minmax(0,1fr)_130px_32px]"><label className="text-xs text-slate-500">Giờ<input type="time" value={activity.time} onChange={e=>updateActivity(day.id,activity.id,'time',e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm text-slate-800"/></label><label className="text-xs text-slate-500">Hoạt động<input value={activity.title} onChange={e=>updateActivity(day.id,activity.id,'title',e.target.value)} maxLength={140} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm text-slate-800"/></label><label className="text-xs text-slate-500">Chi phí/người<input type="number" min={0} value={activity.cost} onChange={e=>updateActivity(day.id,activity.id,'cost',e.target.value)} className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-2 py-2 text-sm text-slate-800"/><span className="mt-1 block text-slate-700">{currency(activity.cost)}</span></label><button type="button" onClick={()=>removeActivity(day.id,activity.id)} aria-label="Xóa hoạt động" className="mt-4 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4"/></button></div>)}</div><button type="button" onClick={()=>addActivity(day.id)} className="mt-3 inline-flex items-center gap-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-xs font-bold text-slate-600"><Plus className="h-4 w-4"/>Thêm hoạt động</button></section>)}
         </>}
         {planMessage&&<p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{planMessage}</p>}
-        {savedPlans.length>0&&<section className="rounded-2xl border border-[#E4E0D7] bg-white p-5"><h3 className="font-black text-slate-900">Lịch trình đã lưu trong phiên này</h3><div className="mt-3 space-y-2">{savedPlans.map(p=><div key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3"><div><p className="text-sm font-bold text-slate-800">{p.title}</p><p className="text-xs text-slate-500">{p.destination} · {p.days.length} ngày</p></div><button type="button" onClick={()=>{setPlanTitle(p.title);setDestination(p.destination);setPlanDestination(p.destination);setPlanDays(p.days);setPlanMessage('Đã mở lịch trình đã lưu.');}} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold">Mở</button></div>)}</div></section>}
+        {savedPlans.length>0&&<section className="rounded-2xl border border-[#E4E0D7] bg-white p-5"><h3 className="font-black text-slate-900">Lịch trình đã lưu trong phiên này</h3><div className="mt-3 space-y-2">{savedPlans.map(p=><div key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-slate-50 p-3"><div><p className="text-sm font-bold text-slate-800">{p.title}</p><p className="text-xs text-slate-500">{p.destination} · {p.days.length} ngày</p></div><button type="button" onClick={()=>{setPlanTitle(p.title);setDestination(p.destination);setPlanDestination(p.destination);setPlanDays(p.days);setTripPurpose(p.purpose);setEventLocation(p.eventLocation);setFreeTime(p.freeTime);setGuideNeeds(p.guideNeeds);setPlanMessage('Đã mở lịch trình đã lưu.');}} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold">Mở</button></div>)}</div></section>}
       </section>
     </div>}
 
