@@ -259,7 +259,7 @@ const MainAppContent: React.FC = () => {
                         referrerPolicy="no-referrer"
                         className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-white via-white/75 to-transparent" />
+                      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-white via-white/85 to-transparent" />
                       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#081421]/45 via-transparent to-transparent" />
                       <div className="flex h-full min-h-[280px] flex-col justify-between p-5 sm:p-6">
                         <div className="flex items-start justify-between gap-3">
@@ -267,14 +267,14 @@ const MainAppContent: React.FC = () => {
                           <span className="rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[11px] font-semibold text-white backdrop-blur-sm">VORA Journey</span>
                         </div>
                         <div className="pt-16">
-                          <div className="mb-2 font-mono text-3xl font-black text-white/90">{s.step}</div>
-                          <h3 className="mb-2 text-base font-extrabold leading-snug text-white">{s.title}</h3>
-                          <p className="text-sm leading-relaxed text-white/85">{s.desc}</p>
+                          <div className="mb-2 font-mono text-3xl font-black text-[#0C1B2E]">{s.step}</div>
+                          <h3 className="mb-2 text-base font-extrabold leading-snug text-[#0C1B2E]">{s.title}</h3>
+                          <p className="text-sm leading-relaxed text-slate-700">{s.desc}</p>
                         </div>
-                        <div className="mt-5 border-t border-white/25 pt-4">
+                        <div className="mt-5 border-t border-slate-300/80 pt-4">
                           <button
                             onClick={s.action}
-                            className="inline-flex items-center gap-2 text-sm font-bold text-white transition-colors hover:text-[#E8D8B4]"
+                            className="inline-flex items-center gap-2 text-sm font-bold text-[#0C1B2E] transition-colors hover:text-[#9F7D35]"
                           >
                             <span>{s.actionLabel}</span>
                             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
