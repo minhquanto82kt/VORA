@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, ChevronDown, CircleHelp, Headset, RefreshCw, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ChevronDown, CircleHelp, Headset, RefreshCw, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { TravelSupportRequestForm } from './TravelSupportRequestForm';
@@ -43,7 +43,6 @@ export const CustomerSupportView: React.FC = () => {
   const [requests, setRequests] = useState<SupportRequest[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [notice, setNotice] = useState('');
   const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   const loadRequests = useCallback(async () => {
@@ -97,7 +96,7 @@ export const CustomerSupportView: React.FC = () => {
         </div>
       </section>
 
-      <TravelSupportRequestForm />
+      <TravelSupportRequestForm onSubmitted={() => { void loadRequests(); }} />
 
       <section className="rounded-2xl border border-[#E4E0D7] bg-white p-5 shadow-sm sm:p-7">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -107,7 +106,6 @@ export const CustomerSupportView: React.FC = () => {
         {!user && <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"><AlertCircle className="mr-2 inline h-4 w-4" />Đăng nhập để xem các yêu cầu đã gửi. Yêu cầu demo được lưu trên thiết bị sẽ không xuất hiện trong danh sách trực tuyến.</div>}
         {user && (!supabase || !isSupabaseConfigured) && <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Supabase chưa được cấu hình. Danh sách trực tuyến hiện không khả dụng.</div>}
         {error && <div role="alert" className="mb-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">{error}</div>}
-        {notice && <div role="status" className="mb-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800"><CheckCircle2 className="mr-2 inline h-4 w-4" />{notice}</div>}
         {user && supabase && isSupabaseConfigured && !loading && requests.length === 0 && <p className="rounded-xl bg-slate-50 p-5 text-sm text-slate-500">Bạn chưa có yêu cầu trực tuyến nào. Sau khi gửi biểu mẫu, nhấn “Làm mới” để cập nhật danh sách.</p>}
         <div className="space-y-3">
           {requests.map((request) => {
