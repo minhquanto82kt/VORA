@@ -91,9 +91,9 @@ export async function getTourCatalog(): Promise<TourCatalogResult> {
   if (error) {
     console.error('Không tải được danh sách tour từ Supabase:', error.message);
     return {
-      tours: MOCK_TOURS,
+      tours: MOCK_TOURS.filter((tour) => SUPPORTED_DESTINATIONS.has(tour.destination)),
       source: 'fallback',
-      message: 'Không kết nối được dữ liệu tour trực tuyến; đang hiển thị dữ liệu mẫu.',
+      message: 'Không kết nối được dữ liệu tour trực tuyến; đang hiển thị dữ liệu mẫu.';
     };
   }
 
