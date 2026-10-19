@@ -46,7 +46,6 @@ const MainAppContent: React.FC = () => {
   const [bookingDate, setBookingDate] = useState<string>('2026-11-15');
   const [bookingGuests, setBookingGuests] = useState<number>(2);
   const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
-  const [guideInitialTour, setGuideInitialTour] = useState<TourPackage | undefined>(undefined);
 
   // Filtered tours
   const filteredTours = selectedDestinationFilter === 'all'
@@ -62,7 +61,6 @@ const MainAppContent: React.FC = () => {
 
   const handleOpenGuideFromTour = (tour: TourPackage) => {
     setSelectedTourForDetail(null);
-    setGuideInitialTour(tour);
     setCurrentTab('guidebook');
   };
 
@@ -321,7 +319,6 @@ const MainAppContent: React.FC = () => {
               activeBookingId={activeBooking?.id}
               onSelectBooking={(b) => setActiveBooking(b)}
               onOpenGuideBook={(t) => {
-                setGuideInitialTour(t);
                 setCurrentTab('guidebook');
               }}
               onGoToTimeline={() => setCurrentTab('timeline')}
@@ -332,7 +329,7 @@ const MainAppContent: React.FC = () => {
         {/* VIEW 3: IMMIGRATION GUIDEBOOK & LIVE CSKH (Step 4) */}
         {currentTab === 'guidebook' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
-            <ImmigrationGuideView initialTour={guideInitialTour} />
+            <ImmigrationGuideView />
           </div>
         )}
 
