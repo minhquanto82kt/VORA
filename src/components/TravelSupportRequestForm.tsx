@@ -30,7 +30,7 @@ const REQUEST_TYPES = [
 ];
 
 export const TravelSupportRequestForm: React.FC<TravelSupportRequestFormProps> = ({
-  initialDestination = 'Singapore',
+  initialDestination = 'Trung Quốc',
   relatedBooking = null,
   onSubmitted,
 }) => {
@@ -143,7 +143,7 @@ export const TravelSupportRequestForm: React.FC<TravelSupportRequestFormProps> =
         <label className="block">
           <span className="mb-1.5 block text-sm font-semibold text-slate-700">Quốc gia / điểm đến</span>
           <select value={draft.destination} onChange={(event) => update('destination', event.target.value)} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:border-[#C4A35A]">
-            {['Singapore', 'Nhật Bản', 'Hàn Quốc', 'Thái Lan', 'Đài Loan', 'Khác'].map((item) => <option key={item}>{item}</option>)}
+            {['Trung Quốc', 'Nhật Bản', 'Hàn Quốc'].map((item) => <option key={item}>{item}</option>)}
           </select>
         </label>
         <label className="block">
