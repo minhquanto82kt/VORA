@@ -66,6 +66,22 @@ export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, 
   const [savedPlans,setSavedPlans] = useState<Array<{id:string;title:string;destination:string;days:DayPlan[];purpose:'leisure'|'business';eventLocation:string;freeTime:string;guideNeeds:string}>>([]);
   const [planMessage,setPlanMessage] = useState('');
 
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem('vora-self-guided-itineraries-v1');
+      const parsed: unknown = stored ? JSON.parse(stored) : [];
+      if (Array.isArray(parsed)) {
+        setSavedPlans(parsed.filter((item): item is {id:string;title:string;destination:string;days:DayPlan[];purpose:'leisure'|'business';eventLocation:string;freeTime:string;guideNeeds:string} =>
+          Boolean(item && typeof item.id === 'string' && typeof item.title === 'string' && typeof item.destination === 'string' && Array.isArray(item.days))
+        ).map((item) => ({
+          purpose: 'leisure', eventLocation: '', freeTime: '', guideNeeds: '', ...item,
+        })));
+      }
+    } catch {
+      setSavedPlans([]);
+    }
+  }, []);
+
   const filteredGuides = useMemo(()=>guides.filter((guide)=>
     guide.destination===destination &&
     (language==='Tất cả ngôn ngữ' || guide.languages.includes(language)) &&
