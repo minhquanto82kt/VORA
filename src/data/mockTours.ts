@@ -36,7 +36,7 @@ export const MOCK_TOURS: TourPackage[] = [
     },
     hotel: {
       name: 'Khách sạn tại Thượng Hải (sẽ xác nhận trước khi đặt)',
-      stars: 4,
+      stars: 0,
       location: 'Thượng Hải, Trung Quốc',
       roomType: 'Phòng tiêu chuẩn đôi / twin, tùy tình trạng',
       amenities: ['Wi-Fi', 'Tiện ích cơ bản theo khách sạn được xác nhận'],
@@ -100,39 +100,39 @@ export const MOCK_TOURS: TourPackage[] = [
     ],
     departureDates: ['2026-11-18', '2026-11-28', '2026-12-10', '2026-12-24', '2027-01-08'],
     flight: {
-      airline: 'Asiana Airlines',
-      flightNumberOutbound: 'OZ732 (SGN 23:45 - ICN 06:50+1)',
-      flightNumberReturn: 'OZ731 (ICN 19:25 - SGN 22:50)',
-      route: 'SGN / HAN ⇄ ICN',
-      departureTime: '23:45',
-      arrivalTime: '06:50+1',
-      baggage: '23kg ký gửi + 10kg xách tay',
-      class: 'Economy Standard'
+      airline: 'Hãng bay sẽ xác nhận theo ngày khởi hành',
+      flightNumberOutbound: 'Chưa xác nhận',
+      flightNumberReturn: 'Chưa xác nhận',
+      route: 'Việt Nam ⇄ Seoul',
+      departureTime: 'Theo vé được xác nhận',
+      arrivalTime: 'Theo vé được xác nhận',
+      baggage: 'Theo điều kiện vé được xác nhận',
+      class: 'Phổ thông (dự kiến)'
     },
     hotel: {
-      name: 'L7 Myeongdong by Lotte (4 Sao)',
+      name: 'Khách sạn tại Seoul (cần xác nhận trước khi đặt)',
       stars: 4,
-      location: '137 Toegye-ro, Jung-gu, Seoul (đối diện ga Myeongdong Exit 9)',
-      roomType: 'Standard Double / Twin Room with Namsan Tower View',
-      amenities: ['Buffet sáng', 'Rooftop Bar ngắm tháp Namsan', 'Giặt ủi tự động', 'Wi-Fi 6 siêu tốc'],
-      checkInTime: '15:00',
-      checkOutTime: '12:00',
-      breakfastIncluded: true
+      location: 'Seoul, Hàn Quốc; địa chỉ sẽ xác nhận trước khi đặt',
+      roomType: 'Theo tình trạng cung ứng và báo giá được xác nhận',
+      amenities: ['Tiện ích theo khách sạn được xác nhận'],
+      checkInTime: 'Theo chính sách khách sạn được xác nhận',
+      checkOutTime: 'Theo chính sách khách sạn được xác nhận',
+      breakfastIncluded: false
     },
     transfer: {
-      vehicleType: 'Xe Staria Limousine 9 chỗ đón tiễn Incheon',
-      pickupAirport: 'Sân bay Quốc tế Incheon Terminal 1 (Cửa Gate 12)',
-      dropoffHotel: 'L7 Myeongdong Hotel',
-      includedTrips: 'Đón sân bay Incheon + Tiễn sân bay ngày về',
-      driverNote: 'Tài xế bản địa nói tiếng Anh/Việt cầm bảng đón VORA'
+      vehicleType: 'Phương tiện sẽ xác nhận theo lịch trình',
+      pickupAirport: 'Sân bay Seoul theo vé đã xác nhận',
+      dropoffHotel: 'Khách sạn được xác nhận',
+      includedTrips: 'Cần xác nhận trong báo giá cuối cùng',
+      driverNote: 'Chưa có nhà cung cấp được xác minh'
     },
     guide: {
-      name: 'Minh Trang (Park Min-hee)',
-      languages: ['Tiếng Việt', 'Tiếng Hàn', 'Tiếng Anh'],
-      role: 'HDV người Việt định cư tại Seoul 7 năm, am hiểu từng ngóc ngách',
-      phone: '+82 10 9876 5432',
+      name: 'Đối tác hướng dẫn viên Hàn Quốc (mẫu)',
+      languages: ['Theo tình trạng cung ứng'],
+      role: 'Thông tin hướng dẫn viên cần xác minh trước khi đặt',
+      phone: 'Xác nhận khi dịch vụ được triển khai',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
-      experienceYears: 7
+      experienceYears: 0
     },
     itinerary: [
       {
@@ -244,39 +244,39 @@ export const MOCK_TOURS: TourPackage[] = [
     ],
     departureDates: ['2026-11-20', '2026-12-01', '2026-12-15', '2026-12-30', '2027-01-15'],
     flight: {
-      airline: 'All Nippon Airways (ANA 5 Sao)',
-      flightNumberOutbound: 'NH892 (SGN 22:45 - HND 06:50+1)',
-      flightNumberReturn: 'NH891 (HND 17:50 - SGN 21:55)',
-      route: 'SGN / HAN ⇄ HND (Sân bay Haneda trung tâm)',
-      departureTime: '22:45',
-      arrivalTime: '06:50+1',
-      baggage: '2 kiện x 23kg ký gửi + 10kg xách tay',
-      class: 'Economy 5-Star'
+      airline: 'Hãng bay sẽ xác nhận theo ngày khởi hành',
+      flightNumberOutbound: 'Chưa xác nhận',
+      flightNumberReturn: 'Chưa xác nhận',
+      route: 'Việt Nam ⇄ Tokyo',
+      departureTime: 'Theo vé được xác nhận',
+      arrivalTime: 'Theo vé được xác nhận',
+      baggage: 'Theo điều kiện vé được xác nhận',
+      class: 'Phổ thông (dự kiến)'
     },
     hotel: {
-      name: 'Keio Plaza Hotel Tokyo Shinjuku (4.5 Sao)',
-      stars: 5,
-      location: '2-2-1 Nishi-Shinjuku, Shinjuku-ku, Tokyo (cách ga Shinjuku 5 phút đi bộ)',
-      roomType: 'Superior Room Twin / King High Floor',
-      amenities: ['Buffet sáng Nhật - Âu phong phú', 'Sky Lounge ngắm toàn cảnh Tokyo', 'Tiện ích chăm sóc cá nhân Shiseido cao cấp'],
+      name: 'Khách sạn tại Tokyo (cần xác nhận trước khi đặt)',
+      stars: 0,
+      location: 'Tokyo, Nhật Bản; địa chỉ sẽ xác nhận trước khi đặt',
+      roomType: 'Theo tình trạng cung ứng và báo giá được xác nhận',
+      amenities: ['Tiện ích theo khách sạn được xác nhận'],
       checkInTime: '15:00',
-      checkOutTime: '11:00',
+      checkOutTime: 'Theo chính sách khách sạn được xác nhận',
       breakfastIncluded: true
     },
     transfer: {
-      vehicleType: 'Xe Toyota Alphard Executive riêng đón tiễn Haneda',
-      pickupAirport: 'Sân bay Quốc tế Haneda Terminal 3 (Cột H)',
-      dropoffHotel: 'Keio Plaza Hotel Shinjuku',
-      includedTrips: 'Đón sân bay Haneda + Tiễn sân bay ngày về + Vé Shinkansen chặng Phú Sĩ',
-      driverNote: 'Tài xế tiếng Nhật kèm thông dịch viên VORA hướng dẫn đón'
+      vehicleType: 'Phương tiện sẽ xác nhận theo lịch trình',
+      pickupAirport: 'Sân bay Tokyo theo vé đã xác nhận',
+      dropoffHotel: 'Khách sạn được xác nhận',
+      includedTrips: 'Cần xác nhận trong báo giá cuối cùng',
+      driverNote: 'Chưa có nhà cung cấp được xác minh'
     },
     guide: {
-      name: 'Kenzo Vũ (Vũ Minh Hoàng)',
-      languages: ['Tiếng Việt', 'Tiếng Nhật N1', 'Tiếng Anh'],
-      role: 'HDV quốc tế thường trú Tokyo 9 năm, chuyên gia ẩm thực & văn hóa Nhật',
-      phone: '+81 80 1234 5678',
+      name: 'Đối tác hướng dẫn viên Nhật Bản (mẫu)',
+      languages: ['Theo tình trạng cung ứng'],
+      role: 'Thông tin hướng dẫn viên cần xác minh trước khi đặt',
+      phone: 'Xác nhận khi dịch vụ được triển khai',
       avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-      experienceYears: 9
+      experienceYears: 0
     },
     itinerary: [
       {
