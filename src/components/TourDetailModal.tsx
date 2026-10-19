@@ -64,7 +64,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
             { id: 'flight', label: '1. Vé máy bay' },
             { id: 'hotel', label: '2. Khách sạn' },
             { id: 'transfer', label: '3. Xe đưa đón' },
-            { id: 'guide', label: '4. HDV bản địa' },
+            { id: 'guide', label: '4. Hướng dẫn viên / điều phối' },
             { id: 'itinerary', label: '5. Lịch trình' },
             { id: 'immigration', label: '6. Cẩm nang khai báo' }
           ].map(tab => (
@@ -112,7 +112,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                       <Plane className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">1. Vé Máy Bay Khứ Hồi Trọn Gói</h4>
+                      <h4 className="text-sm font-bold text-slate-900">1. Thông Tin Chuyến Bay</h4>
                       <p className="text-xs text-slate-500">{tour.flight.airline} · {tour.flight.class}</p>
                     </div>
                   </div>
@@ -149,12 +149,12 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                       <Building className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">2. Khách Sạn Cao Cấp Trung Tâm</h4>
+                      <h4 className="text-sm font-bold text-slate-900">2. Thông Tin Lưu Trú</h4>
                       <p className="text-xs text-slate-500">{tour.hotel.name}</p>
                     </div>
                   </div>
                   <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                    {tour.hotel.stars} Sao Quốc Tế
+                    {tour.hotel.stars > 0 ? `${tour.hotel.stars} sao (tham khảo)` : 'Hạng khách sạn cần xác nhận'}
                   </span>
                 </div>
 
@@ -165,7 +165,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                   </div>
                   <div className="flex items-center gap-2">
                     <Coffee className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                    <span><strong>Hạng phòng:</strong> {tour.hotel.roomType} (Bao gồm {tour.hotel.breakfastIncluded ? 'Buffet sáng mỗi ngày' : 'Ăn sáng'})</span>
+                    <span><strong>Hạng phòng:</strong> {tour.hotel.roomType} ({tour.hotel.breakfastIncluded ? 'Bao gồm buffet sáng' : 'Bữa sáng cần xác nhận theo gói'})</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 pt-2">
                     {tour.hotel.amenities.map((amenity, i) => (
@@ -187,7 +187,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                       <Car className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">3. Xe Riêng Đưa Đón Tận Nơi</h4>
+                      <h4 className="text-sm font-bold text-slate-900">3. Phương Tiện Di Chuyển</h4>
                       <p className="text-xs text-slate-500">{tour.transfer.vehicleType}</p>
                     </div>
                   </div>
