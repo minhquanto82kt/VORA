@@ -9,6 +9,8 @@ export interface UserProfile {
   avatar?: string;
   companions: Companion[];
   rewardPoints: number;
+  /** Set from trusted Supabase app_metadata; do not derive from user-editable metadata. */
+  role?: string;
 }
 
 export interface Companion {
