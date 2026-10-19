@@ -1,10 +1,10 @@
 import React from 'react';
 import {
   Compass, FileText, PackageCheck, CalendarDays,
-  Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles
+  Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles, UserRound
 } from 'lucide-react';
 
-type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat';
+type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services';
 
 interface FooterProps {
   onSelectTab: (tab: AppTab) => void;
@@ -39,6 +39,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
             <h2 className="mb-5 text-xs font-bold uppercase tracking-[0.16em] text-white">Khám phá</h2>
             <ul className="space-y-4">
               <li><button type="button" onClick={() => navigate('tours')} className={linkClass}><Compass className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Khám phá tour</button></li>
+              <li><button type="button" onClick={() => navigate('guide-services')} className={linkClass}><UserRound className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />HDV & hỗ trợ tự túc</button></li>
               <li><button type="button" onClick={() => navigate('guidebook')} className={linkClass}><FileText className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Cẩm nang du lịch</button></li>
               <li><button type="button" onClick={() => navigate('timeline')} className={linkClass}><CalendarDays className="h-4 w-4 text-slate-500 transition-colors group-hover:text-[#D8BD82]" />Lịch trình</button></li>
             </ul>
