@@ -136,9 +136,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const handleProceedToPayment = (e: React.FormEvent) => {
     e.preventDefault();
     setBookingError('');
-    const invalidPassenger = passengers.find((passenger) => !passenger.fullName.trim() || (passenger.passportExpiry && !checkPassportValidity(passenger.passportExpiry)));
+    const invalidPassenger = passengers.find((passenger) => !passenger.fullName.trim());
     if (invalidPassenger) {
-      setBookingError('Vui lòng kiểm tra họ tên và hạn hộ chiếu (nếu cung cấp) của từng hành khách.');
+      setBookingError('Vui lòng nhập họ tên của tất cả hành khách.');
       return;
     }
     if (!user) {
@@ -216,7 +216,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex items-center justify-between">
           <div>
             <span className="text-[11px] font-bold text-indigo-600 uppercase tracking-wider">
-              {step === 'passengers' ? 'Bước 1/2: Thông Tin Hộ Chiếu' : step === 'payment' ? 'Bước 2/2: Thanh Toán Nhanh Gọn' : 'Hoàn Tất Đặt Tour'}
+              {step === 'passengers' ? 'Bước 1/2: Thông Tin Hành Khách' : step === 'payment' ? 'Bước 2/2: Thanh Toán Nhanh Gọn' : 'Hoàn Tất Đặt Tour'}
             </span>
             <h3 className="text-lg font-bold text-slate-900">{tour.title}</h3>
           </div>
@@ -289,7 +289,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
                           <label className="block text-slate-700 font-semibold mb-1">
-                            Họ và Tên (Theo Hộ Chiếu) *
+                            Họ và tên hành khách *
                           </label>
                           <input
                             type="text"
@@ -301,23 +301,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           />
                         </div>
 
-                        <div>
-                          <label className="block text-slate-700 font-semibold mb-1">
-                            Ngày Hết Hạn Hộ Chiếu *
-                          </label>
-                          <input
-                            type="date"
-                            value={p.passportExpiry}
-                            onChange={(e) => updatePassenger(idx, 'passportExpiry', e.target.value)}
-                            className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none"
-                          />
-                          {!isPassportValid && (
-                            <p className="text-[11px] text-amber-600 flex items-center gap-1 mt-1 font-medium">
-                              <AlertCircle className="w-3.5 h-3.5" />
-                              Lưu ý: Hộ chiếu cần còn hạn trên 6 tháng tính từ ngày đi!
-                            </p>
-                          )}
-                        </div>
 
                         <div>
                           <label className="block text-slate-700 font-semibold mb-1">
