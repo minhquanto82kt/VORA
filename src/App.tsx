@@ -59,7 +59,7 @@ const MainAppContent: React.FC = () => {
     if (guests) setBookingGuests(guests);
   };
 
-  const handleOpenGuideFromTour = (tour: TourPackage) => {
+  const handleOpenGuideFromTour = (_tour: TourPackage) => {
     setSelectedTourForDetail(null);
     setCurrentTab('guidebook');
   };
