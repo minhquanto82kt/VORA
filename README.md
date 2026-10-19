@@ -41,6 +41,18 @@ VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt
 
 > Lưu ý: danh sách trên mô tả phạm vi và định hướng sản phẩm. Hãy kiểm tra trực tiếp website và mã nguồn để xác nhận trạng thái của từng tính năng; không nên hiểu mọi chức năng hoặc cổng thanh toán là đã hoạt động đầy đủ.
 
+## Phạm vi điểm đến và nghiệp vụ theo Chương I
+
+VORA chỉ cung cấp nội dung dịch vụ cho **Trung Quốc, Nhật Bản và Hàn Quốc**. Danh mục tour lấy từ Supabase cũng được lọc theo ba điểm đến này; dữ liệu ngoài phạm vi không hiển thị trong danh mục website.
+
+Website bám theo ba nhóm nhu cầu được xác định trong Chương I:
+
+- **Khách đi tour:** tham khảo gói tour và lịch trình, sau đó gửi yêu cầu để kiểm tra khả năng cung ứng.
+- **Khách du lịch tự túc:** tìm hướng dẫn viên theo điểm đến, ngôn ngữ, khu vực và hình thức theo giờ/theo ngày; tự tạo, chỉnh sửa và lưu lịch trình.
+- **Khách công tác ngắn hạn:** chọn mục đích công tác/hội nghị/sự kiện trong công cụ lịch trình, nhập địa điểm sự kiện, khung giờ rảnh và nhu cầu hướng dẫn viên/di chuyển để chuẩn bị lịch trình phù hợp.
+
+Biểu mẫu hỗ trợ trước chuyến đi tiếp nhận câu hỏi về visa, nhập cảnh và đăng ký lưu trú khi áp dụng. Đây là chức năng tiếp nhận yêu cầu, không thay thế tư vấn pháp lý hoặc xác nhận của cơ quan chức năng. Hướng dẫn cần được đối chiếu với nguồn chính thức của từng điểm đến.
+
 ## Hướng dẫn viên và hỗ trợ du lịch tự túc
 
 - Tìm hồ sơ hướng dẫn viên theo điểm đến, ngôn ngữ, khu vực và mức giá mẫu; gửi yêu cầu theo giờ hoặc theo ngày.
