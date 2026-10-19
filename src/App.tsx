@@ -45,7 +45,7 @@ const MainAppContent: React.FC = () => {
   // Modals state
   const [selectedTourForDetail, setSelectedTourForDetail] = useState<TourPackage | null>(null);
   const [selectedTourForBooking, setSelectedTourForBooking] = useState<TourPackage | null>(null);
-  const [bookingDate, setBookingDate] = useState<string>('2026-11-15');
+  const [bookingDate, setBookingDate] = useState<string>(() => { const date = new Date(); date.setDate(date.getDate() + 14); return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`; });
   const [bookingGuests, setBookingGuests] = useState<number>(2);
   const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
   const [guideInitialTour, setGuideInitialTour] = useState<TourPackage | undefined>(undefined);
