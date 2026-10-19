@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services';
+type AppTab = 'tours' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support';
 
 interface HeaderProps {
   currentTab: AppTab;
@@ -20,6 +20,7 @@ const navItems: { id: AppTab; label: string; shortLabel: string; icon: React.Ele
   { id: 'guidebook', label: 'Cẩm nang du lịch', shortLabel: 'Cẩm nang', icon: FileText },
   { id: 'timeline', label: 'Lịch trình', shortLabel: 'Lịch trình', icon: CalendarDays },
   { id: 'csat', label: 'Đánh giá dịch vụ', shortLabel: 'Đánh giá', icon: Headset },
+  { id: 'support', label: 'Trung tâm hỗ trợ', shortLabel: 'CSKH', icon: Headset },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenProfile }) => {
