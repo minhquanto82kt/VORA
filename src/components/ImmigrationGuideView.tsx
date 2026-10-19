@@ -1,343 +1,150 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck, ExternalLink, CheckCircle2, AlertTriangle, FileText,
-  HelpCircle, MessageSquare, ChevronRight, Lock, BookOpen, Send
+  Lock, BookOpen, Globe2, Clock3
 } from 'lucide-react';
-import { TourPackage } from '../types';
-import { MOCK_TOURS } from '../data/mockTours';
+import { ARRIVAL_PROCEDURES } from '../data/arrivalProcedures';
 
-interface ImmigrationGuideViewProps {
-  initialTour?: TourPackage;
-}
-
-export const ImmigrationGuideView: React.FC<ImmigrationGuideViewProps> = ({ initialTour }) => {
-  const [selectedTourId, setSelectedTourId] = useState<string>(initialTour?.id || MOCK_TOURS[0].id);
-  const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
-  const [chatMessages, setChatMessages] = useState<Array<{ sender: 'user' | 'vora'; text: string; time: string }>>([
-    {
-      sender: 'vora',
-      text: 'Xin chào! Tôi là Trợ lý Thủ tục Xuất Nhập Cảnh VORA. Bạn cần hướng dẫn điền mục nào trên tờ khai SG Arrival Card, Visit Japan Web hay K-ETA?',
-      time: '10:00'
-    }
-  ]);
-  const [inputQuestion, setInputQuestion] = useState('');
-
-  const currentTour = MOCK_TOURS.find(t => t.id === selectedTourId) || MOCK_TOURS[0];
-  const guide = currentTour.immigrationGuide;
-
-  const handleSendChat = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!inputQuestion.trim()) return;
-
-    const userText = inputQuestion;
-    const newMsg = {
-      sender: 'user' as const,
-      text: userText,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setChatMessages(prev => [...prev, newMsg]);
-    setInputQuestion('');
-
-    setTimeout(() => {
-      let botResponse = 'VORA xin phản hồi: Bạn hãy đối chiếu với mục thông tin khách sạn và mã PNR trong E-Voucher. Hộ chiếu cần còn hạn trên 6 tháng. Nếu cần hỗ trợ khẩn cấp, HDV bản địa luôn sẵn sàng qua Zalo!';
-
-      const lower = userText.toLowerCase();
-      if (lower.includes('hạn') || lower.includes('tháng') || lower.includes('hộ chiếu')) {
-        botResponse = 'Quy định quốc tế yêu cầu hộ chiếu phải còn hạn ít nhất 6 tháng kể từ ngày khởi hành. Nếu còn dưới 6 tháng, bạn cần làm thủ tục đổi hộ chiếu gắn chip mới trước ngày bay nhé!';
-      } else if (lower.includes('khách sạn') || lower.includes('địa chỉ')) {
-        botResponse = `Tại mục Address in ${guide.country}, bạn điền tên khách sạn "${currentTour.hotel.name}" và địa chỉ "${currentTour.hotel.location}". Mọi thông tin đã được ghi rõ trong E-Voucher của bạn.`;
-      } else if (lower.includes('phí') || lower.includes('tiền')) {
-        botResponse = `Lưu ý quan trọng: Tờ khai ${guide.systemName} trên cổng chính thức là hoàn toàn MIỄN PHÍ 100%! Tuyệt đối không nộp tiền cho các website giả mạo.`;
-      }
-
-      setChatMessages(prev => [
-        ...prev,
-        {
-          sender: 'vora',
-          text: botResponse,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        }
-      ]);
-    }, 600);
-  };
+export const ImmigrationGuideView: React.FC = () => {
+  const [selectedCountryCode, setSelectedCountryCode] = useState('CN');
+  const selected = ARRIVAL_PROCEDURES.find(
+    (item) => item.countryCode === selectedCountryCode
+  ) ?? ARRIVAL_PROCEDURES[0];
 
   return (
-    <div className="max-w-5xl mx-auto space-y-8">
-      {/* Title & Country Switcher */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
-        <div>
-          <div className="flex items-center gap-2 text-xs font-bold text-emerald-600">
-            <BookOpen className="w-4 h-4" />
-            <span>Bộ Hướng Dẫn Số (Digital Guide Book)</span>
-            <span aria-hidden="true">·</span>
-            <span>Cam Kết Chuẩn 100%</span>
-          </div>
-          <h1 className="text-2xl font-black text-slate-900 mt-1">
-            Chủ Động Tự Khai Báo Xuất Nhập Cảnh Quốc Tế
-          </h1>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Hướng dẫn step-by-step từng bước, đối chiếu song ngữ Anh - Việt, mẫu điền sẵn và link cổng chính thức.
-          </p>
+    <div className="max-w-6xl mx-auto space-y-8">
+      <header className="pb-6 border-b border-slate-200">
+        <div className="flex items-center gap-2 text-xs font-bold text-emerald-700">
+          <BookOpen className="w-4 h-4" />
+          <span>CẨM NANG DU LỊCH SỐ VORA</span>
+          <span aria-hidden="true">·</span>
+          <span>NGUỒN CHÍNH THỨC</span>
         </div>
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 mt-2">
+          Hướng Dẫn Khai Báo Nhập Cảnh Trực Tuyến
+        </h1>
+        <p className="text-sm text-slate-600 mt-2 max-w-3xl leading-relaxed">
+          Chọn quốc gia để xem cổng khai báo chính thức, thời điểm thực hiện và các bước chuẩn bị.
+          VORA hướng dẫn bạn tự khai báo trên website của cơ quan chức năng; không thu thập ảnh hộ chiếu
+          và không thay thế tư vấn visa hoặc quyết định nhập cảnh của cơ quan biên phòng.
+        </p>
+      </header>
 
-        {/* Country Tabs */}
-        <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
-          {MOCK_TOURS.map(t => (
-            <button
-              key={t.id}
-              onClick={() => {
-                setSelectedTourId(t.id);
-                setActiveStepIndex(0);
-              }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                selectedTourId === t.id
-                  ? 'bg-white text-indigo-700 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {ARRIVAL_PROCEDURES.map((item) => (
+          <button
+            key={item.countryCode}
+            type="button"
+            onClick={() => setSelectedCountryCode(item.countryCode)}
+            aria-pressed={selectedCountryCode === item.countryCode}
+            className={`text-left p-5 rounded-2xl border transition-all ${
+              selectedCountryCode === item.countryCode
+                ? 'border-indigo-500 bg-indigo-50 ring-2 ring-indigo-100'
+                : 'border-slate-200 bg-white hover:border-slate-300'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs font-bold tracking-widest text-slate-500">{item.countryCode}</span>
+              {selectedCountryCode === item.countryCode && (
+                <CheckCircle2 className="w-5 h-5 text-indigo-600" />
+              )}
+            </div>
+            <h2 className="text-lg font-extrabold text-slate-900 mt-2">{item.country}</h2>
+            <p className="text-xs font-semibold text-indigo-700 mt-1">{item.systemName}</p>
+            <p className="text-xs text-slate-500 mt-2 leading-relaxed">{item.authority}</p>
+          </button>
+        ))}
+      </div>
+
+      <section className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
+        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 p-6 sm:p-8 text-white">
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-5">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4" />
+                <span>Cổng thông tin chính thức</span>
+              </div>
+              <h2 className="text-2xl font-black mt-2">{selected.systemName}</h2>
+              <p className="text-sm text-slate-300 mt-1">{selected.authority}</p>
+              <p className="text-sm text-slate-100 mt-4 leading-relaxed">{selected.purpose}</p>
+            </div>
+            <a
+              href={selected.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition-colors"
             >
-              {t.destination}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Security Value Proposition Banner */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-900 via-slate-900 to-indigo-950 text-white shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div className="space-y-1.5 max-w-2xl">
-          <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-            <Lock className="w-4 h-4" />
-            <span>An Toàn & Riêng Tư Tuyệt Đối Cho Dữ Liệu Hộ Chiếu</span>
+              Mở website chính thức
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
-          <h3 className="text-base font-bold">
-            Tại sao VORA đồng hành giúp bạn tự khai báo thay vì làm hộ?
-          </h3>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Việc tự thao tác trên cổng chính thức giúp bạn làm chủ 100% dữ liệu nhạy cảm (số hộ chiếu, ảnh chân dung, căn cước), loại bỏ nguy cơ lộ lọt thông tin cá nhân qua bên trung gian thứ ba. VORA cung cấp cẩm nang chi tiết như có chuyên gia ngồi cạnh!
-          </p>
         </div>
 
-        <a
-          href={guide.officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl transition-colors flex items-center gap-1.5 shrink-0 shadow-md"
-        >
-          <span>Truy Cập Cổng Chính Thức</span>
-          <ExternalLink className="w-4 h-4" />
-        </a>
-      </div>
-
-      {/* Main Interactive Guide & Side Help */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left 2 Cols: Step-by-Step Interactive Form Guide */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
-              <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase">Hệ Thống Thủ Tục</span>
-                <h3 className="text-base font-extrabold text-slate-900">{guide.systemName}</h3>
-                <p className="text-xs text-indigo-600 font-semibold mt-0.5">
-                  ⏱ Thời gian thực hiện: {guide.requiredTimeframe}
-                </p>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-5 sm:p-8">
+          <div className="lg:col-span-2 space-y-5">
+            <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+              <div className="flex items-center gap-2 text-sm font-bold text-indigo-950">
+                <Clock3 className="w-4 h-4" />
+                Thời điểm khai báo
               </div>
-
-              <div className="text-right">
-                <span className="text-xs text-slate-400">Bước thực hiện:</span>
-                <div className="text-sm font-bold text-slate-900">
-                  {activeStepIndex + 1} / {guide.steps.length}
-                </div>
-              </div>
+              <p className="text-sm text-indigo-950 mt-2 leading-relaxed">{selected.timeframe}</p>
             </div>
 
-            {/* Step navigation pills */}
-            <div className="flex items-center gap-2 py-4 overflow-x-auto">
-              {guide.steps.map((st, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveStepIndex(idx)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
-                    activeStepIndex === idx
-                      ? 'bg-indigo-600 text-white'
-                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                  }`}
-                >
-                  Bước {st.stepNumber}: {st.title.split(' ')[0]}...
-                </button>
-              ))}
-            </div>
-
-            {/* Current Step Detailed Card */}
-            {guide.steps[activeStepIndex] && (
-              <div className="space-y-4 p-5 rounded-xl bg-slate-50 border border-slate-200">
-                <div className="flex items-center gap-2 text-indigo-700 font-bold text-sm">
-                  <span className="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center text-xs">
-                    {guide.steps[activeStepIndex].stepNumber}
-                  </span>
-                  <span>{guide.steps[activeStepIndex].title}</span>
-                </div>
-
-                <div className="space-y-3 text-xs">
-                  <div className="p-3 bg-white rounded-lg border border-slate-200">
-                    <span className="text-[11px] text-slate-400 font-bold uppercase block mb-1">
-                      Mô Tả Quy Trình Trên Màn Hình Cổng Nước Sở Tại:
+            <div>
+              <h3 className="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-indigo-600" />
+                Các bước chuẩn bị
+              </h3>
+              <ol className="mt-4 space-y-3">
+                {selected.steps.map((step, index) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-slate-900 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                      {index + 1}
                     </span>
-                    <p className="text-slate-800 leading-relaxed font-medium">
-                      {guide.steps[activeStepIndex].description}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-indigo-50/60 rounded-lg border border-indigo-100">
-                    <span className="text-[11px] text-indigo-600 font-bold uppercase block mb-1">
-                      Bản Dịch Tiếng Việt Chuẩn Nghĩa:
-                    </span>
-                    <p className="text-indigo-950 font-medium">
-                      {guide.steps[activeStepIndex].vietnameseTranslation}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-emerald-50/60 rounded-lg border border-emerald-100">
-                    <span className="text-[11px] text-emerald-700 font-bold uppercase block mb-1">
-                      Mẫu Điền Sẵn (Theo Gói VORA Của Bạn):
-                    </span>
-                    <p className="text-emerald-950 font-mono font-semibold">
-                      {guide.steps[activeStepIndex].sampleValue}
-                    </p>
-                  </div>
-
-                  <div className="p-3 bg-amber-50/70 rounded-lg border border-amber-200 text-amber-900 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                    <div>
-                      <strong>Mẹo & Lưu ý từ HDV VORA:</strong> {guide.steps[activeStepIndex].tip}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Step switcher buttons */}
-                <div className="flex items-center justify-between pt-3 border-t border-slate-200">
-                  <button
-                    disabled={activeStepIndex === 0}
-                    onClick={() => setActiveStepIndex(Math.max(0, activeStepIndex - 1))}
-                    className="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 disabled:opacity-40"
-                  >
-                    ← Bước trước
-                  </button>
-                  <button
-                    disabled={activeStepIndex === guide.steps.length - 1}
-                    onClick={() => setActiveStepIndex(Math.min(guide.steps.length - 1, activeStepIndex + 1))}
-                    className="px-4 py-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg disabled:opacity-40 flex items-center gap-1"
-                  >
-                    <span>Bước tiếp theo</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            )}
+                    <p className="text-sm text-slate-700 leading-relaxed pt-1">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
-          {/* Checklist giấy tờ bắt buộc */}
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <h4 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-indigo-600" />
-              <span>Checklist Giấy Tờ Cần Mang Theo Khi Xuất Ngoại</span>
-            </h4>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              {guide.requiredDocuments.map((doc, i) => (
-                <div key={i} className="flex items-start gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-100">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span className="text-slate-700 font-medium">{doc}</span>
-                </div>
+          <aside className="rounded-xl border border-amber-200 bg-amber-50 p-4 h-fit">
+            <h3 className="text-sm font-extrabold text-amber-950 flex items-center gap-2">
+              <AlertTriangle className="w-4 h-4" />
+              Lưu ý quan trọng
+            </h3>
+            <ul className="mt-3 space-y-3">
+              {selected.notes.map((note) => (
+                <li key={note} className="text-xs leading-relaxed text-amber-950 flex items-start gap-2">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0" />
+                  <span>{note}</span>
+                </li>
               ))}
-            </div>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <section className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:p-6">
+        <div className="flex items-start gap-3">
+          <div className="rounded-xl bg-emerald-100 p-2 text-emerald-800">
+            <Lock className="w-5 h-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-emerald-950">Bảo vệ thông tin cá nhân</h3>
+            <p className="text-sm text-emerald-950 mt-1 leading-relaxed">
+              Chỉ nhập số hộ chiếu, ngày sinh, thông tin chuyến bay và địa chỉ lưu trú trên đúng cổng chính thức.
+              Không gửi ảnh hộ chiếu qua khung chat hoặc biểu mẫu không cần thiết của bên thứ ba.
+            </p>
           </div>
         </div>
+      </section>
 
-        {/* Right 1 Col: Live CSKH / Chatbot Trợ Lý Thủ Tục Nhập Cảnh */}
-        <div className="space-y-6">
-          <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col h-[520px]">
-            <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
-                  <MessageSquare className="w-3.5 h-3.5" />
-                </div>
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900">CSKH & Trợ Lý VORA</h4>
-                  <p className="text-[10px] text-emerald-600 font-medium">● Trực tuyến giải đáp thủ tục 24/7</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Chat message history */}
-            <div className="flex-1 overflow-y-auto py-3 space-y-3 text-xs">
-              {chatMessages.map((msg, idx) => (
-                <div
-                  key={idx}
-                  className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
-                >
-                  <div
-                    className={`max-w-[85%] p-3 rounded-xl leading-relaxed ${
-                      msg.sender === 'user'
-                        ? 'bg-indigo-600 text-white rounded-br-xs'
-                        : 'bg-slate-100 text-slate-800 rounded-bl-xs'
-                    }`}
-                  >
-                    {msg.text}
-                  </div>
-                  <span className="text-[9px] text-slate-400 mt-0.5 px-1">{msg.time}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick suggested questions */}
-            <div className="py-2 border-t border-slate-100 flex flex-wrap gap-1.5">
-              {[
-                'Hộ chiếu còn 5 tháng có bay được không?',
-                'Mục địa chỉ khách sạn điền gì?',
-                'Thủ tục này có mất tiền không?'
-              ].map((q, i) => (
-                <button
-                  key={i}
-                  onClick={() => setInputQuestion(q)}
-                  className="text-[10px] px-2 py-1 bg-slate-100 hover:bg-slate-200 rounded text-slate-700 transition-colors"
-                >
-                  {q}
-                </button>
-              ))}
-            </div>
-
-            {/* Chat Input */}
-            <form onSubmit={handleSendChat} className="pt-2 flex items-center gap-2">
-              <input
-                type="text"
-                placeholder="Hỏi về thủ tục xuất nhập cảnh..."
-                value={inputQuestion}
-                onChange={(e) => setInputQuestion(e.target.value)}
-                className="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
-              />
-              <button
-                type="submit"
-                className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
-              >
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          </div>
-
-          {/* FAQ Card */}
-          <div className="bg-slate-50 rounded-2xl border border-slate-200 p-5 space-y-3 text-xs">
-            <h4 className="font-bold text-slate-900 flex items-center gap-1.5">
-              <HelpCircle className="w-4 h-4 text-indigo-600" />
-              <span>Câu Hỏi Thường Gặp (FAQ)</span>
-            </h4>
-            {guide.faq.map((item, idx) => (
-              <div key={idx} className="space-y-1">
-                <div className="font-semibold text-slate-800">Q: {item.question}</div>
-                <div className="text-slate-600 leading-relaxed">A: {item.answer}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      <p className="text-xs text-slate-500 leading-relaxed">
+        Thông tin trên trang là hướng dẫn tham khảo, có thể thay đổi theo quy định của từng quốc gia.
+        Hoàn thành tờ khai không đồng nghĩa được cấp visa hoặc chắc chắn được nhập cảnh. Hãy kiểm tra lại
+        hướng dẫn của cơ quan chức năng trước mỗi chuyến đi.
+      </p>
     </div>
   );
 };
