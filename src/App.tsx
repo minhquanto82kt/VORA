@@ -106,30 +106,30 @@ const MainAppContent: React.FC = () => {
                     </h1>
 
                     <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                      VORA giúp bạn khám phá tour quốc tế, xem thông tin hành trình và gửi yêu cầu đặt dịch vụ tại một nơi. Sau khi tiếp nhận, đội ngũ VORA sẽ kiểm tra khả năng cung ứng và xác nhận các dịch vụ trước khi phát hành chứng từ.
+                      VORA tập trung vào ba điểm đến: Trung Quốc, Nhật Bản và Hàn Quốc. Khách hàng có thể tham khảo tour, gửi yêu cầu hướng dẫn viên, xây dựng lịch trình riêng và tìm hướng dẫn chuẩn bị thủ tục trước chuyến đi. Mọi dịch vụ cần được xác nhận khả năng cung ứng trước khi đặt chính thức.
                     </p>
 
                     {/* 4 Feature Highlights */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                       <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         <Plane className="w-4 h-4 text-indigo-600 mb-1" />
-                        <span className="font-bold text-slate-900 block">Vé Bay Khứ Hồi</span>
-                        <span className="text-[11px] text-slate-500">Thông tin vé sau khi xác nhận</span>
+                        <span className="font-bold text-slate-900 block">Tour trọn gói</span>
+                        <span className="text-[11px] text-slate-500">Tham khảo lịch trình và dịch vụ đi kèm</span>
                       </div>
                       <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         <Building className="w-4 h-4 text-indigo-600 mb-1" />
-                        <span className="font-bold text-slate-900 block">Khách Sạn 4-5★</span>
-                        <span className="text-[11px] text-slate-500">Gần MRT · Buffet sáng</span>
+                        <span className="font-bold text-slate-900 block">Hướng dẫn viên</span>
+                        <span className="text-[11px] text-slate-500">Gửi yêu cầu theo giờ hoặc theo ngày</span>
                       </div>
                       <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs">
                         <ShieldCheck className="w-4 h-4 text-emerald-600 mb-1" />
-                        <span className="font-bold text-emerald-900 block">Tặng Cẩm Nang Số</span>
-                        <span className="text-[11px] text-emerald-700">Hướng dẫn chuẩn bị nhập cảnh</span>
+                        <span className="font-bold text-emerald-900 block">Lịch trình riêng</span>
+                        <span className="text-[11px] text-emerald-700">Du lịch tự túc hoặc công tác ngắn hạn</span>
                       </div>
                       <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs">
                         <Smartphone className="w-4 h-4 text-sky-700 mb-1" />
-                        <span className="font-bold text-sky-950 block">SIM / eSIM Quốc Tế</span>
-                        <span className="text-[11px] text-sky-800">Kết nối dữ liệu khi ở nước ngoài</span>
+                        <span className="font-bold text-sky-950 block">Hỗ trợ thủ tục</span>
+                        <span className="text-[11px] text-sky-800">Thông tin nhập cảnh và đăng ký lưu trú</span>
                       </div>
                     </div>
 
