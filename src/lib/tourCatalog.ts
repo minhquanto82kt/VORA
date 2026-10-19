@@ -22,6 +22,8 @@ type TourRow = {
   immigration_guide: Record<string, unknown> | null;
 };
 
+const SUPPORTED_DESTINATIONS = new Set(['Trung Quốc', 'Nhật Bản', 'Hàn Quốc']);
+
 export type TourCatalogResult = {
   tours: TourPackage[];
   source: 'supabase' | 'fallback';
@@ -74,7 +76,7 @@ function mapTourRow(row: TourRow): TourPackage {
 export async function getTourCatalog(): Promise<TourCatalogResult> {
   if (!isSupabaseConfigured || !supabase) {
     return {
-      tours: MOCK_TOURS,
+      tours: MOCK_TOURS.filter((tour) => SUPPORTED_DESTINATIONS.has(tour.destination)),
       source: 'fallback',
       message: 'Chưa cấu hình Supabase. Đang hiển thị dữ liệu mẫu.',
     };
@@ -96,7 +98,9 @@ export async function getTourCatalog(): Promise<TourCatalogResult> {
   }
 
   return {
-    tours: ((data || []) as TourRow[]).map(mapTourRow),
+    tours: ((data || []) as TourRow[])
+      .filter((row) => SUPPORTED_DESTINATIONS.has(row.destination))
+      .map(mapTourRow),
     source: 'supabase',
     message: data?.length ? undefined : 'Supabase chưa có tour được xuất bản.',
   };
