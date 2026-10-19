@@ -303,7 +303,7 @@ const MainAppContent: React.FC = () => {
                 <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl text-xs font-medium">
                   {[
                     { id: 'all', label: 'Tất Cả' },
-                    { id: 'Singapore', label: 'Singapore' },
+                    { id: 'Trung Quốc', label: 'Trung Quốc' },
                     { id: 'Hàn Quốc', label: 'Hàn Quốc' },
                     { id: 'Nhật Bản', label: 'Nhật Bản' }
                   ].map((f) => (
