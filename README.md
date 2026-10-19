@@ -6,7 +6,7 @@
 
 VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt là người tự lên kế hoạch du lịch nước ngoài hoặc lần đầu đi quốc tế. Website định hướng hỗ trợ người dùng tìm hiểu dịch vụ, tham khảo lịch trình và chuẩn bị thông tin cần thiết trước chuyến đi.
 
-Ý tưởng dịch vụ bao gồm tour, khách sạn, vé máy bay/phương tiện di chuyển, dịch vụ bổ sung và nội dung hướng dẫn thủ tục nhập cảnh/lưu trú. Đây là phạm vi định hướng của dự án; các tính năng hoặc tích hợp chỉ được xem là hoạt động thực tế khi đã được triển khai và kiểm thử trong mã nguồn.
+Ý tưởng dịch vụ bao gồm tour, khách sạn, vé máy bay/phương tiện di chuyển, thẻ SIM/eSIM quốc tế để khách hàng kết nối khi ở nước ngoài, các dịch vụ bổ sung và nội dung hướng dẫn thủ tục nhập cảnh/lưu trú. Đây là phạm vi định hướng của dự án; các tính năng hoặc tích hợp chỉ được xem là hoạt động thực tế khi đã được triển khai và kiểm thử trong mã nguồn.
 
 ## Mục tiêu dự án
 
@@ -31,7 +31,8 @@ VORA hướng đến nhóm khách hàng trẻ từ 18–35 tuổi, đặc biệt
 
 ## Nhóm chức năng định hướng
 
-- **Khám phá dịch vụ:** giới thiệu dịch vụ du lịch, thông tin điểm đến và các lựa chọn phù hợp.
+- **Khám phá dịch vụ:** giới thiệu tour, thông tin điểm đến và các dịch vụ bổ sung phù hợp.
+- **Kết nối khi đi nước ngoài:** định hướng cung cấp SIM vật lý hoặc eSIM quốc tế, giúp khách hàng chuẩn bị kết nối dữ liệu trước chuyến đi. Nhà mạng, quốc gia hỗ trợ, dung lượng, thời hạn, giá và quy trình kích hoạt cần được xác nhận theo từng gói trước khi bán.
 - **Hỗ trợ quyết định:** cung cấp thông tin cần thiết để khách hàng so sánh và chuẩn bị chuyến đi.
 - **Đặt dịch vụ:** minh họa luồng đặt tour/dịch vụ và thu thập thông tin đặt chỗ.
 - **Thanh toán demo:** phục vụ trình diễn quy trình trong phạm vi bài tập; không mặc định là giao dịch tiền thật.
@@ -64,8 +65,8 @@ Trong báo cáo học thuật, quy trình có thể được phân tích bằng 
 ### Các bước
 
 ```bash
-git clone https://github.com/minhquanto82kt/Quan-tri-tac-nghiep-tmdt.git
-cd Quan-tri-tac-nghiep-tmdt
+git clone https://github.com/minhquanto82kt/VORA.git
+cd VORA
 npm install
 npm run dev
 ```
@@ -117,7 +118,7 @@ Dự án được thực hiện theo nhóm **5 thành viên**. Phân công chi t
 
 ## Thông tin repository
 
-- GitHub: https://github.com/minhquanto82kt/Quan-tri-tac-nghiep-tmdt
+- GitHub: https://github.com/minhquanto82kt/VORA
 - Nhánh triển khai chính: `main`
 - Nền tảng triển khai: Vercel
 
