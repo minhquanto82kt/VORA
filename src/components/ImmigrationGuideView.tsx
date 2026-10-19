@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck, ExternalLink, CheckCircle2, AlertTriangle, FileText,
-  Lock, BookOpen, Globe2, Clock3
+  Lock, BookOpen, Clock3
 } from 'lucide-react';
 import { ARRIVAL_PROCEDURES } from '../data/arrivalProcedures';
 
