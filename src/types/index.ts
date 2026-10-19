@@ -72,7 +72,7 @@ export interface ItineraryDay {
 
 export interface ImmigrationGuide {
   country: string;
-  systemName: string; // e.g. Singapore Arrival Card (SGAC)
+  systemName: string;
   officialUrl: string;
   requiredTimeframe: string; // e.g. Trong vòng 3 ngày trước khi hạ cánh
   steps: {
