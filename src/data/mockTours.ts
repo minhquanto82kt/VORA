@@ -14,7 +14,7 @@ export const MOCK_TOURS: TourPackage[] = [
     duration: '4 Ngày 3 Đêm',
     image: heroImage,
     pricePerPerson: 16990000,
-    rating: 4.8,
+    rating: 0,
     reviewCount: 0,
     tagline: 'Hành trình tham khảo kết hợp lưu trú, di chuyển và hướng dẫn chuẩn bị trước chuyến đi',
     highlights: [
@@ -88,15 +88,15 @@ export const MOCK_TOURS: TourPackage[] = [
     duration: '5 Ngày 4 Đêm',
     image: koreaImage,
     pricePerPerson: 14500000,
-    rating: 4.88,
-    reviewCount: 295,
-    tagline: 'Gom trọn Vé bay khứ hồi + Khách sạn 4 sao Myeongdong + Thẻ T-Money & Sim 4G + Xe đưa đón Incheon + Cẩm nang K-ETA & Q-Code',
+    rating: 0,
+    reviewCount: 0,
+    tagline: 'Hành trình mẫu tại Hàn Quốc; giá, lưu trú, phương tiện và điều kiện nhập cảnh cần xác minh trước khi đặt',
     highlights: [
-      'Bay thẳng Asiana Airlines hoặc Vietnam Airlines đến sân bay Incheon',
-      'Khách sạn 4 sao trung tâm Myeongdong (đi bộ 2 phút ra phố ẩm thực)',
-      'Xe riêng đón từ sân bay Quốc tế Incheon về tận sảnh khách sạn',
-      'Tặng thẻ tàu T-Money nạp sẵn tiền + SIM 4G Data không giới hạn',
-      'Bộ công cụ hướng dẫn điền K-ETA / Q-Code y tế chuẩn chỉnh tiếng Việt'
+      'Thông tin chuyến bay sẽ được xác nhận theo ngày khởi hành và nhà cung cấp.',
+      'Thông tin khách sạn, hạng phòng và vị trí sẽ được xác nhận trong báo giá.',
+      'Phương án di chuyển sân bay cần được xác nhận theo nhu cầu.',
+      'Gợi ý phương tiện và kết nối di động theo điều kiện cung ứng thực tế.',
+      'Cẩm nang tham khảo và liên kết nguồn nhập cảnh chính thức'
     ],
     departureDates: ['2026-11-18', '2026-11-28', '2026-12-10', '2026-12-24', '2027-01-08'],
     flight: {
@@ -232,15 +232,15 @@ export const MOCK_TOURS: TourPackage[] = [
     duration: '5 Ngày 4 Đêm',
     image: japanImage,
     pricePerPerson: 22800000,
-    rating: 4.95,
-    reviewCount: 412,
-    tagline: 'Gom trọn Vé bay All Nippon Airways + Khách sạn Shinjuku + Tàu Shinkansen + HDV tiếng Nhật-Việt + Hướng dẫn Visit Japan Web',
+    rating: 0,
+    reviewCount: 0,
+    tagline: 'Hành trình mẫu tại Nhật Bản; giá, lưu trú, phương tiện và điều kiện nhập cảnh cần xác minh trước khi đặt',
     highlights: [
-      'Hãng hàng không 5 sao All Nippon Airways (ANA) hoặc Japan Airlines',
-      'Khách sạn 4 sao cao cấp tại Shinjuku trung tâm Tokyo',
-      'Vé tàu siêu tốc Shinkansen trải nghiệm ngắm núi Phú Sĩ',
-      'Xe riêng đón tiễn sân bay Narita / Haneda tiện lợi',
-      'Bộ hướng dẫn số chuẩn bị hồ sơ & khai báo Visit Japan Web (Hải quan & Nhập cảnh)'
+      'Thông tin chuyến bay sẽ được xác nhận theo ngày khởi hành và nhà cung cấp.',
+      'Thông tin khách sạn, hạng phòng và vị trí sẽ được xác nhận trong báo giá.',
+      'Gợi ý phương tiện liên tỉnh; vé và tuyến thực tế cần được xác nhận.',
+      'Phương án di chuyển sân bay cần được xác nhận theo nhu cầu.',
+      'Cẩm nang tham khảo và liên kết nguồn nhập cảnh chính thức'
     ],
     departureDates: ['2026-11-20', '2026-12-01', '2026-12-15', '2026-12-30', '2027-01-15'],
     flight: {
