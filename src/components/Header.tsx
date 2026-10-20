@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
               <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-16 sm:h-[68px] w-auto max-w-[240px] object-contain" />
             </button>
 
-            <nav aria-label="Điều hướng chính" className="hidden lg:flex h-full items-center gap-1">
+            <nav aria-label="Điều hướng chính" className="hidden 2xl:flex h-full items-center gap-1">
               {navItems.map((item) => {
                 const active = currentTab === item.id;
                 return <button
@@ -93,14 +93,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
                 aria-expanded={mobileMenuOpen}
-                className="lg:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
+                className="2xl:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
-          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="lg:hidden pb-4 pt-1 border-t border-slate-100">
+          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="2xl:hidden pb-4 pt-1 border-t border-slate-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {navItems.map((item) => {
                 const active = currentTab === item.id;
