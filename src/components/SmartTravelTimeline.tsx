@@ -39,21 +39,38 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
       <label htmlFor="itinerary-code-search" className="block text-sm font-bold text-slate-900">
         Tra cứu lịch trình theo mã
       </label>
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
-        <input
-          id="itinerary-code-search"
-          type="search"
-          value={searchCode}
-          onChange={(event) => {
-            setSearchCode(event.target.value);
-            setSelectedSearchBookingId('');
-          }}
-          placeholder="Nhập mã lịch trình hoặc mã vé..."
-          autoComplete="off"
-          className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
-        />
-      </div>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSelectedSearchBookingId('');
+        }}
+        className="flex flex-col gap-2 sm:flex-row"
+      >
+        <div className="relative min-w-0 flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <input
+            id="itinerary-code-search"
+            type="search"
+            value={searchCode}
+            onChange={(event) => {
+              setSearchCode(event.target.value);
+              setSelectedSearchBookingId('');
+            }}
+            placeholder="Nhập mã lịch trình (bắt buộc)..."
+            autoComplete="off"
+            required
+            aria-required="true"
+            className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          />
+        </div>
+        <button
+          type="submit"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#0C1B2E] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#142C45] focus:outline-none focus:ring-2 focus:ring-indigo-300 focus:ring-offset-2"
+        >
+          <Search className="h-4 w-4" aria-hidden="true" />
+          Tra cứu
+        </button>
+      </form>
       {normalizedSearchCode && (
         matchingBookings.length > 1 ? (
           <div className="space-y-2" role="list" aria-label="Kết quả tra cứu">
