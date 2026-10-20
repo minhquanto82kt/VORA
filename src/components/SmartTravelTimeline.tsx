@@ -114,11 +114,11 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
         {searchPanel}
         <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center">
           <h3 className="text-lg font-bold text-slate-800">
-            {normalizedSearchCode ? 'Chọn lịch trình từ kết quả tra cứu' : 'Chưa có chuyến đi nào sắp khởi hành'}
+            {normalizedSearchCode ? (matchingBookings.length > 1 ? 'Chọn lịch trình từ kết quả tra cứu' : 'Không có kết quả phù hợp') : 'Chưa có chuyến đi nào sắp khởi hành'}
           </h3>
           <p className="mt-2 text-sm text-slate-500">
             {normalizedSearchCode
-              ? 'Nếu không thấy mã phù hợp, hãy kiểm tra mã lịch trình hoặc đăng nhập đúng tài khoản đã đặt tour.'
+              ? (matchingBookings.length > 1 ? 'Chọn một mã trong danh sách để mở chi tiết lịch trình.' : 'Hãy kiểm tra mã lịch trình hoặc đăng nhập đúng tài khoản đã đặt tour.')
               : 'Nhập mã lịch trình ở phía trên để tra cứu chuyến đi đã đặt.'}
           </p>
         </div>
