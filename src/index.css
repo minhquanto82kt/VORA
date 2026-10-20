@@ -33,12 +33,36 @@
   --color-sky-600: #9F7D35;
 }
 
-/* Keep page canvas aligned with the warm, premium palette. */
+/* Keep the application flush to the viewport and prevent accidental horizontal scrolling. */
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
 html {
   background: #FAF9F6;
+  overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
   color: #1A2A3A;
   background: #FAF9F6;
+  overflow-x: clip;
 }
+
+#root {
+  overflow-x: clip;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
