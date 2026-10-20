@@ -19,7 +19,7 @@ import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
   ShieldCheck, Plane, Building, UserCheck, CheckCircle2,
-  ArrowRight, Search, Sparkles, BookOpen, Clock, HeartHandshake, Smartphone
+  ArrowRight, Search, Sparkles, BookOpen, Clock, HeartHandshake, Smartphone, Compass
 } from 'lucide-react';
 
 const MainAppContent: React.FC = () => {
@@ -63,7 +63,7 @@ const MainAppContent: React.FC = () => {
     if (guests) setBookingGuests(guests);
   };
 
-  const handleOpenGuideFromTour = (_tour: TourPackage) => {
+  const handleOpenGuideFromTour = (tour: TourPackage) => {
     setSelectedTourForDetail(null);
     setGuideInitialTour(tour);
     setCurrentTab('guidebook');
@@ -367,7 +367,7 @@ const MainAppContent: React.FC = () => {
         {/* VIEW 3: IMMIGRATION GUIDEBOOK & LIVE CSKH (Step 4) */}
         {currentTab === 'guidebook' && (
           <div className="py-10 px-4 sm:px-6 lg:px-8">
-            <ImmigrationGuideView initialTour={guideInitialTour} />
+            <ImmigrationGuideView />
           </div>
         )}
 
