@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
   Plane, Clock, MapPin, PhoneCall, CheckCircle2, AlertCircle,
-  Car, UserCheck, ShieldCheck, MessageCircle, ExternalLink
+  Car, UserCheck, ShieldCheck, MessageCircle, ExternalLink, Search
 } from 'lucide-react';
 import { Booking } from '../types';
 import { MOCK_TOURS } from '../data/mockTours';
@@ -17,8 +17,67 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
   activeBookingId,
   onOpenGuide
 }) => {
-  const currentBooking = bookings.find(b => b.id === activeBookingId) || bookings[0];
+  const [searchCode, setSearchCode] = useState('');
+  const [selectedSearchBookingId, setSelectedSearchBookingId] = useState('');
+  const normalizedSearchCode = searchCode.trim().toLowerCase();
+  const matchingBookings = normalizedSearchCode
+    ? bookings.filter((booking) =>
+        booking.id.toLowerCase().includes(normalizedSearchCode) ||
+        booking.pnrCode.toLowerCase().includes(normalizedSearchCode)
+      )
+    : [];
+  const currentBooking = normalizedSearchCode
+    ? bookings.find((booking) =>
+        booking.id === selectedSearchBookingId &&
+        matchingBookings.some((match) => match.id === booking.id)
+      ) || (matchingBookings.length === 1 ? matchingBookings[0] : null)
+    : bookings.find(b => b.id === activeBookingId) || bookings[0];
   const tour = MOCK_TOURS.find(t => t.id === currentBooking?.tourId) || MOCK_TOURS[0];
+
+  const searchPanel = (
+    <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3" aria-label="Tra cứu lịch trình">
+      <label htmlFor="itinerary-code-search" className="block text-sm font-bold text-slate-900">
+        Tra cứu lịch trình theo mã
+      </label>
+      <div className="relative">
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <input
+          id="itinerary-code-search"
+          type="search"
+          value={searchCode}
+          onChange={(event) => {
+            setSearchCode(event.target.value);
+            setSelectedSearchBookingId('');
+          }}
+          placeholder="Nhập mã lịch trình hoặc mã vé..."
+          autoComplete="off"
+          className="w-full rounded-xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
+      </div>
+      {normalizedSearchCode && (
+        matchingBookings.length > 1 ? (
+          <div className="space-y-2" role="list" aria-label="Kết quả tra cứu">
+            <p className="text-xs text-slate-500">Tìm thấy {matchingBookings.length} lịch trình. Chọn mã cần xem:</p>
+            {matchingBookings.map((booking) => (
+              <button
+                key={booking.id}
+                type="button"
+                onClick={() => setSelectedSearchBookingId(booking.id)}
+                className={`flex w-full flex-col gap-1 rounded-xl border px-3 py-3 text-left transition sm:flex-row sm:items-center sm:justify-between ${selectedSearchBookingId === booking.id ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'}`}
+              >
+                <span className="font-mono text-xs font-bold text-indigo-700">{booking.id}</span>
+                <span className="text-xs text-slate-600">{booking.tourTitle} · {booking.departureDate}</span>
+              </button>
+            ))}
+          </div>
+        ) : matchingBookings.length === 0 ? (
+          <p className="text-sm text-amber-700" role="status">Không tìm thấy lịch trình có mã “{searchCode.trim()}”. Hãy kiểm tra lại mã và thử lại.</p>
+        ) : (
+          <p className="text-xs text-emerald-700" role="status">Đã tìm thấy lịch trình {matchingBookings[0].id}.</p>
+        )
+      )}
+    </section>
+  );
 
   // Checklist state for reminders
   const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({
@@ -51,8 +110,18 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
 
   if (!currentBooking) {
     return (
-      <div className="max-w-4xl mx-auto p-12 text-center bg-white rounded-2xl border border-slate-200">
-        <h3 className="text-lg font-bold text-slate-800">Chưa có chuyến đi nào sắp khởi hành</h3>
+      <div className="max-w-4xl mx-auto space-y-4">
+        {searchPanel}
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-12 text-center">
+          <h3 className="text-lg font-bold text-slate-800">
+            {normalizedSearchCode ? (matchingBookings.length > 1 ? 'Chọn lịch trình từ kết quả tra cứu' : 'Không có kết quả phù hợp') : 'Chưa có chuyến đi nào sắp khởi hành'}
+          </h3>
+          <p className="mt-2 text-sm text-slate-500">
+            {normalizedSearchCode
+              ? (matchingBookings.length > 1 ? 'Chọn một mã trong danh sách để mở chi tiết lịch trình.' : 'Hãy kiểm tra mã lịch trình hoặc đăng nhập đúng tài khoản đã đặt tour.')
+              : 'Nhập mã lịch trình ở phía trên để tra cứu chuyến đi đã đặt.'}
+          </p>
+        </div>
       </div>
     );
   }
@@ -81,6 +150,8 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
           </p>
         </div>
       </div>
+
+      {searchPanel}
 
       {/* Countdown Card (Single-elevation, Tabular figures) */}
       <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
