@@ -26,7 +26,7 @@ const MainAppContent: React.FC = () => {
   const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support'>('tours');
+  const [currentTab, setCurrentTab] = useState<'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support' | 'about'>('tours');
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
@@ -391,6 +391,23 @@ const MainAppContent: React.FC = () => {
 
         {/* CUSTOMER SUPPORT: FAQ, SUBMIT REQUEST AND TRACK REQUEST STATUS */}
         {currentTab === 'support' && <CustomerSupportView />}
+
+        {/* ABOUT VORA */}
+        {currentTab === 'about' && (
+          <section className="bg-[#FAF9F6] px-4 py-16 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-5xl">
+              <span className="inline-flex rounded-full border border-[#EAE1CA] bg-[#F0EDE5] px-3 py-1.5 text-xs font-bold text-[#9F7D35]">VORA TRAVEL GUIDE</span>
+              <h1 className="mt-5 max-w-3xl text-3xl font-black tracking-tight text-[#0C1B2E] sm:text-5xl">Về chúng tôi</h1>
+              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-600">VORA giúp bạn tập trung thông tin cần thiết để lên kế hoạch cho chuyến đi, từ khám phá tour đến cẩm nang chuẩn bị và hỗ trợ trong hành trình.</p>
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-2xl border border-[#E4E0D7] bg-white p-6"><Compass className="mb-4 h-6 w-6 text-[#9F7D35]" /><h2 className="font-bold text-[#0C1B2E]">Khám phá dễ dàng</h2><p className="mt-2 text-sm leading-6 text-slate-600">Tìm hiểu các lựa chọn tour và điểm đến nổi bật.</p></div>
+                <div className="rounded-2xl border border-[#E4E0D7] bg-white p-6"><BookOpen className="mb-4 h-6 w-6 text-[#9F7D35]" /><h2 className="font-bold text-[#0C1B2E]">Chuẩn bị chủ động</h2><p className="mt-2 text-sm leading-6 text-slate-600">Tham khảo cẩm nang và checklist trước chuyến đi.</p></div>
+                <div className="rounded-2xl border border-[#E4E0D7] bg-white p-6"><HeartHandshake className="mb-4 h-6 w-6 text-[#9F7D35]" /><h2 className="font-bold text-[#0C1B2E]">Hỗ trợ xuyên suốt</h2><p className="mt-2 text-sm leading-6 text-slate-600">Gửi yêu cầu và theo dõi thông tin chuyến đi tại một nơi.</p></div>
+              </div>
+              <button onClick={() => setCurrentTab('tours')} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#0C1B2E] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#142C45]">Khám phá tour <ArrowRight className="h-4 w-4" /></button>
+            </div>
+          </section>
+        )}
 
         {/* VIEW 5: CSAT REVIEWS & REWARD VOUCHER (Step 6) */}
         {currentTab === 'csat' && (
