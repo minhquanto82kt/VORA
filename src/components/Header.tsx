@@ -24,6 +24,7 @@ const navItems: { id: AppTab; label: string; shortLabel: string; icon: React.Ele
   { id: 'about', label: 'Về chúng tôi', shortLabel: 'Về VORA', icon: Info },
   { id: 'csat', label: 'Đánh giá', shortLabel: 'Đánh giá', icon: Headset },
 ];
+const primaryNavItems = navItems.slice(0, 5);
 
 export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenProfile }) => {
   const { user } = useAuth();
@@ -58,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
             </button>
 
             <nav aria-label="Điều hướng chính" className="hidden xl:flex h-full min-w-0 flex-1 items-center justify-center gap-0.5">
-              {navItems.map((item) => {
+              {primaryNavItems.map((item) => {
                 const active = currentTab === item.id;
                 return <button
                   key={item.id}
@@ -94,14 +95,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
                 aria-expanded={mobileMenuOpen}
-                className="xl:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
+                className="w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
-          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="xl:hidden pb-4 pt-1 border-t border-slate-100">
+          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="pb-4 pt-3 border-t border-slate-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {navItems.map((item) => {
                 const active = currentTab === item.id;
