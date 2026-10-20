@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import {
   UserRound, Compass, FileText, PlaneTakeoff, Menu, X, ChevronDown,
-  Headset, CalendarDays, PackageCheck, MapPin, BadgePercent
+  Headset, CalendarDays, PackageCheck, MapPin, BadgePercent, CircleHelp, Info
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-type AppTab = 'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support';
+type AppTab = 'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support' | 'about';
 
 interface HeaderProps {
   currentTab: AppTab;
@@ -15,13 +15,14 @@ interface HeaderProps {
 
 const navItems: { id: AppTab; label: string; shortLabel: string; icon: React.ElementType }[] = [
   { id: 'tours', label: 'Khám phá tour', shortLabel: 'Tour', icon: Compass },
-  { id: 'sales', label: 'Ưu đãi du lịch', shortLabel: 'Ưu đãi', icon: BadgePercent },
-  { id: 'digital-package', label: 'Đơn & hồ sơ chuyến đi', shortLabel: 'Đơn hàng', icon: PackageCheck },
-  { id: 'guide-services', label: 'HDV & hỗ trợ tự túc', shortLabel: 'HDV & hỗ trợ', icon: MapPin },
-  { id: 'guidebook', label: 'Cẩm nang du lịch', shortLabel: 'Cẩm nang', icon: FileText },
+  { id: 'sales', label: 'Ưu đãi', shortLabel: 'Ưu đãi', icon: BadgePercent },
+  { id: 'guide-services', label: 'HDV & hỗ trợ', shortLabel: 'HDV', icon: MapPin },
+  { id: 'guidebook', label: 'Cẩm nang', shortLabel: 'Cẩm nang', icon: FileText },
+  { id: 'digital-package', label: 'Đơn & hồ sơ', shortLabel: 'Đơn hàng', icon: PackageCheck },
   { id: 'timeline', label: 'Lịch trình', shortLabel: 'Lịch trình', icon: CalendarDays },
-  { id: 'csat', label: 'Đánh giá dịch vụ', shortLabel: 'Đánh giá', icon: Headset },
-  { id: 'support', label: 'Trung tâm hỗ trợ', shortLabel: 'CSKH', icon: Headset },
+  { id: 'support', label: 'Q&A', shortLabel: 'Q&A', icon: CircleHelp },
+  { id: 'about', label: 'Về chúng tôi', shortLabel: 'Về VORA', icon: Info },
+  { id: 'csat', label: 'Đánh giá', shortLabel: 'Đánh giá', icon: Headset },
 ];
 
 export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenProfile }) => {
@@ -56,14 +57,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
               <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-16 sm:h-[68px] w-auto max-w-[240px] object-contain" />
             </button>
 
-            <nav aria-label="Điều hướng chính" className="hidden 2xl:flex h-full items-center gap-1">
+            <nav aria-label="Điều hướng chính" className="hidden xl:flex h-full min-w-0 flex-1 items-center justify-center gap-0.5">
               {navItems.map((item) => {
                 const active = currentTab === item.id;
                 return <button
                   key={item.id}
                   onClick={() => navigate(item.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`relative h-full px-3 xl:px-3.5 flex items-center gap-2 text-[13px] font-semibold whitespace-nowrap transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:rounded-t-full after:transition-colors ${active ? 'text-slate-950 after:bg-[#C4A35A]' : 'text-slate-600 hover:text-slate-950 after:bg-transparent'}`}
+                  className={`relative h-full px-2 2xl:px-2.5 flex items-center gap-1.5 text-xs 2xl:text-[13px] font-semibold whitespace-nowrap transition-colors after:absolute after:bottom-0 after:left-3 after:right-3 after:h-[3px] after:rounded-t-full after:transition-colors ${active ? 'text-slate-950 after:bg-[#C4A35A]' : 'text-slate-600 hover:text-slate-950 after:bg-transparent'}`}
                 >
                   <item.icon className={`w-4 h-4 ${active ? 'text-[#9F7D35]' : 'text-slate-400'}`} />
                   {item.label}
@@ -93,14 +94,14 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? 'Đóng menu' : 'Mở menu'}
                 aria-expanded={mobileMenuOpen}
-                className="2xl:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
+                className="xl:hidden w-10 h-10 rounded-xl border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C4A35A]"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
-          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="2xl:hidden pb-4 pt-1 border-t border-slate-100">
+          {mobileMenuOpen && <nav aria-label="Điều hướng di động" className="xl:hidden pb-4 pt-1 border-t border-slate-100">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
               {navItems.map((item) => {
                 const active = currentTab === item.id;
