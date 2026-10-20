@@ -1,7 +1,7 @@
 import React from 'react';
 import {
   Compass, FileText, PackageCheck, CalendarDays,
-  Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles, UserRound, BadgePercent
+  Headset, ArrowUpRight, ShieldCheck, MapPin, Sparkles, UserRound, BadgePercent, Facebook
 } from 'lucide-react';
 
 type AppTab = 'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services';
@@ -26,6 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <p className="max-w-sm text-sm leading-7 text-slate-400">Lên kế hoạch chuyến đi, khám phá dịch vụ và chuẩn bị hành trang cần thiết — trong một trải nghiệm rõ ràng, dễ theo dõi.</p>
+            <a href="https://www.facebook.com/profile.php?id=61595092066212" target="_blank" rel="noopener noreferrer" aria-label="Theo dõi VORA trên Facebook" className="mt-5 inline-flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.035] px-4 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:border-[#D8BD82]/50 hover:text-[#D8BD82] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D8BD82]"><Facebook className="h-4 w-4" />Theo dõi VORA trên Facebook <ArrowUpRight className="h-3.5 w-3.5" /></a>
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-4">
               <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#D8BD82]" />
               <div>
