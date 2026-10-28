@@ -1,5 +1,14 @@
-import React, { useEffect, useState } from 'react';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useNavigate,
+  useParams,
+  useLocation,
+} from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
 import { BookingProvider, useBooking } from './context/BookingContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -15,19 +24,57 @@ import { GuideServicesView } from './components/GuideServicesView';
 import { CustomerSupportView } from './components/CustomerSupportView';
 import { SalePage } from './components/SalePage';
 import { JourneySteps, buildDefaultJourneySteps } from './components/JourneySteps';
+import { Toast, ToastMessage } from './components/Toast';
 import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
-  ShieldCheck, Plane, Building, CheckCircle2,
-  ArrowRight, Sparkles, BookOpen, HeartHandshake, Smartphone
+  CheckCircle2, ArrowRight, Sparkles, BookOpen
 } from 'lucide-react';
 
-const MainAppContent: React.FC = () => {
-  const { bookings, activeBooking, setActiveBooking } = useBooking();
+export type AppTab =
+  | 'tours'
+  | 'sales'
+  | 'digital-package'
+  | 'guidebook'
+  | 'timeline'
+  | 'csat'
+  | 'guide-services'
+  | 'support'
+  | 'about';
 
-  const [currentTab, setCurrentTab] = useState<'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support' | 'about'>('tours');
-  const [selectedDestinationFilter, setSelectedDestinationFilter] = useState<string>('all');
+const TAB_TO_PATH: Record<AppTab, string> = {
+  tours: '/',
+  sales: '/offers',
+  'digital-package': '/my-trips',
+  guidebook: '/guidebook',
+  timeline: '/timeline',
+  'guide-services': '/guides',
+  support: '/support',
+  about: '/about',
+  csat: '/csat',
+};
+
+function pathToTab(pathname: string): AppTab {
+  if (pathname.startsWith('/tours/')) return 'tours';
+  if (pathname.startsWith('/offers')) return 'sales';
+  if (pathname.startsWith('/my-trips')) return 'digital-package';
+  if (pathname.startsWith('/guidebook')) return 'guidebook';
+  if (pathname.startsWith('/timeline')) return 'timeline';
+  if (pathname.startsWith('/guides')) return 'guide-services';
+  if (pathname.startsWith('/support')) return 'support';
+  if (pathname.startsWith('/about')) return 'about';
+  if (pathname.startsWith('/csat')) return 'csat';
+  return 'tours';
+}
+
+const MainAppContent: React.FC = () => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { bookings, activeBooking, setActiveBooking } = useBooking();
+  const currentTab = pathToTab(location.pathname);
+
+  const [selectedDestinationFilter, setSelectedDestinationFilter] = useState('all');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
   const [catalogMessage, setCatalogMessage] = useState<string | undefined>(undefined);
@@ -43,244 +90,186 @@ const MainAppContent: React.FC = () => {
     return () => { cancelled = true; };
   }, []);
 
-  const [selectedTourForDetail, setSelectedTourForDetail] = useState<TourPackage | null>(null);
   const [selectedTourForBooking, setSelectedTourForBooking] = useState<TourPackage | null>(null);
-  const [bookingDate, setBookingDate] = useState<string>(() => {
+  const [bookingDate, setBookingDate] = useState(() => {
     const date = new Date();
     date.setDate(date.getDate() + 14);
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   });
-  const [bookingGuests, setBookingGuests] = useState<number>(2);
-  const [isProfileOpen, setIsProfileOpen] = useState<boolean>(false);
-  const [guideInitialTour, setGuideInitialTour] = useState<TourPackage | undefined>(undefined);
+  const [bookingGuests, setBookingGuests] = useState(2);
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const selectTab = useCallback((tab: AppTab) => {
+    navigate(TAB_TO_PATH[tab]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [navigate]);
 
   const filteredTours = selectedDestinationFilter === 'all'
     ? catalogTours
     : catalogTours.filter(t => t.destination.toLowerCase() === selectedDestinationFilter.toLowerCase());
 
   const handleStartBooking = (tour: TourPackage, date?: string, guests?: number) => {
-    setSelectedTourForDetail(null);
     setSelectedTourForBooking(tour);
     if (date) setBookingDate(date);
     if (guests) setBookingGuests(guests);
   };
 
-  const handleOpenGuideFromTour = (tour: TourPackage) => {
-    setSelectedTourForDetail(null);
-    setGuideInitialTour(tour);
-    setCurrentTab('guidebook');
+  const handleOpenGuideFromTour = (_tour: TourPackage) => {
+    selectTab('guidebook');
   };
 
   const handleBookingSuccess = (newBooking: Booking) => {
     setSelectedTourForBooking(null);
     setActiveBooking(newBooking);
-    setCurrentTab('digital-package');
+    setToast({
+      id: newBooking.id,
+      title: 'Đã gửi yêu cầu đặt tour thành công',
+      description: `${newBooking.tourTitle} · Mã ${newBooking.pnrCode || newBooking.id.slice(0, 8).toUpperCase()}. Xem trong Chuyến đi của tôi.`,
+    });
+    navigate('/my-trips');
   };
 
   const handleViewTourDetail = (tour: TourPackage) => {
-    setSelectedTourForDetail(tour);
+    navigate(`/tours/${tour.id}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCloseTourDetail = () => {
-    setSelectedTourForDetail(null);
-    setCurrentTab('tours');
-    requestAnimationFrame(() => {
-      document.getElementById('tour-collection')?.scrollIntoView({ behavior: 'smooth' });
-    });
-  };
-
   const completedBookings = bookings.filter(b => b.status === 'completed');
-
   const journeySteps = buildDefaultJourneySteps(
     HERO_IMAGE,
     [MOCK_TOURS[0]?.image, MOCK_TOURS[1]?.image, MOCK_TOURS[2]?.image].filter(Boolean) as string[]
   );
 
   const handleStepAction = (stepId: number) => {
-    if (stepId === 1) {
-      document.getElementById('tour-collection')?.scrollIntoView({ behavior: 'smooth' });
-    } else if (stepId === 2) {
-      if (catalogTours[0]) handleStartBooking(catalogTours[0]);
-    } else if (stepId === 3) {
-      setCurrentTab('digital-package');
-    } else if (stepId === 4) {
-      setCurrentTab('guidebook');
-    } else if (stepId === 5) {
-      setCurrentTab('timeline');
-    } else if (stepId === 6) {
-      setCurrentTab('csat');
-    }
+    if (stepId === 1) document.getElementById('tour-collection')?.scrollIntoView({ behavior: 'smooth' });
+    else if (stepId === 2 && catalogTours[0]) handleStartBooking(catalogTours[0]);
+    else if (stepId === 3) selectTab('digital-package');
+    else if (stepId === 4) selectTab('guidebook');
+    else if (stepId === 5) selectTab('timeline');
+    else if (stepId === 6) selectTab('csat');
   };
 
-  if (selectedTourForDetail) {
-    return (
-      <div className="min-h-screen bg-[#FAF9F6] flex flex-col font-sans text-[#1A2A3A]">
-        <Header
-          currentTab="tours"
-          onSelectTab={(tab) => {
-            setSelectedTourForDetail(null);
-            setCurrentTab(tab);
-          }}
-          onOpenProfile={() => setIsProfileOpen(true)}
-        />
-        <main className="flex-1">
-          <TourDetailPage
-            tour={selectedTourForDetail}
-            onClose={handleCloseTourDetail}
-            onProceedToBooking={(t, date, guests) => handleStartBooking(t, date, guests)}
-            onOpenGuide={(t) => handleOpenGuideFromTour(t)}
-          />
-        </main>
-        <Footer onSelectTab={(tab) => {
-          setSelectedTourForDetail(null);
-          setCurrentTab(tab as any);
-        }} />
-        {selectedTourForBooking && (
-          <BookingModal
-            tour={selectedTourForBooking}
-            departureDate={bookingDate}
-            guestCount={bookingGuests}
-            onClose={() => setSelectedTourForBooking(null)}
-            onBookingSuccess={handleBookingSuccess}
-          />
+  const toursHome = (
+    <div>
+      <section className="relative overflow-hidden bg-[#FAF9F6] border-b border-[#E4E0D7]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#9F7D35] bg-[#F0EDE5] px-3 py-1.5 rounded-lg border border-[#EAE1CA]">
+                <Sparkles className="w-3.5 h-3.5 text-[#9F7D35]" />
+                <span>Trung Quốc · Nhật Bản · Hàn Quốc | VORA Travel Guide</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
+                Tìm Kiếm & "Gom" Mọi Thứ Vào Một Chỗ
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                VORA tập trung vào Trung Quốc, Nhật Bản và Hàn Quốc. Tham khảo tour, gửi yêu cầu HDV và cẩm nang thủ tục trước chuyến đi.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#tour-collection" className="px-6 py-3 bg-[#0C1B2E] hover:bg-[#142C45] text-white font-bold text-xs rounded-xl flex items-center gap-2">
+                  Khám Phá Tour <ArrowRight className="w-4 h-4" />
+                </a>
+                <button type="button" onClick={() => selectTab('sales')} className="px-5 py-3 bg-[#F0EDE5] hover:bg-[#EAE1CA] text-[#0C1B2E] font-bold text-xs rounded-xl border border-[#EAE1CA] flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#9F7D35]" /> Xem ưu đãi chào khách
+                </button>
+                <button type="button" onClick={() => selectTab('guidebook')} className="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-emerald-600" /> Cẩm nang
+                </button>
+              </div>
+            </div>
+            <div className="lg:col-span-5">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[16/10] bg-slate-100 border border-slate-200">
+                <img src={HERO_IMAGE} alt="VORA" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4" /> Hồ Sơ Du Lịch Số Tích Hợp Sẵn
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <JourneySteps steps={journeySteps} onStepAction={handleStepAction} />
+
+      <section id="tour-collection" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Điểm Đến Nổi Bật 2026</span>
+            <h2 className="text-2xl font-black text-slate-900 mt-1">Tour Trung Quốc, Nhật Bản và Hàn Quốc</h2>
+          </div>
+          <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl text-xs font-medium">
+            {[{ id: 'all', label: 'Tất Cả' }, { id: 'Trung Quốc', label: 'Trung Quốc' }, { id: 'Hàn Quốc', label: 'Hàn Quốc' }, { id: 'Nhật Bản', label: 'Nhật Bản' }].map((f) => (
+              <button key={f.id} type="button" onClick={() => setSelectedDestinationFilter(f.id)} className={`px-3 py-1.5 rounded-lg whitespace-nowrap ${selectedDestinationFilter === f.id ? 'bg-white text-indigo-700 font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}>{f.label}</button>
+            ))}
+          </div>
+        </div>
+        {catalogMessage && (
+          <div className={`mb-4 rounded-xl border px-4 py-3 text-xs ${catalogSource === 'supabase' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`} role="status">
+            {catalogSource === 'supabase' ? 'Đang tải danh sách tour từ Supabase.' : catalogMessage}
+          </div>
         )}
-        <ProfileModal
-          isOpen={isProfileOpen}
-          onClose={() => setIsProfileOpen(false)}
-          onViewBooking={(b) => {
-            setActiveBooking(b);
-            setSelectedTourForDetail(null);
-            setCurrentTab('digital-package');
-          }}
-        />
-      </div>
-    );
-  }
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredTours.map((tour) => (
+            <TourCard key={tour.id} tour={tour} onViewDetail={handleViewTourDetail} onBookNow={handleStartBooking} />
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex flex-col font-sans text-[#1A2A3A]">
-      <Header
-        currentTab={currentTab}
-        onSelectTab={setCurrentTab}
-        onOpenProfile={() => setIsProfileOpen(true)}
-      />
-
+      <Header currentTab={currentTab} onSelectTab={selectTab} onOpenProfile={() => setIsProfileOpen(true)} />
       <main className="flex-1">
-        {currentTab === 'tours' && (
-          <div>
-            <section className="relative overflow-hidden bg-[#FAF9F6] border-b border-[#E4E0D7]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                  <div className="lg:col-span-7 space-y-6">
-                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#9F7D35] bg-[#F0EDE5] px-3 py-1.5 rounded-lg border border-[#EAE1CA]">
-                      <Sparkles className="w-3.5 h-3.5 text-[#9F7D35]" />
-                      <span>Trung Quốc · Nhật Bản · Hàn Quốc | VORA Travel Guide</span>
-                    </div>
-                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-[1.15]">
-                      Tìm Kiếm & "Gom" Mọi Thứ Vào Một Chỗ
-                    </h1>
-                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-                      VORA tập trung vào ba điểm đến: Trung Quốc, Nhật Bản và Hàn Quốc. Khách hàng có thể tham khảo tour, gửi yêu cầu hướng dẫn viên, xây dựng lịch trình riêng và tìm hướng dẫn chuẩn bị thủ tục trước chuyến đi.
-                    </p>
-                    <div className="flex flex-wrap items-center gap-3 pt-2">
-                      <a href="#tour-collection" className="px-6 py-3 bg-[#0C1B2E] hover:bg-[#142C45] text-white font-bold text-xs rounded-xl shadow-sm transition-colors flex items-center gap-2">
-                        <span>Khám Phá Tour Trung · Nhật · Hàn</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </a>
-                      <button onClick={() => setCurrentTab('guidebook')} className="px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors flex items-center gap-2">
-                        <BookOpen className="w-4 h-4 text-emerald-600" />
-                        <span>Xem Cẩm Nang Tự Khai Báo</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div className="lg:col-span-5">
-                    <div className="relative rounded-2xl overflow-hidden shadow-xl aspect-[16/10] bg-slate-100 border border-slate-200">
-                      <img src={HERO_IMAGE} alt="VORA du lịch quốc tế tự túc" referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
-                      <div className="absolute bottom-4 left-4 right-4 text-white">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
-                          <CheckCircle2 className="w-4 h-4" />
-                          <span>Hồ Sơ Du Lịch Số Tích Hợp Sẵn</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <JourneySteps steps={journeySteps} onStepAction={handleStepAction} />
-
-            <section id="tour-collection" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
-                <div>
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Điểm Đến Nổi Bật 2026</span>
-                  <h2 className="text-2xl font-black text-slate-900 mt-1">Tour Trung Quốc, Nhật Bản và Hàn Quốc</h2>
-                </div>
-                <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-xl text-xs font-medium">
-                  {[{ id: 'all', label: 'Tất Cả' }, { id: 'Trung Quốc', label: 'Trung Quốc' }, { id: 'Hàn Quốc', label: 'Hàn Quốc' }, { id: 'Nhật Bản', label: 'Nhật Bản' }].map((f) => (
-                    <button key={f.id} onClick={() => setSelectedDestinationFilter(f.id)} className={`px-3 py-1.5 rounded-lg transition-colors whitespace-nowrap ${selectedDestinationFilter === f.id ? 'bg-white text-indigo-700 font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900'}`}>{f.label}</button>
-                  ))}
-                </div>
-              </div>
-              {catalogMessage && (
-                <div className={`mb-4 rounded-xl border px-4 py-3 text-xs ${catalogSource === 'supabase' ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'}`} role="status">
-                  {catalogSource === 'supabase' ? 'Đang tải danh sách tour từ Supabase.' : catalogMessage}
-                </div>
-              )}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {filteredTours.map((tour) => (
-                  <TourCard key={tour.id} tour={tour} onViewDetail={handleViewTourDetail} onBookNow={handleStartBooking} />
-                ))}
-              </div>
-            </section>
-          </div>
-        )}
-
-        {currentTab === 'sales' && <SalePage tours={catalogTours} onBookNow={(tour) => handleStartBooking(tour)} />}
-
-        {currentTab === 'digital-package' && (
-          <DigitalPackageView
-            bookings={bookings}
-            activeBookingId={activeBooking?.id}
-            onSelectBooking={(b) => setActiveBooking(b)}
-            onOpenGuideBook={(t) => { setGuideInitialTour(t); setCurrentTab('guidebook'); }}
-            onGoToTimeline={() => setCurrentTab('timeline')}
-          />
-        )}
-
-        {currentTab === 'guidebook' && <ImmigrationGuideView />}
-
-        {currentTab === 'timeline' && (
-          <SmartTravelTimeline bookings={bookings} activeBookingId={activeBooking?.id} onOpenGuide={() => setCurrentTab('guidebook')} />
-        )}
-
-        {currentTab === 'guide-services' && (
-          <GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />
-        )}
-
-        {currentTab === 'support' && <CustomerSupportView />}
-
-        {currentTab === 'about' && (
-          <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center">
+        <Routes>
+          <Route path="/" element={toursHome} />
+          <Route path="/tours/:tourId" element={
+            <TourDetailRoute
+              tours={catalogTours}
+              onClose={() => {
+                navigate('/');
+                requestAnimationFrame(() => document.getElementById('tour-collection')?.scrollIntoView({ behavior: 'smooth' }));
+              }}
+              onProceedToBooking={handleStartBooking}
+              onOpenGuide={handleOpenGuideFromTour}
+            />
+          } />
+          <Route path="/offers" element={<SalePage tours={catalogTours} onBookNow={handleStartBooking} onViewDetail={handleViewTourDetail} />} />
+          <Route path="/my-trips" element={
+            <DigitalPackageView
+              bookings={bookings}
+              activeBookingId={activeBooking?.id}
+              onSelectBooking={(b) => setActiveBooking(b)}
+              onOpenGuideBook={() => selectTab('guidebook')}
+              onGoToTimeline={() => selectTab('timeline')}
+            />
+          } />
+          <Route path="/guidebook" element={<ImmigrationGuideView />} />
+          <Route path="/timeline" element={
+            <SmartTravelTimeline bookings={bookings} activeBookingId={activeBooking?.id} onOpenGuide={() => selectTab('guidebook')} />
+          } />
+          <Route path="/guides" element={<GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />} />
+          <Route path="/support" element={<CustomerSupportView />} />
+          <Route path="/about" element={
+            <section className="py-16 max-w-4xl mx-auto px-4 text-center">
               <h1 className="text-3xl font-black text-[#0C1B2E]">Về VORA</h1>
-              <p className="mt-4 text-slate-600 leading-relaxed">VORA là nền tảng hỗ trợ lên kế hoạch du lịch quốc tế tập trung vào Trung Quốc, Nhật Bản và Hàn Quốc.</p>
-              <button onClick={() => setCurrentTab('tours')} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#0C1B2E] px-5 py-3 text-sm font-bold text-white hover:bg-[#142C45]">Khám phá tour <ArrowRight className="h-4 w-4" /></button>
+              <p className="mt-4 text-slate-600">Nền tảng hỗ trợ lên kế hoạch du lịch Trung · Nhật · Hàn.</p>
+              <button type="button" onClick={() => selectTab('tours')} className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#0C1B2E] px-5 py-3 text-sm font-bold text-white">Khám phá tour <ArrowRight className="h-4 w-4" /></button>
+            </section>
+          } />
+          <Route path="/csat" element={
+            <div className="py-10 px-4">
+              <CSATModal completedBookings={completedBookings.length > 0 ? completedBookings : bookings} onDone={() => setIsProfileOpen(true)} />
             </div>
-          </section>
-        )}
-
-        {currentTab === 'csat' && (
-          <div className="py-10 px-4 sm:px-6 lg:px-8">
-            <CSATModal completedBookings={completedBookings.length > 0 ? completedBookings : bookings} onDone={() => setIsProfileOpen(true)} />
-          </div>
-        )}
+          } />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
-
-      <Footer onSelectTab={setCurrentTab as any} />
-
+      <Footer onSelectTab={selectTab as any} />
       {selectedTourForBooking && (
         <BookingModal
           tour={selectedTourForBooking}
@@ -290,22 +279,46 @@ const MainAppContent: React.FC = () => {
           onBookingSuccess={handleBookingSuccess}
         />
       )}
-
       <ProfileModal
         isOpen={isProfileOpen}
         onClose={() => setIsProfileOpen(false)}
-        onViewBooking={(b) => { setActiveBooking(b); setCurrentTab('digital-package'); }}
+        onViewBooking={(b) => { setActiveBooking(b); navigate('/my-trips'); }}
       />
+      <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>
+  );
+};
+
+const TourDetailRoute: React.FC<{
+  tours: TourPackage[];
+  onClose: () => void;
+  onProceedToBooking: (tour: TourPackage, date: string, guests: number) => void;
+  onOpenGuide: (tour: TourPackage) => void;
+}> = ({ tours, onClose, onProceedToBooking, onOpenGuide }) => {
+  const { tourId } = useParams<{ tourId: string }>();
+  const tour = tours.find((t) => t.id === tourId || t.slug === tourId) || null;
+  if (!tour) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+        <h1 className="text-xl font-black text-slate-900">Không tìm thấy tour</h1>
+        <p className="mt-2 text-sm text-slate-600">Tour có thể đã bị gỡ hoặc link không còn hiệu lực.</p>
+        <button type="button" onClick={onClose} className="mt-6 rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-white">Về danh sách tour</button>
+      </div>
+    );
+  }
+  return (
+    <TourDetailPage tour={tour} onClose={onClose} onProceedToBooking={onProceedToBooking} onOpenGuide={onOpenGuide} />
   );
 };
 
 export default function App() {
   return (
-    <AuthProvider>
-      <BookingProvider>
-        <MainAppContent />
-      </BookingProvider>
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <BookingProvider>
+          <MainAppContent />
+        </BookingProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
