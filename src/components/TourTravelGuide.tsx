@@ -94,13 +94,105 @@ const regionalGuides: Record<string, Guide> = {
     {day:3,title:'Khởi hành',morning:'Tham quan điểm gần nơi ở nếu đủ thời gian.',afternoon:'Di chuyển tới ga/điểm xe đã đặt.',evening:'Khởi hành.',places:[{name:'Donggung Palace and Wolji Pond',area:'Gyeongju',why:'Khu di tích cung điện và hồ, thường đẹp khi lên đèn.',time:'Kiểm tra giờ mở cửa hiện hành.',cost:'Có thể thu vé.',map:mapSearch('Donggung Palace and Wolji Pond'),note:'Không đặt sát giờ tàu/xe.'}]}]}
 };
 
-const guideFor = (tour: TourPackage): Guide => regionalGuides[tour.slug] || guides[tour.slug] || {
+const regionalFood: Record<string, Food[]> = {
+  'zhangjiajie-national-forest-tianmen-5d4n': [
+    {name:'Sanxiaguo (三下锅)',description:'Món hầm/nấu chung đặc trưng vùng Trương Gia Giới; hỏi rõ khẩu phần và mức cay.',budget:'Khoảng 40–100 CNY/người tùy quán',area:'Wulingyuan / trung tâm Zhangjiajie',map:mapSearch('Sanxiaguo restaurant Zhangjiajie')},
+    {name:'Mì gạo địa phương',description:'Bữa sáng/bữa nhanh; xem giá niêm yết và hỏi thành phần.',budget:'Khoảng 10–30 CNY/phần',area:'Gần khách sạn hoặc ga',map:mapSearch('rice noodles Zhangjiajie restaurant')}
+  ],
+  'xian-terracotta-warriors-silk-road-4d3n': [
+    {name:'Roujiamo (肉夹馍)',description:'Bánh mì kẹp thịt kiểu Thiểm Tây; hỏi loại nhân và khẩu phần.',budget:'Khoảng 10–25 CNY/cái',area:'Trung tâm / khu phố Hồi giáo',map:mapSearch('roujiamo restaurant Xi An')},
+    {name:'Mì biangbiang',description:'Mì bản rộng; có thể cay và khẩu phần lớn.',budget:'Khoảng 20–45 CNY/tô',area:'Khu trung tâm Tây An',map:mapSearch('biangbiang noodles Xi An')}
+  ],
+  'hangzhou-suzhou-west-lake-gardens-4d3n': [
+    {name:'Dongpo pork (东坡肉)',description:'Thịt kho kiểu Hàng Châu; phù hợp gọi chung, kiểm tra khẩu phần.',budget:'Khoảng 50–120 CNY/món',area:'Hàng Châu',map:mapSearch('Dongpo pork restaurant Hangzhou')},
+    {name:'Mì cá / món mì Giang Nam',description:'Chọn quán có menu và giá rõ; xác nhận nguyên liệu nếu dị ứng.',budget:'Khoảng 25–60 CNY/phần',area:'Hàng Châu / Tô Châu',map:mapSearch('local noodles restaurant Suzhou China')}
+  ],
+  'kyoto-nara-osaka-kansai-5d4n': [
+    {name:'Okonomiyaki và takoyaki',description:'Món đặc trưng Osaka; nhiều quán có menu giá tại chỗ.',budget:'Khoảng 700–2,000 JPY/món',area:'Namba / Dotonbori, Osaka',map:mapSearch('okonomiyaki takoyaki Osaka Dotonbori')},
+    {name:'Yudofu hoặc obanzai',description:'Món đậu phụ và bữa ăn kiểu Kyoto; kiểm tra suất ăn và giờ phục vụ.',budget:'Khoảng 1,500–3,500 JPY/bữa',area:'Kyoto',map:mapSearch('yudofu obanzai restaurant Kyoto')},
+    {name:'Mochi địa phương',description:'Món ngọt; lưu ý thành phần và dị ứng.',budget:'Khoảng 150–500 JPY/phần',area:'Nara Park / trung tâm Nara',map:mapSearch('mochi shop Nara Japan')}
+  ],
+  'fuji-kawaguchiko-hakone-nature-3d2n': [
+    {name:'Hōtō noodles',description:'Mì dẹt nấu rau trong nồi, đặc trưng Yamanashi.',budget:'Khoảng 1,000–1,800 JPY/tô',area:'Kawaguchiko',map:mapSearch('Hoto noodles restaurant Kawaguchiko')},
+    {name:'Bữa ăn địa phương tại Hakone',description:'Chọn nhà hàng gần ga/bến xe để giảm rủi ro lỡ chuyến.',budget:'Khoảng 1,200–3,000 JPY/bữa',area:'Hakone / Gora',map:mapSearch('local restaurant Hakone Gora')}
+  ],
+  'takayama-shirakawago-old-villages-4d3n': [
+    {name:'Hida beef',description:'Thịt bò Hida có nhiều mức giá; xem giá theo gram/phần trước khi gọi.',budget:'Khoảng 1,500–5,000 JPY tùy món',area:'Takayama Old Town',map:mapSearch('Hida beef restaurant Takayama')},
+    {name:'Mitarashi dango',description:'Bánh dango nướng với sốt; món ăn nhẹ khi đi phố cổ.',budget:'Khoảng 100–400 JPY/phần',area:'Sanmachi Suji, Takayama',map:mapSearch('mitarashi dango Takayama')}
+  ],
+  'busan-coast-gamcheon-food-4d3n': [
+    {name:'Milmyeon',description:'Mì lạnh kiểu Busan; hỏi mức cay và thành phần nước dùng.',budget:'Khoảng 8,000–13,000 KRW/tô',area:'Trung tâm Busan',map:mapSearch('milmyeon restaurant Busan')},
+    {name:'Eomuk và hải sản',description:'Món chả cá và hải sản; tại chợ nên xác nhận giá theo phần/cân và phí chế biến.',budget:'Khoảng 5,000–25,000 KRW tùy món',area:'Jagalchi / Nampo-dong',map:mapSearch('Busan eomuk seafood restaurant')}
+  ],
+  'jeju-volcanic-coast-nature-4d3n': [
+    {name:'Heukdwaeji (thịt heo đen Jeju)',description:'Món nướng thường tính theo phần; hỏi khẩu phần tối thiểu và phí kèm.',budget:'Khoảng 20,000–35,000 KRW/người trở lên',area:'Jeju City / Seogwipo',map:mapSearch('Jeju black pork restaurant')},
+    {name:'Mì lúa mạch hoặc hải sản',description:'Chọn quán gần tuyến xe; hỏi rõ nguyên liệu và giá theo phần.',budget:'Khoảng 8,000–20,000 KRW/bữa',area:'Jeju City / khu ven biển',map:mapSearch('Jeju local noodles seafood restaurant')}
+  ],
+  'gyeongju-silla-heritage-3d2n': [
+    {name:'Ssambap',description:'Cơm ăn kèm rau cuốn và món phụ; hỏi rõ giá theo người.',budget:'Khoảng 12,000–25,000 KRW/người',area:'Khu trung tâm di sản Gyeongju',map:mapSearch('ssambap restaurant Gyeongju')},
+    {name:'Hwangnam-ppang',description:'Bánh đậu đỏ đặc sản, phù hợp mua làm quà; kiểm tra hạn sử dụng.',budget:'Giá theo hộp và kích cỡ',area:'Trung tâm Gyeongju',map:mapSearch('Hwangnam bread Gyeongju')}
+  ]
+};
+
+const regionalLegs: Record<string, Leg[]> = {
+  'zhangjiajie-national-forest-tianmen-5d4n': [
+    {from:'Sân bay/ga Trương Gia Giới',to:'Khách sạn tại Wulingyuan',method:'Taxi/xe đặt trước hoặc xe buýt phù hợp',duration:'Khoảng 45–90 phút tùy điểm đến',budget:'Xác nhận giá trước khi lên xe',tip:'Đặt điểm đến bằng chữ Trung và thống nhất điểm đón chiều về.',map:mapSearch('Zhangjiajie airport to Wulingyuan transport')},
+    {from:'Wulingyuan',to:'Cổng công viên rừng quốc gia',method:'Đi bộ/xe buýt địa phương tùy nơi lưu trú',duration:'Khoảng 10–30 phút',budget:'Theo tuyến và vé nội khu',tip:'Xác nhận đúng cổng vào ghi trên vé; không tự ý đổi cổng nếu vé giới hạn.',map:mapSearch('Wulingyuan to Zhangjiajie National Forest Park entrance')},
+    {from:'Trung tâm Zhangjiajie',to:'Ga cáp treo Thiên Môn Sơn',method:'Taxi/xe buýt nội thành tới điểm tập trung trên vé',duration:'Khoảng 15–40 phút',budget:'Phương tiện và vé núi tính riêng',tip:'Đến đúng khung giờ; vận hành có thể thay đổi do thời tiết.',map:mapSearch('Zhangjiajie city to Tianmen Mountain cableway')}
+  ],
+  'xian-terracotta-warriors-silk-road-4d3n': [
+    {from:'Sân bay Xi’an Xianyang',to:'Trung tâm Tây An',method:'Metro/airport bus hoặc taxi chính thức',duration:'Khoảng 45–80 phút',budget:'Theo tuyến; taxi phụ thuộc giao thông',tip:'Kiểm tra giờ chuyến cuối và địa chỉ khách sạn bằng tiếng Trung.',map:mapSearch('Xi An Xianyang Airport to Bell Tower transport')},
+    {from:'Trung tâm Tây An',to:'Bảo tàng Đội quân đất nung',method:'Xe buýt/xe đặt trước hoặc tuyến kết hợp metro + bus',duration:'Khoảng 1–1.5 giờ mỗi chiều',budget:'Tách chi phí xe và vé bảo tàng',tip:'Đặt vé bảo tàng và phương tiện trước; không xem tuyến này là đi bộ từ trung tâm.',map:mapSearch('Xi An Bell Tower to Terracotta Army public transport')},
+    {from:'Tháp Chuông',to:'Phố Hồi giáo',method:'Đi bộ',duration:'Khoảng 10–20 phút',budget:'Miễn phí',tip:'Đông vào buổi tối; giữ đồ cá nhân và kiểm tra nguyên liệu món ăn.',map:mapSearch('Xi An Bell Tower to Muslim Quarter')}
+  ],
+  'hangzhou-suzhou-west-lake-gardens-4d3n': [
+    {from:'Sân bay/ga Hàng Châu',to:'Khu Hồ Tây',method:'Metro/taxi chính thức tùy điểm đến',duration:'Khoảng 30–70 phút',budget:'Theo tuyến',tip:'Hàng Châu có nhiều ga; xác nhận đúng ga trên vé.',map:mapSearch('Hangzhou East Railway Station to West Lake')},
+    {from:'Hàng Châu',to:'Tô Châu',method:'Tàu cao tốc; mua vé và xác nhận ga đi/đến',duration:'Thời gian trên tàu thường khoảng 1–2 giờ tùy chuyến, chưa tính ra ga',budget:'Theo hạng ghế và chuyến',tip:'Đến ga sớm, kiểm tra đúng Hangzhou East và Suzhou/Suzhou North theo vé.',map:mapSearch('Hangzhou to Suzhou high speed train')},
+    {from:'Ga Tô Châu',to:'Vườn cổ / Pingjiang Road',method:'Metro/taxi và đi bộ',duration:'Khoảng 20–50 phút tùy ga và điểm',budget:'Theo tuyến',tip:'Kiểm tra giờ vào vườn và đặt vé nếu cần trước khi đi.',map:mapSearch('Suzhou Railway Station to Humble Administrators Garden')}
+  ],
+  'kyoto-nara-osaka-kansai-5d4n': [
+    {from:'KIX / ITM',to:'Khách sạn Osaka',method:'Tàu sân bay/limousine bus theo đúng sân bay',duration:'Khoảng 30–90 phút tùy tuyến',budget:'Theo tuyến',tip:'KIX và Itami khác nhau; đừng mua vé theo tên Osaka chung chung.',map:mapSearch('Kansai Airport to Namba train')},
+    {from:'Osaka',to:'Kyoto',method:'JR, Hankyu hoặc Keihan tùy điểm xuất phát/đích',duration:'Khoảng 30–60 phút',budget:'Theo tuyến và loại tàu',tip:'Chọn tuyến theo điểm tham quan; các ga Kyoto không nằm sát mọi điểm du lịch.',map:mapSearch('Osaka to Kyoto train route')},
+    {from:'Osaka',to:'Nara Park',method:'Kintetsu hoặc JR',duration:'Khoảng 40–70 phút tùy ga',budget:'Theo tuyến',tip:'Ga Kintetsu Nara thường gần công viên hơn JR Nara; kiểm tra điểm đi bộ.',map:mapSearch('Osaka to Kintetsu Nara train')}
+  ],
+  'fuji-kawaguchiko-hakone-nature-3d2n': [
+    {from:'Tokyo',to:'Kawaguchiko',method:'Xe buýt cao tốc đặt chỗ hoặc tàu kết nối',duration:'Khoảng 1 giờ 45 phút–2 giờ 30 phút',budget:'Theo tuyến và ngày đi',tip:'Cuối tuần/mùa cao điểm nên đặt trước; xác nhận bến khởi hành.',map:mapSearch('Tokyo to Kawaguchiko highway bus')},
+    {from:'Kawaguchiko',to:'Hakone',method:'Xe buýt/tàu kết hợp; kiểm tra lịch nối chuyến trước',duration:'Có thể 2–3 giờ hoặc hơn tùy kết nối',budget:'Nhiều chặng có thể cần vé riêng',tip:'Không nên chuyển khu vực nếu lịch nối chuyến không đủ; cân nhắc ở một khu vực để giảm rủi ro.',map:mapSearch('Kawaguchiko to Hakone public transport')},
+    {from:'Hakone/Kawaguchiko',to:'Tokyo',method:'Tàu hoặc xe buýt theo điểm lưu trú',duration:'Khoảng 1.5–3 giờ tùy nơi',budget:'Theo tuyến',tip:'Tính thời gian về sân bay nếu cùng ngày bay quốc tế.',map:mapSearch('Hakone to Tokyo transport')}
+  ],
+  'takayama-shirakawago-old-villages-4d3n': [
+    {from:'Nagoya/Toyama',to:'Takayama',method:'Tàu hoặc xe buýt liên tỉnh theo hành trình đã đặt',duration:'Khoảng 2–3 giờ tùy điểm xuất phát',budget:'Theo tuyến',tip:'Xác nhận ga và phương tiện; không mặc định có chuyến trực tiếp từ mọi thành phố.',map:mapSearch('Nagoya to Takayama transport')},
+    {from:'Takayama Bus Terminal',to:'Shirakawa-go',method:'Xe buýt cao tốc, thường cần đặt chỗ trước',duration:'Khoảng 50–60 phút',budget:'Vé xe riêng',tip:'Đặt cả chiều về, nhất là mùa cao điểm; đến bến trước giờ khởi hành.',map:mapSearch('Takayama Nohi Bus Center to Shirakawa-go bus')},
+    {from:'Takayama Old Town',to:'Takayama Station',method:'Đi bộ hoặc taxi',duration:'Khoảng 10–25 phút tùy điểm',budget:'Đi bộ miễn phí; taxi tính phí',tip:'Tính thời gian lấy hành lý và tìm đúng bến xe.',map:mapSearch('Takayama Old Town to Takayama Station')}
+  ],
+  'busan-coast-gamcheon-food-4d3n': [
+    {from:'Gimhae Airport',to:'Khu trung tâm Busan',method:'Light rail kết nối metro hoặc taxi chính thức',duration:'Khoảng 30–60 phút tùy điểm',budget:'Theo tuyến',tip:'Xác định khách sạn gần ga nào trước khi chọn tuyến.',map:mapSearch('Gimhae Airport to Seomyeon Busan public transport')},
+    {from:'Nampo-dong',to:'Gamcheon Culture Village',method:'Metro tới khu vực phù hợp rồi nối bus/taxi',duration:'Khoảng 25–45 phút',budget:'Theo tuyến',tip:'Đường dốc; chọn điểm xuống và lối vào trên bản đồ trước.',map:mapSearch('Nampo Station to Gamcheon Culture Village bus')},
+    {from:'Seomyeon / trung tâm',to:'Haeundae',method:'Metro Busan hoặc taxi',duration:'Khoảng 35–60 phút',budget:'Theo tuyến',tip:'Kiểm tra thời gian quay về sau khi tham quan ven biển.',map:mapSearch('Seomyeon to Haeundae subway Busan')}
+  ],
+  'jeju-volcanic-coast-nature-4d3n': [
+    {from:'Jeju Airport',to:'Khách sạn tại Jeju City',method:'Xe buýt sân bay hoặc taxi',duration:'Khoảng 10–40 phút tùy khu vực',budget:'Theo tuyến',tip:'Lưu địa chỉ tiếng Hàn; taxi/xe buýt có thể khác nhau theo giờ.',map:mapSearch('Jeju Airport to Jeju City bus')},
+    {from:'Jeju City',to:'Seongsan Ilchulbong',method:'Xe buýt liên khu vực hoặc xe thuê',duration:'Khoảng 1–1.5 giờ mỗi chiều',budget:'Theo tuyến; thuê xe chưa gồm nhiên liệu/đỗ xe',tip:'Xe buýt có thể thưa; kiểm tra lượt về trước khi đi.',map:mapSearch('Jeju City to Seongsan Ilchulbong bus')},
+    {from:'Jeju',to:'Udo Island (nếu đi)',method:'Di chuyển tới cảng Seongsan rồi đi phà',duration:'Cần cộng thời gian xe tới cảng, chờ phà và đi phà',budget:'Phà và phương tiện trên đảo tính riêng',tip:'Phụ thuộc thời tiết và lịch phà; không lên lịch nếu thời gian quá sát.',map:mapSearch('Seongsan Port to Udo ferry')}
+  ],
+  'gyeongju-silla-heritage-3d2n': [
+    {from:'Singyeongju Station',to:'Khu trung tâm Gyeongju',method:'Xe buýt liên kết hoặc taxi',duration:'Khoảng 20–40 phút',budget:'Theo tuyến',tip:'Ga tàu cao tốc nằm ngoài trung tâm; tính thời gian nối chuyến.',map:mapSearch('Singyeongju Station to Gyeongju downtown bus')},
+    {from:'Trung tâm Gyeongju',to:'Bulguksa Temple',method:'Xe buýt địa phương hoặc taxi',duration:'Khoảng 30–50 phút',budget:'Theo tuyến',tip:'Kiểm tra giờ xe về và thời gian đi bộ trong khu di tích.',map:mapSearch('Gyeongju downtown to Bulguksa bus')},
+    {from:'Daereungwon',to:'Donggung Palace and Wolji Pond',method:'Đi bộ hoặc xe buýt ngắn',duration:'Khoảng 15–30 phút',budget:'Đi bộ miễn phí; phương tiện theo lượt',tip:'Buổi tối đẹp nhưng hãy kiểm tra giờ đóng cổng và tuyến về.',map:mapSearch('Daereungwon to Donggung Palace Wolji Pond')}
+  ]
+};
+
+const guideFor = (tour: TourPackage): Guide => {
+  const regional = regionalGuides[tour.slug];
+  if (regional) return { ...regional, food: regionalFood[tour.slug] || [], legs: regionalLegs[tour.slug] || [] };
+  return guides[tour.slug] || {
   slug: tour.slug, city: tour.destination, days: tour.itinerary.map(day => ({
     day: day.day, title: day.title, morning: day.highlights[0] || 'Kiểm tra giờ hoạt động và tuyến đi trước khi xuất phát.',
     afternoon: day.highlights[1] || 'Ưu tiên các điểm gần nhau và để thời gian nghỉ.',
     evening: day.highlights[2] || 'Ăn tối gần nơi lưu trú và kiểm tra tuyến về.',
     places: day.highlights.slice(0,2).map(name => ({name,area:tour.destination,why:'Điểm được gợi ý trong lịch trình; kiểm tra địa chỉ chính xác trước khi đi.',time:'Xác minh giờ mở cửa trên nguồn chính thức.',cost:'Giá vé cần xác minh tại ngày đi.',map:mapSearch(name+' '+tour.destination),note:'Giờ hoạt động, giá vé và yêu cầu đặt chỗ có thể thay đổi.'}))
   })), food: [], legs: []
+  };
 };
 
 export const TourTravelGuide: React.FC<{ tour: TourPackage }> = ({ tour }) => {
