@@ -76,6 +76,7 @@ const MainAppContent: React.FC = () => {
   const currentTab = pathToTab(location.pathname);
 
   const [selectedDestinationFilter, setSelectedDestinationFilter] = useState('all');
+  const [guideRequestDestination, setGuideRequestDestination] = useState('Trung Quốc');
   const [catalogTours, setCatalogTours] = useState<TourPackage[]>(MOCK_TOURS);
   const [catalogSource, setCatalogSource] = useState<'supabase' | 'fallback'>('fallback');
   const [catalogMessage, setCatalogMessage] = useState<string | undefined>(undefined);
@@ -118,6 +119,11 @@ const MainAppContent: React.FC = () => {
 
   const handleOpenGuideFromTour = (_tour: TourPackage) => {
     selectTab('guidebook');
+  };
+
+  const handleRequestGuideFromTour = (tour: TourPackage) => {
+    setGuideRequestDestination(tour.destination);
+    selectTab('guide-services');
   };
 
   const handleBookingSuccess = (newBooking: Booking) => {
@@ -257,7 +263,7 @@ const MainAppContent: React.FC = () => {
               }}
               onProceedToBooking={handleStartBooking}
               onOpenGuide={handleOpenGuideFromTour}
-              onRequestGuide={() => selectTab('guide-services')}
+              onRequestGuide={handleRequestGuideFromTour}
             />
           } />
           <Route path="/offers" element={<SalePage tours={catalogTours} onBookNow={handleStartBooking} onViewDetail={handleViewTourDetail} />} />
@@ -274,7 +280,7 @@ const MainAppContent: React.FC = () => {
           <Route path="/timeline" element={
             <SmartTravelTimeline bookings={bookings} activeBookingId={activeBooking?.id} onOpenGuide={() => selectTab('guidebook')} />
           } />
-          <Route path="/guides" element={<GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />} />
+          <Route path="/guides" element={<GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} initialDestination={guideRequestDestination} />} />
           <Route path="/support" element={<CustomerSupportView />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/about" element={
