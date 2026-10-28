@@ -42,7 +42,7 @@ function createTour(seed: TourSeed): TourPackage {
     pricePerPerson: seed.price,
     rating: 0,
     reviewCount: 0,
-    tagline: seed.tagline,
+    tagline: `Ngân sách dự toán tham khảo/người; chưa phải báo giá dịch vụ đã xác nhận. ${seed.tagline}`,
     highlights: seed.highlights,
     departureDates: [],
     flight: {
@@ -137,7 +137,7 @@ export const MOCK_TOURS: TourPackage[] = [
     duration: '4 Ngày 3 Đêm',
     image: image('photo-1500297726361-1715d90aec00'),
     price: 14500000,
-    tagline: 'Ngân sách dự toán tự túc/người; chưa phải báo giá dịch vụ đã xác nhận.',
+    tagline: 'Lịch trình lịch sử, kiến trúc cổ và điểm tham quan nổi bật tại Bắc Kinh.',
     highlights: ['Tử Cấm Thành và khu vực trung tâm lịch sử', 'Vạn Lý Trường Thành', 'Thiên Đàn hoặc phố cổ theo thời gian thực tế'],
     itinerary: [
       { title: 'Đến Bắc Kinh và khám phá khu vực trung tâm', highlights: ['Nhận phòng nơi lưu trú tự đặt', 'Làm quen tuyến tàu điện gần nơi ở'], stay: 'Bắc Kinh' },
