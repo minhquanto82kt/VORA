@@ -257,6 +257,7 @@ const MainAppContent: React.FC = () => {
               }}
               onProceedToBooking={handleStartBooking}
               onOpenGuide={handleOpenGuideFromTour}
+              onRequestGuide={() => selectTab('guide-services')}
             />
           } />
           <Route path="/offers" element={<SalePage tours={catalogTours} onBookNow={handleStartBooking} onViewDetail={handleViewTourDetail} />} />
@@ -316,7 +317,8 @@ const TourDetailRoute: React.FC<{
   onClose: () => void;
   onProceedToBooking: (tour: TourPackage, date: string, guests: number) => void;
   onOpenGuide: (tour: TourPackage) => void;
-}> = ({ tours, onClose, onProceedToBooking, onOpenGuide }) => {
+  onRequestGuide: () => void;
+}> = ({ tours, onClose, onProceedToBooking, onOpenGuide, onRequestGuide }) => {
   const { tourId } = useParams<{ tourId: string }>();
   const tour = tours.find((t) => t.id === tourId || t.slug === tourId) || null;
   if (!tour) {
@@ -329,7 +331,7 @@ const TourDetailRoute: React.FC<{
     );
   }
   return (
-    <TourDetailPage tour={tour} onClose={onClose} onProceedToBooking={onProceedToBooking} onOpenGuide={onOpenGuide} />
+    <TourDetailPage tour={tour} onClose={onClose} onProceedToBooking={onProceedToBooking} onOpenGuide={onOpenGuide} onRequestGuide={() => onRequestGuide()} />
   );
 };
 
