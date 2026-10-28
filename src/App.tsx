@@ -213,10 +213,30 @@ const MainAppContent: React.FC = () => {
             {catalogSource === 'supabase' ? 'Đang tải danh sách tour từ Supabase.' : catalogMessage}
           </div>
         )}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTours.map((tour) => (
-            <TourCard key={tour.id} tour={tour} onViewDetail={handleViewTourDetail} onBookNow={handleStartBooking} />
-          ))}
+        <div className="space-y-12">
+          {(selectedDestinationFilter === 'all'
+            ? ['Trung Quốc', 'Nhật Bản', 'Hàn Quốc']
+            : [selectedDestinationFilter]
+          ).map((country) => {
+            const countryTours = filteredTours.filter((tour) => tour.destination === country);
+            if (countryTours.length === 0) return null;
+            return (
+              <section key={country} aria-labelledby={`country-${country.replace(/\s+/g, '-')}`}>
+                <div className="flex items-center justify-between gap-3 mb-5 border-b border-[#E4E0D7] pb-3">
+                  <div>
+                    <h3 id={`country-${country.replace(/\s+/g, '-')}`} className="text-xl font-black text-[#0C1B2E]">{country}</h3>
+                    <p className="mt-1 text-xs text-slate-500">Tour tự túc · Lịch trình tham khảo</p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-[#F0EDE5] px-3 py-1.5 text-xs font-bold text-[#725A28]">{countryTours.length} tour</span>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {countryTours.map((tour) => (
+                    <TourCard key={tour.id} tour={tour} onViewDetail={handleViewTourDetail} onBookNow={handleStartBooking} />
+                  ))}
+                </div>
+              </section>
+            );
+          })}
         </div>
       </section>
     </div>
