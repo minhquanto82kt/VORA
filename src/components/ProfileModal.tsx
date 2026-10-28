@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   X, User, Users, ShieldCheck, Ticket, Award, Plus, Trash2,
-  CheckCircle2, LogOut, ArrowRight, Sparkles, KeyRound
+  CheckCircle2, LogOut, ArrowRight, Sparkles, KeyRound, Eye, EyeOff
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useBooking } from '../context/BookingContext';
@@ -30,6 +30,8 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
   const [loginEmail, setLoginEmail] = useState('');
   const [loginPassword, setLoginPassword] = useState('');
   const [regPassword, setRegPassword] = useState('');
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authBusy, setAuthBusy] = useState(false);
   
@@ -254,8 +256,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Mật khẩu</label>
-                    <input type="password" required minLength={6} autoComplete="current-password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
+                    <label htmlFor="vora-login-password" className="block text-slate-700 font-semibold mb-1">Mật khẩu</label>
+                    <div className="relative">
+                      <input id="vora-login-password" type={showLoginPassword ? 'text' : 'password'} required minLength={6} autoComplete="current-password" value={loginPassword} onChange={(e) => setLoginPassword(e.target.value)} className="w-full px-3 py-2 pr-11 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
+                      <button type="button" onClick={() => setShowLoginPassword(value => !value)} aria-label={showLoginPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} title={showLoginPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg text-slate-500 hover:bg-slate-100 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-600">
+                        {showLoginPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
                   </div>
                   <div className="flex justify-end">
                     <button type="button" onClick={() => { setAuthMode('reset'); setAuthError(''); setAuthNotice(''); }} className="text-xs font-semibold text-indigo-700 hover:text-indigo-900 hover:underline">
@@ -330,8 +337,13 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
                     </div>
                   </div>
                   <div>
-                    <label className="block text-slate-700 font-semibold mb-1">Mật khẩu (ít nhất 6 ký tự) *</label>
-                    <input type="password" required minLength={6} autoComplete="new-password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
+                    <label htmlFor="vora-register-password" className="block text-slate-700 font-semibold mb-1">Mật khẩu (ít nhất 6 ký tự) *</label>
+                    <div className="relative">
+                      <input id="vora-register-password" type={showRegisterPassword ? 'text' : 'password'} required minLength={6} autoComplete="new-password" value={regPassword} onChange={(e) => setRegPassword(e.target.value)} className="w-full px-3 py-2 pr-11 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" />
+                      <button type="button" onClick={() => setShowRegisterPassword(value => !value)} aria-label={showRegisterPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} title={showRegisterPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-lg text-slate-500 hover:bg-slate-100 hover:text-indigo-700 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-600">
+                        {showRegisterPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                      </button>
+                    </div>
                   </div>
                   {authError && <p role="alert" className="text-rose-600 text-xs">{authError}</p>}
                   <button
