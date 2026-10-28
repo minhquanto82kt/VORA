@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { TourPackage } from '../types';
 import { TourImageSlider, tourGallery } from './TourImageSlider';
+import { TourTravelGuide } from './TourTravelGuide';
 
 interface TourDetailModalProps {
   tour: TourPackage | null;
@@ -43,7 +44,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
             <span aria-hidden="true">·</span>
             <span className="text-emerald-600 flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Đã Gom Trọn 5 Cấu Phần
+              Cẩm nang du lịch tự túc
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-0.5">{tour.title}</h1>
@@ -81,8 +82,8 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
           <TourImageSlider
             images={tourGallery(tour)}
             alt={tour.title}
-            caption="Nền Tảng VORA Cam Kết:"
-            captionSub="Không cần mở hàng chục tab săn vé, chọn phòng hay tìm xe riêng. Mọi thứ đã gom sẵn 100% minh bạch!"
+            caption="Lên kế hoạch chủ động cùng VORA"
+            captionSub="Lịch trình tham khảo, điểm tham quan, gợi ý ăn uống và chặng di chuyển được tổng hợp để bạn tự kiểm tra và đặt dịch vụ."
           />
 
           {(activeTab === 'all' || activeTab === 'flight') && (
@@ -210,6 +211,10 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
             </div>
           )}
 
+          {(activeTab === 'all' || activeTab === 'itinerary') && (
+            <TourTravelGuide tour={tour} />
+          )}
+
           {(activeTab === 'all' || activeTab === 'immigration') && (
             <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/40">
               <div className="flex items-start justify-between gap-4">
@@ -230,18 +235,18 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
         <div className="lg:col-span-1">
           <div className="sticky top-40 bg-white border border-slate-200 p-5 rounded-2xl space-y-5 shadow-sm">
             <div>
-              <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Giá Trọn Gói 5 Cấu Phần</div>
+              <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Ngân Sách Dự Toán Tự Túc</div>
               <div className="text-2xl font-black text-slate-900 tabular-nums mt-1">
                 {formatPrice(tour.pricePerPerson)}
                 <span className="text-xs font-normal text-slate-500 ml-1">/ người</span>
               </div>
               <p className="text-[11px] text-emerald-600 mt-1 flex items-center gap-1 font-medium">
-                <CheckCircle2 className="w-3 h-3" /> Đã gồm thuế phí & xuất vé tức thì
+                <CheckCircle2 className="w-3 h-3" /> Giá tham khảo · chưa phải báo giá xác nhận
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1.5">Chọn Ngày Khởi Hành:</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">Ngày dự kiến đi:</label>
               <select value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
                 {tour.departureDates.map((date) => (
                   <option key={date} value={date}>{date} (Khởi hành theo lịch trình)</option>
@@ -260,17 +265,17 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
 
             <div className="space-y-1.5 text-xs border-t border-slate-200 pt-3">
               <div className="flex justify-between text-slate-600"><span>Giá tour ({guestsCount} khách):</span><span className="font-semibold text-slate-900">{formatPrice(totalPrice)}</span></div>
-              <div className="flex justify-between text-slate-600"><span>Bộ cẩm nang số & PNR:</span><span className="font-semibold text-emerald-700">Tặng Miễn Phí</span></div>
+              <div className="flex justify-between text-slate-600"><span>Cẩm nang lịch trình:</span><span className="font-semibold text-emerald-700">Xem trong trang chi tiết</span></div>
               <div className="flex justify-between text-sm font-bold text-slate-900 pt-1 border-t border-slate-100"><span>Tổng thanh toán:</span><span>{formatPrice(totalPrice)}</span></div>
             </div>
 
             <button type="button" onClick={() => onProceedToBooking(tour, selectedDate, guestsCount)} className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-md transition-colors flex items-center justify-center gap-2">
-              <span>Chốt Đơn & Điền Thông Tin Hộ Chiếu</span>
+              <span>Tiếp tục gửi yêu cầu lịch trình</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
             <div className="text-[11px] text-slate-400 text-center leading-relaxed">
-              Thanh toán demo phục vụ trình diễn. Vui lòng xác nhận điều kiện với nhà cung cấp trước khi giao dịch thực tế.
+              Mức ngân sách hiển thị chỉ để tham khảo, chưa phải giá bán của sản phẩm số hay báo giá dịch vụ. Luồng đặt hiện tại vẫn là bản demo; chưa xác nhận vé, khách sạn hoặc hướng dẫn viên.
             </div>
           </div>
         </div>
