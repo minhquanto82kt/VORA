@@ -97,12 +97,26 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
   );
 
   // Checklist state for reminders
-  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({
-    'passport-check': true,
-    'immigration-done': false,
-    'online-checkin': false,
-    'luggage-pack': true
-  });
+  const checklistKey = `vora-checklist-${currentBooking?.id || 'no-booking'}`;
+  const [completedSteps, setCompletedSteps] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(checklistKey);
+      setCompletedSteps(saved ? JSON.parse(saved) as Record<string, boolean> : {});
+    } catch {
+      setCompletedSteps({});
+    }
+  }, [checklistKey]);
+
+  useEffect(() => {
+    if (!currentBooking) return;
+    try {
+      window.localStorage.setItem(checklistKey, JSON.stringify(completedSteps));
+    } catch {
+      // Keep checklist usable in private browsing/storage-restricted contexts.
+    }
+  }, [checklistKey, completedSteps, currentBooking]);
 
   // Countdown state
   const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number }>({
@@ -147,6 +161,19 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
     setCompletedSteps(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
+  const checklistItems = [
+    { id: 'passport-check', label: 'Kiểm tra hộ chiếu còn hiệu lực và điều kiện nhập cảnh theo quốc tịch', timing: 'Trước khi đặt dịch vụ' },
+    { id: 'visa-check', label: 'Xác minh visa/giấy phép nhập cảnh trên nguồn chính thức', timing: 'Ngay sau khi chọn điểm đến' },
+    { id: 'flight-confirm', label: 'Xác nhận vé máy bay, sân bay, terminal và hành lý', timing: 'Sau khi tự đặt vé' },
+    { id: 'stay-confirm', label: 'Lưu địa chỉ nơi lưu trú bằng ngôn ngữ địa phương', timing: 'Trước chuyến đi' },
+    { id: 'arrival-route', label: 'Lập tuyến từ sân bay/ga đến nơi lưu trú và kiểm tra chuyến cuối', timing: 'Trước chuyến đi' },
+    { id: 'internet-payment', label: 'Chuẩn bị internet, bản đồ ngoại tuyến và phương thức thanh toán', timing: 'Trước chuyến đi' },
+    { id: 'immigration-done', label: 'Hoàn tất khai báo điện tử nếu điểm đến yêu cầu', timing: 'Theo hạn chót chính thức' },
+    { id: 'online-checkin', label: 'Check-in online nếu hãng bay hỗ trợ', timing: 'Theo giờ mở check-in của hãng' },
+    { id: 'luggage-pack', label: 'Kiểm tra hành lý, pin dự phòng, thuốc và vật dụng bị hạn chế', timing: 'Tối trước ngày đi' },
+    { id: 'emergency-info', label: 'Lưu bảo hiểm, số khẩn cấp và bản sao xác nhận đặt chỗ', timing: 'Trước khi rời nhà' },
+  ];
+
   return (
     <div className="max-w-5xl mx-auto space-y-8">
       {/* Title */}
@@ -170,16 +197,34 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
 
       {searchPanel}
 
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#9F7D35]">Checklist cá nhân</p>
+            <h2 className="mt-1 text-lg font-black text-slate-900">Chuẩn bị cho chuyến đi {currentBooking.destination}</h2>
+            <p className="mt-1 text-sm text-slate-600">Tiến độ được lưu trên trình duyệt này theo mã chuyến đi. Đăng nhập trên thiết bị khác sẽ không tự đồng bộ checklist.</p>
+          </div>
+          <span className="text-sm font-bold text-slate-700">{checklistItems.filter(item => completedSteps[item.id]).length}/{checklistItems.length} việc đã xong</span>
+        </div>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-emerald-500 transition-all" style={{width: `${checklistItems.filter(item => completedSteps[item.id]).length / checklistItems.length * 100}%`}} /></div>
+        <div className="mt-4 grid gap-2 md:grid-cols-2">
+          {checklistItems.map(item => <label key={item.id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3 hover:bg-slate-50">
+            <input type="checkbox" checked={!!completedSteps[item.id]} onChange={() => toggleStep(item.id)} className="mt-1 h-4 w-4 accent-emerald-600" />
+            <span><span className={`block text-sm font-semibold ${completedSteps[item.id] ? 'text-slate-400 line-through' : 'text-slate-800'}`}>{item.label}</span><span className="mt-1 block text-xs text-slate-500">{item.timing}</span></span>
+          </label>)}
+        </div>
+      </section>
+
       {/* Countdown Card (Single-elevation, Tabular figures) */}
       <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-6 sm:p-8 shadow-sm">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left space-y-1">
             <span className="text-xs font-semibold text-sky-300 uppercase tracking-wider">
-              Hệ Thống Đếm Ngược Giờ Bay Tự Động
+              Bộ đếm minh họa (chưa đồng bộ giờ bay)
             </span>
-            <h3 className="text-xl font-bold">Chuyến bay VN651 khởi hành sau:</h3>
+            <h3 className="text-xl font-bold">Thời gian mẫu trước khởi hành:</h3>
             <p className="text-xs text-slate-300">
-              VORA tự động gửi tin nhắn SMS/Zalo nhắc nhở kiểm tra giấy tờ vào các mốc quan trọng.
+              Đây chưa phải đồng hồ tính theo giờ bay thực tế và VORA chưa gửi SMS/Zalo tự động.
             </p>
           </div>
 
@@ -211,7 +256,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
               <Clock className="w-4 h-4 text-indigo-600" />
               <span>Timeline Nhắc Nhở Tự Động</span>
             </h3>
-            <span className="text-[11px] text-slate-500 font-medium">Đồng bộ theo giờ bay thực tế</span>
+            <span className="text-[11px] text-slate-500 font-medium">Nhắc việc tham khảo</span>
           </div>
 
           <div className="space-y-4">
@@ -266,7 +311,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
                 </button>
               </div>
               <p className="text-[11px] text-slate-600">
-                Dùng mã PNR <strong className="font-mono">{currentBooking.pnrCode}</strong> để chọn ghế ngồi gần cửa sổ hoặc lối đi trên website hãng bay.
+                Dùng mã đặt chỗ của hãng bay sau khi vé đã được phát hành. Mã chuyến đi VORA không thay thế PNR của hãng.
               </p>
             </div>
 
@@ -281,7 +326,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
                 </div>
               </div>
               <p className="text-[11px] text-slate-600">
-                Gửi hành lý ký gửi tiêu chuẩn 23kg và xuất trình hộ chiếu gốc + mã xác nhận nhập cảnh trên điện thoại.
+                Kiểm tra hạn mức hành lý trên vé thực tế và chuẩn bị giấy tờ theo yêu cầu chính thức của hãng bay/điểm đến.
               </p>
             </div>
           </div>
@@ -292,17 +337,17 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
           <div className="pb-3 border-b border-slate-100 flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
               <Car className="w-4 h-4 text-emerald-600" />
-              <span>Đón Khách Tại Sân Bay Nước Ngoài</span>
+              <span>Tự tổ chức di chuyển từ sân bay</span>
             </h3>
             <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-              Không Bỡ Ngỡ Khi Hạ Cánh
+              Kiểm tra tuyến trước ngày đi
             </span>
           </div>
 
           {/* Realistic Physical Pickup Sign Mockup */}
           <div className="p-6 rounded-2xl bg-amber-50/60 border-2 border-dashed border-amber-300 text-center space-y-2">
             <span className="text-[10px] uppercase font-bold text-amber-800 tracking-wider">
-              Mô Phỏng Biển Đón Của Tài Xế & HDV:
+              Minh họa điểm đón (chưa phải dịch vụ đã đặt):
             </span>
             <div className="p-4 rounded-xl bg-white shadow-xs border border-amber-200">
               <div className="text-xs font-bold text-indigo-700 tracking-widest">★ VORA TRAVEL ★</div>
@@ -328,7 +373,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200">
               <div>
                 <div className="font-bold text-slate-900">{currentBooking.guideInfo.name} (HDV Bản Địa)</div>
-                <div className="text-slate-500 text-[11px]">Sẵn sàng đón và đưa về tận sảnh khách sạn</div>
+                <div className="text-slate-500 text-[11px]">Chỉ liên hệ khi thông tin HDV/xe đã được xác nhận trong booking.</div>
               </div>
               <a
                 href={`tel:${currentBooking.guideInfo.phone}`}
