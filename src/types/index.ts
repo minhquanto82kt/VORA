@@ -27,10 +27,10 @@ export interface FlightDetail {
   airline: string;
   flightNumberOutbound: string;
   flightNumberReturn: string;
-  route: string; // e.g. SGN ⇄ SIN
+  route: string;
   departureTime: string;
   arrivalTime: string;
-  baggage: string; // e.g. 23kg ký gửi + 7kg xách tay
+  baggage: string;
   class: string;
 }
 
@@ -46,17 +46,17 @@ export interface HotelDetail {
 }
 
 export interface TransferDetail {
-  vehicleType: string; // e.g. Xe riêng 7 chỗ đón tiễn
+  vehicleType: string;
   pickupAirport: string;
   dropoffHotel: string;
-  includedTrips: string; // e.g. 2 chiều sân bay + các điểm theo lịch trình
+  includedTrips: string;
   driverNote: string;
 }
 
 export interface GuideDetail {
   name: string;
   languages: string[];
-  role: string; // e.g. HDV bản địa tiếng Việt 24/7
+  role: string;
   phone: string;
   avatar: string;
   experienceYears: number;
@@ -74,7 +74,7 @@ export interface ImmigrationGuide {
   country: string;
   systemName: string;
   officialUrl: string;
-  requiredTimeframe: string; // e.g. Trong vòng 3 ngày trước khi hạ cánh
+  requiredTimeframe: string;
   steps: {
     stepNumber: number;
     title: string;
@@ -95,9 +95,12 @@ export interface TourPackage {
   slug: string;
   title: string;
   destination: string;
-  duration: string; // e.g. 4 Ngày 3 Đêm
+  duration: string;
+  /** Cover image (cards, OG) */
   image: string;
-  pricePerPerson: number; // VND
+  /** Optional photo gallery for detail page slider */
+  gallery?: string[];
+  pricePerPerson: number;
   rating: number;
   reviewCount: number;
   tagline: string;
