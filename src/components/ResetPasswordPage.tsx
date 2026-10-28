@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, KeyRound } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, KeyRound, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export const ResetPasswordPage: React.FC = () => {
@@ -8,6 +8,8 @@ export const ResetPasswordPage: React.FC = () => {
   const [recoveryReady, setRecoveryReady] = useState(false);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
@@ -98,17 +100,27 @@ export const ResetPasswordPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label htmlFor="new-password" className="mb-1 block text-sm font-semibold text-slate-700">Mật khẩu mới</label>
-              <input id="new-password" type="password" required minLength={8} autoComplete="new-password"
-                value={password} onChange={(event) => setPassword(event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#9F7D35] focus:ring-2 focus:ring-[#EAE1CA]"
-                placeholder="Ít nhất 8 ký tự" />
+              <div className="relative">
+                <input id="new-password" type={showPassword ? 'text' : 'password'} required minLength={8} autoComplete="new-password"
+                  value={password} onChange={(event) => setPassword(event.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 pr-11 text-sm outline-none focus:border-[#9F7D35] focus:ring-2 focus:ring-[#EAE1CA]"
+                  placeholder="Ít nhất 8 ký tự" />
+                <button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'Ẩn mật khẩu mới' : 'Hiện mật khẩu mới'} title={showPassword ? 'Ẩn mật khẩu mới' : 'Hiện mật khẩu mới'} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-slate-500 hover:bg-slate-50 hover:text-[#0C1B2E] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#9F7D35]">
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
             <div>
               <label htmlFor="confirm-password" className="mb-1 block text-sm font-semibold text-slate-700">Xác nhận mật khẩu mới</label>
-              <input id="confirm-password" type="password" required minLength={8} autoComplete="new-password"
-                value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)}
-                className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-[#9F7D35] focus:ring-2 focus:ring-[#EAE1CA]"
-                placeholder="Nhập lại mật khẩu mới" />
+              <div className="relative">
+                <input id="confirm-password" type={showConfirmPassword ? 'text' : 'password'} required minLength={8} autoComplete="new-password"
+                  value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)}
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2.5 pr-11 text-sm outline-none focus:border-[#9F7D35] focus:ring-2 focus:ring-[#EAE1CA]"
+                  placeholder="Nhập lại mật khẩu mới" />
+                <button type="button" onClick={() => setShowConfirmPassword(value => !value)} aria-label={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'} title={showConfirmPassword ? 'Ẩn mật khẩu xác nhận' : 'Hiện mật khẩu xác nhận'} className="absolute inset-y-0 right-0 flex w-10 items-center justify-center rounded-r-xl text-slate-500 hover:bg-slate-50 hover:text-[#0C1B2E] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#9F7D35]">
+                  {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
             {errorMessage && <p role="alert" className="rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-700">{errorMessage}</p>}
             {successMessage && <p role="status" className="flex items-start gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />{successMessage}</p>}
