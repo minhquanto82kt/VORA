@@ -2,6 +2,7 @@
 
 /* VORA — Premium Travel design tokens */
 @theme {
+  /* Cream / surface */
   --color-slate-50: #FAF9F6;
   --color-slate-100: #F0EDE5;
   --color-slate-200: #E4E0D7;
@@ -14,6 +15,26 @@
   --color-slate-900: #1A2A3A;
   --color-slate-950: #0C1B2E;
 
+  /* Gold (primary accent) */
+  --color-gold-50: #F4F1E8;
+  --color-gold-100: #EAE1CA;
+  --color-gold-200: #D8C69B;
+  --color-gold-300: #C4A35A;
+  --color-gold-400: #B38F43;
+  --color-gold-500: #9F7D35;
+  --color-gold-600: #8A6B2E;
+  --color-gold-700: #6F5624;
+
+  /* Navy (primary dark) */
+  --color-navy-50: #F0F4F8;
+  --color-navy-100: #D9E2EC;
+  --color-navy-700: #10243A;
+  --color-navy-800: #142C45;
+  --color-navy-900: #1A2A3A;
+  --color-navy-950: #0C1B2E;
+  --color-navy-975: #081421;
+
+  /* Keep indigo aliases for gradual migration (map to navy/gold) */
   --color-indigo-50: #F4F1E8;
   --color-indigo-100: #EAE1CA;
   --color-indigo-200: #D8C69B;
@@ -55,6 +76,10 @@ body {
   overflow-x: clip;
 }
 
+body.menu-open {
+  overflow: hidden;
+}
+
 #root {
   overflow-x: clip;
 }
@@ -66,3 +91,8 @@ svg {
   max-width: 100%;
 }
 
+/* Focus visible utility for consistency */
+:focus-visible {
+  outline: 2px solid #C4A35A;
+  outline-offset: 2px;
+}
