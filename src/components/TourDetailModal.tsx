@@ -4,6 +4,7 @@ import {
   Clock, MapPin, Coffee, PhoneCall, ArrowRight, ExternalLink
 } from 'lucide-react';
 import { TourPackage } from '../types';
+import { TourImageSlider, tourGallery } from './TourImageSlider';
 
 interface TourDetailModalProps {
   tour: TourPackage | null;
@@ -77,16 +78,12 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
-          <div className="relative aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
-            <img src={tour.image} alt={tour.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <p className="text-xs font-semibold text-sky-300">Nền Tảng VORA Cam Kết:</p>
-              <p className="text-sm font-medium text-slate-100 mt-0.5">
-                Không cần mở hàng chục tab săn vé, chọn phòng hay tìm xe riêng. Mọi thứ đã gom sẵn 100% minh bạch!
-              </p>
-            </div>
-          </div>
+          <TourImageSlider
+            images={tourGallery(tour)}
+            alt={tour.title}
+            caption="Nền Tảng VORA Cam Kết:"
+            captionSub="Không cần mở hàng chục tab săn vé, chọn phòng hay tìm xe riêng. Mọi thứ đã gom sẵn 100% minh bạch!"
+          />
 
           {(activeTab === 'all' || activeTab === 'flight') && (
             <div className="p-5 rounded-xl border border-slate-200 bg-white">
