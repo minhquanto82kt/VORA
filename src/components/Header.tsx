@@ -62,13 +62,13 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
 
       <div className="bg-white/95 backdrop-blur-xl border-b border-slate-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[72px] flex items-center justify-between gap-4">
+          <div className="h-[68px] flex items-center justify-between gap-3 sm:gap-4">
             <button
               onClick={() => navigate('tours')}
               aria-label="Về trang khám phá tour VORA"
               className="flex items-center gap-3 text-left shrink-0 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400"
             >
-              <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-16 sm:h-[68px] w-auto max-w-[240px] object-contain" />
+              <img src="/VORA-logo.webp" alt="VORA Travel" className="block h-14 sm:h-16 w-auto max-w-[210px] object-contain" />
             </button>
 
             <nav aria-label="Điều hướng chính" className="hidden lg:flex h-full min-w-0 flex-1 items-center justify-center gap-0.5">
@@ -127,8 +127,8 @@ export const Header: React.FC<HeaderProps> = ({ currentTab, onSelectTab, onOpenP
 
           {mobileMenuOpen && (
             <>
-              <div className="fixed inset-0 top-[calc(2rem+72px)] bg-black/40 z-30 lg:hidden" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
-              <nav aria-label="Điều hướng di động" className="relative z-40 pb-5 pt-3 border-t border-slate-100 bg-white lg:hidden">
+              <div className="fixed inset-0 top-[calc(2rem+68px)] bg-black/40 z-30 lg:hidden" onClick={() => setMobileMenuOpen(false)} aria-hidden="true" />
+              <nav aria-label="Điều hướng di động" className="relative z-40 border-t border-slate-100 bg-white pb-5 pt-3 shadow-xl shadow-slate-900/5 lg:hidden">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {navItems.map((item) => {
                     const active = currentTab === item.id;
