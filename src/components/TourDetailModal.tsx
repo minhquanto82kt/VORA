@@ -12,13 +12,15 @@ interface TourDetailModalProps {
   onClose: () => void;
   onProceedToBooking: (tour: TourPackage, selectedDate: string, guests: number) => void;
   onOpenGuide: (tour: TourPackage) => void;
+  onRequestGuide: (tour: TourPackage) => void;
 }
 
 export const TourDetailModal: React.FC<TourDetailModalProps> = ({
   tour,
   onClose,
   onProceedToBooking,
-  onOpenGuide
+  onOpenGuide,
+  onRequestGuide
 }) => {
   if (!tour) return null;
 
@@ -176,9 +178,12 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                 <div className="text-xs space-y-1">
                   <div className="font-semibold text-slate-900">{tour.guide.role}</div>
                   <div className="text-slate-600"><strong>Ngôn ngữ:</strong> {tour.guide.languages.join(' · ')}</div>
-                  <div className="text-slate-600 flex items-center gap-1.5"><PhoneCall className="w-3.5 h-3.5 text-emerald-600" /><span>Hỗ trợ trực tiếp: {tour.guide.phone}</span></div>
+                  <div className="text-slate-600">Thông tin đối tác và liên hệ chưa được xác minh; gửi yêu cầu không đồng nghĩa đã có HDV nhận lịch.</div>
                 </div>
               </div>
+              <button type="button" onClick={() => onRequestGuide(tour)} className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#0C1B2E] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#142C45]">
+                Gửi yêu cầu hướng dẫn viên <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           )}
 
