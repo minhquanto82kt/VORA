@@ -244,8 +244,8 @@ const MainAppContent: React.FC = () => {
               bookings={bookings}
               activeBookingId={activeBooking?.id}
               onSelectBooking={(b) => setActiveBooking(b)}
-              onOpenGuideBook={() => selectTab('guidebook')}
-              onGoToTimeline={() => selectTab('timeline')}
+              onOpenGuideBook={(_tour) => selectTab('guidebook')}
+              onGoToTimeline={(_booking) => selectTab('timeline')}
             />
           } />
           <Route path="/guidebook" element={<ImmigrationGuideView />} />
