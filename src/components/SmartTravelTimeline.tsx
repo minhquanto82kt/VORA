@@ -32,7 +32,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
         matchingBookings.some((match) => match.id === booking.id)
       ) || (matchingBookings.length === 1 ? matchingBookings[0] : null)
     : bookings.find(b => b.id === activeBookingId) || bookings[0];
-  const tour = MOCK_TOURS.find(t => t.id === currentBooking?.tourId) || MOCK_TOURS[0];
+  const tour = MOCK_TOURS.find(t => t.id === currentBooking?.tourId || t.slug === currentBooking?.tourId) || MOCK_TOURS.find(t => t.destination === currentBooking?.destination) || MOCK_TOURS[0];
 
   const searchPanel = (
     <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-xs space-y-3" aria-label="Tra cứu lịch trình">
@@ -189,7 +189,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
             Hành Trình Khởi Hành: {currentBooking.destination}
           </h1>
           <p className="text-xs text-slate-500 mt-0.5">
-            Lịch bay: <strong className="text-slate-800">{currentBooking.departureDate}</strong> · Mã vé:{' '}
+            Lịch bay: <strong className="text-slate-800">{currentBooking.departureDate}</strong> · Mã chuyến đi VORA:{' '}
             <strong className="text-slate-800 font-mono">{currentBooking.pnrCode}</strong>
           </p>
         </div>
@@ -286,7 +286,7 @@ export const SmartTravelTimeline: React.FC<SmartTravelTimelineProps> = ({
                 onClick={onOpenGuide}
                 className="text-[11px] font-bold text-indigo-600 hover:underline flex items-center gap-1"
               >
-                <span>Mở lại mẫu điền sẵn</span>
+                <span>Mở cẩm nang nhập cảnh</span>
                 <ExternalLink className="w-3 h-3" />
               </button>
             </div>
