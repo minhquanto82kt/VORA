@@ -1,5 +1,5 @@
 import { TourPackage } from '../types';
-import heroImage from '../assets/images/vora_hero_travel_1791808407832.jpg';
+const chinaImage = 'https://images.unsplash.com/photo-1523281855495-b46cf55b1e7e?auto=format&fit=crop&w=1600&q=85';
 import koreaImage from '../assets/images/tour_korea_allinone_1791808434075.jpg';
 import japanImage from '../assets/images/tour_japan_allinone_1791808444301.jpg';
 
@@ -12,7 +12,7 @@ export const MOCK_TOURS: TourPackage[] = [
     title: 'Tour Tự Túc Trung Quốc: Thượng Hải & Trải Nghiệm Văn Hóa',
     destination: 'Trung Quốc',
     duration: '4 Ngày 3 Đêm',
-    image: heroImage,
+    image: chinaImage,
     pricePerPerson: 16990000,
     rating: 0,
     reviewCount: 0,
