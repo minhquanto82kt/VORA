@@ -54,13 +54,13 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
       <div className="bg-white border-b border-slate-200 sticky top-[88px] z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 overflow-x-auto flex items-center gap-2 text-xs">
           {[
-            { id: 'all', label: 'Tất cả cấu phần' },
-            { id: 'flight', label: '1. Vé máy bay' },
-            { id: 'hotel', label: '2. Khách sạn' },
-            { id: 'transfer', label: '3. Xe đưa đón' },
-            { id: 'guide', label: '4. Hướng dẫn viên / điều phối' },
-            { id: 'itinerary', label: '5. Lịch trình' },
-            { id: 'immigration', label: '6. Cẩm nang khai báo' }
+            { id: 'all', label: 'Tổng quan' },
+            { id: 'flight', label: 'Vé máy bay · tự đặt' },
+            { id: 'hotel', label: 'Lưu trú · tự đặt' },
+            { id: 'transfer', label: 'Di chuyển · tự túc' },
+            { id: 'guide', label: 'HDV · tùy chọn' },
+            { id: 'itinerary', label: 'Lịch trình & cẩm nang' },
+            { id: 'immigration', label: 'Visa & nhập cảnh' }
           ].map(tab => (
             <button
               key={tab.id}
@@ -92,11 +92,11 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Plane className="w-4 h-4" /></div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">1. Thông Tin Chuyến Bay</h4>
+                    <h4 className="text-sm font-bold text-slate-900">Gợi ý chuẩn bị vé máy bay</h4>
                     <p className="text-xs text-slate-500">{tour.flight.airline} · {tour.flight.class}</p>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Mã PNR Tự Động Xuất</span>
+                <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Chưa có vé/PNR</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-slate-700">
                 <div className="p-3 rounded-lg bg-slate-50">
@@ -119,7 +119,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Building className="w-4 h-4" /></div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">2. Thông Tin Lưu Trú</h4>
+                    <h4 className="text-sm font-bold text-slate-900">Gợi ý chọn nơi lưu trú</h4>
                     <p className="text-xs text-slate-500">{tour.hotel.name}</p>
                   </div>
                 </div>
@@ -145,11 +145,11 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Car className="w-4 h-4" /></div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">3. Phương Tiện Di Chuyển</h4>
+                    <h4 className="text-sm font-bold text-slate-900">Phương án di chuyển tự túc</h4>
                     <p className="text-xs text-slate-500">{tour.transfer.vehicleType}</p>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Không Đi Chung Người Lạ</span>
+                <span className="text-xs font-semibold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">Chưa bao gồm xe</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
                 <div className="p-2.5 rounded-lg bg-slate-50"><span className="font-semibold text-slate-900">Điểm đón sân bay:</span><p className="text-slate-600 mt-0.5">{tour.transfer.pickupAirport}</p></div>
@@ -165,11 +165,11 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><UserCheck className="w-4 h-4" /></div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">4. Hướng Dẫn Viên Bản Địa Đồng Hành</h4>
+                    <h4 className="text-sm font-bold text-slate-900">Hướng dẫn viên (dịch vụ tùy chọn)</h4>
                     <p className="text-xs text-slate-500">{tour.guide.name}</p>
                   </div>
                 </div>
-                <span className="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">{tour.guide.experienceYears} năm kinh nghiệm</span>
+                <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Chưa có HDV xác nhận</span>
               </div>
               <div className="flex items-start gap-4">
                 <img src={tour.guide.avatar} alt={tour.guide.name} referrerPolicy="no-referrer" className="w-12 h-12 rounded-full object-cover ring-2 ring-indigo-100" />
@@ -187,7 +187,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
               <div className="pb-3 border-b border-slate-100 mb-4 flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center"><Calendar className="w-4 h-4" /></div>
                 <div>
-                  <h4 className="text-sm font-bold text-slate-900">5. Lịch Trình Chi Tiết Từng Ngày</h4>
+                  <h4 className="text-sm font-bold text-slate-900">Lịch trình mẫu theo ngày</h4>
                   <p className="text-xs text-slate-500">Tự do linh hoạt, không gò bó như tour truyền thống</p>
                 </div>
               </div>
@@ -219,7 +219,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
             <div className="p-5 rounded-xl border border-emerald-200 bg-emerald-50/40">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">Quà Tặng Đặc Quyền VORA</span>
+                  <span className="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">Cẩm nang tham khảo</span>
                   <h4 className="text-sm font-bold text-slate-900 mt-0.5">Bộ Công Cụ Hướng Dẫn Tự Khai Báo Nhập Cảnh</h4>
                   <p className="text-xs text-slate-600 mt-1">Cẩm nang chi tiết cho thủ tục <strong>{tour.immigrationGuide.systemName}</strong>.</p>
                 </div>
@@ -247,11 +247,7 @@ export const TourDetailModal: React.FC<TourDetailModalProps> = ({
 
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1.5">Ngày dự kiến đi:</label>
-              <select value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400">
-                {tour.departureDates.map((date) => (
-                  <option key={date} value={date}>{date} (Khởi hành theo lịch trình)</option>
-                ))}
-              </select>
+              <input type="date" value={selectedDate} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setSelectedDate(e.target.value)} className="w-full px-3 py-2 text-xs font-medium bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400" />
             </div>
 
             <div>
