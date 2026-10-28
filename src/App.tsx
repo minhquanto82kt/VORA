@@ -20,6 +20,7 @@ import { ImmigrationGuideView } from './components/ImmigrationGuideView';
 import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
+import { ResetPasswordPage } from './components/ResetPasswordPage';
 import { GuideServicesView } from './components/GuideServicesView';
 import { CustomerSupportView } from './components/CustomerSupportView';
 import { SalePage } from './components/SalePage';
@@ -254,6 +255,7 @@ const MainAppContent: React.FC = () => {
           } />
           <Route path="/guides" element={<GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />} />
           <Route path="/support" element={<CustomerSupportView />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/about" element={
             <section className="py-16 max-w-4xl mx-auto px-4 text-center">
               <h1 className="text-3xl font-black text-[#0C1B2E]">Về VORA</h1>
