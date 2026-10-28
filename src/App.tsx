@@ -19,12 +19,11 @@ import { MOCK_TOURS, HERO_IMAGE } from './data/mockTours';
 import { getTourCatalog } from './lib/tourCatalog';
 import { TourPackage, Booking } from './types';
 import {
-  ShieldCheck, Plane, Building, UserCheck, CheckCircle2,
+  ShieldCheck, Plane, Building, CheckCircle2,
   ArrowRight, Sparkles, BookOpen, HeartHandshake, Smartphone
 } from 'lucide-react';
 
 const MainAppContent: React.FC = () => {
-  const { user } = useAuth();
   const { bookings, activeBooking, setActiveBooking } = useBooking();
 
   const [currentTab, setCurrentTab] = useState<'tours' | 'sales' | 'digital-package' | 'guidebook' | 'timeline' | 'csat' | 'guide-services' | 'support' | 'about'>('tours');
@@ -112,7 +111,6 @@ const MainAppContent: React.FC = () => {
       <main className="flex-1">
         {currentTab === 'tours' && (
           <div>
-            {/* Hero Section */}
             <section className="relative overflow-hidden bg-[#FAF9F6] border-b border-[#E4E0D7]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -195,10 +193,8 @@ const MainAppContent: React.FC = () => {
               </div>
             </section>
 
-            {/* 6-Step Journey — Hybrid */}
             <JourneySteps steps={journeySteps} onStepAction={handleStepAction} />
 
-            {/* Featured Product Collection Grid */}
             <section id="tour-collection" className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8">
                 <div>
@@ -252,26 +248,36 @@ const MainAppContent: React.FC = () => {
           </div>
         )}
 
-        {currentTab === 'sales' && <SalePage onSelectTour={setSelectedTourForDetail} />}
+        {currentTab === 'sales' && (
+          <SalePage tours={catalogTours} onBookNow={(tour) => handleStartBooking(tour)} />
+        )}
 
         {currentTab === 'digital-package' && (
           <DigitalPackageView
             bookings={bookings}
-            activeBooking={activeBooking}
-            onSelectBooking={setActiveBooking}
-            onOpenProfile={() => setIsProfileOpen(true)}
+            activeBookingId={activeBooking?.id}
+            onSelectBooking={(b) => setActiveBooking(b)}
+            onOpenGuideBook={(t) => {
+              setGuideInitialTour(t);
+              setCurrentTab('guidebook');
+            }}
+            onGoToTimeline={() => setCurrentTab('timeline')}
           />
         )}
 
-        {currentTab === 'guidebook' && (
-          <ImmigrationGuideView initialTour={guideInitialTour} />
-        )}
+        {currentTab === 'guidebook' && <ImmigrationGuideView />}
 
         {currentTab === 'timeline' && (
-          <SmartTravelTimeline booking={activeBooking} />
+          <SmartTravelTimeline
+            bookings={bookings}
+            activeBookingId={activeBooking?.id}
+            onOpenGuide={() => setCurrentTab('guidebook')}
+          />
         )}
 
-        {currentTab === 'guide-services' && <GuideServicesView />}
+        {currentTab === 'guide-services' && (
+          <GuideServicesView bookings={bookings} activeBookingId={activeBooking?.id} />
+        )}
 
         {currentTab === 'support' && <CustomerSupportView />}
 
