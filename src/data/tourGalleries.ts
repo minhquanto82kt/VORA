@@ -1,11 +1,11 @@
-import heroImage from '../assets/images/vora_hero_travel_1791808407832.jpg';
+const chinaImage = 'https://images.unsplash.com/photo-1523281855495-b46cf55b1e7e?auto=format&fit=crop&w=1600&q=85';
 import koreaImage from '../assets/images/tour_korea_allinone_1791808434075.jpg';
 import japanImage from '../assets/images/tour_japan_allinone_1791808444301.jpg';
 
 /** Photo slides per tour id for detail page carousel */
 export const TOUR_GALLERIES: Record<string, string[]> = {
   'tour-china-01': [
-    heroImage,
+    chinaImage,
     'https://images.unsplash.com/photo-1545893835-abaa50cbe628?auto=format&fit=crop&w=1200&q=80',
     'https://images.unsplash.com/photo-1538426450433-707c124b35d8?auto=format&fit=crop&w=1200&q=80',
     'https://images.unsplash.com/photo-1474181487882-5abf3f0ba6c2?auto=format&fit=crop&w=1200&q=80',
