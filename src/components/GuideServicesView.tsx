@@ -10,7 +10,7 @@ import { MOCK_TOURS } from '../data/mockTours';
 import { TravelSupportRequestForm } from './TravelSupportRequestForm';
 import type { Booking } from '../types';
 
-interface GuideServicesViewProps { bookings: Booking[]; activeBookingId?: string; }
+interface GuideServicesViewProps { bookings: Booking[]; activeBookingId?: string; initialDestination?: string; }
 interface GuideProfile {
   id: string; name: string; destination: string; languages: string[]; experience: number;
   hourlyRate: number; dailyRate: number; regions: string[]; bio: string; rating: number; reviews: number;
@@ -33,11 +33,11 @@ const sampleActivities = [
   {time:'14:00',title:'Khám phá khu vực theo sở thích',cost:150000},
 ];
 
-export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, activeBookingId }) => {
+export const GuideServicesView: React.FC<GuideServicesViewProps> = ({ bookings, activeBookingId, initialDestination }) => {
   const { user } = useAuth();
   const booking = bookings.find((item)=>item.id===activeBookingId) || bookings[0] || null;
   const [tab,setTab] = useState<'guides'|'itinerary'|'essentials'|'support'>('guides');
-  const [destination,setDestination] = useState(booking?.destination && destinations.includes(booking.destination) ? booking.destination : 'Trung Quốc');
+  const [destination,setDestination] = useState(initialDestination && destinations.includes(initialDestination) ? initialDestination : booking?.destination && destinations.includes(booking.destination) ? booking.destination : 'Trung Quốc');
   const [language,setLanguage] = useState('Tất cả ngôn ngữ');
   const [query,setQuery] = useState('');
   const [selectedGuide,setSelectedGuide] = useState<GuideProfile|null>(null);
