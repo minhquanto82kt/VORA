@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { TOUR_GALLERIES } from '../data/tourGalleries';
 
 interface TourImageSliderProps {
   images: string[];
@@ -111,8 +112,9 @@ export const TourImageSlider: React.FC<TourImageSliderProps> = ({
   );
 };
 
-/** Resolve gallery for a tour: explicit gallery or fallback to cover image */
-export function tourGallery(tour: { image: string; gallery?: string[] }): string[] {
+/** Resolve gallery: tour.gallery → TOUR_GALLERIES[id] → cover image */
+export function tourGallery(tour: { id?: string; image: string; gallery?: string[] }): string[] {
   if (tour.gallery && tour.gallery.length > 0) return tour.gallery;
+  if (tour.id && TOUR_GALLERIES[tour.id]?.length) return TOUR_GALLERIES[tour.id];
   return tour.image ? [tour.image] : [];
 }
