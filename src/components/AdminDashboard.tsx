@@ -104,7 +104,7 @@ export const AdminDashboard: React.FC = () => {
       supabase.from('bookings').select('id,booking_code,user_id,tour_id,departure_date,adults,children,contact_name,contact_email,contact_phone,subtotal,currency,booking_status,payment_status,created_at,tours(title)').order('created_at', { ascending: false }).limit(500),
       supabase.from('profiles').select('id,full_name,phone,avatar_url,created_at').order('created_at', { ascending: false }).limit(500),
       supabase.from('payments').select('id,booking_id,provider,provider_transaction_id,amount,currency,status,paid_at,created_at,bookings(booking_code,contact_name,contact_email)').order('created_at', { ascending: false }).limit(500),
-      supabase.from('support_requests').select('id,subject,message,request_type,status,priority,staff_response,contact_name:user_id,created_at,user_id').order('created_at', { ascending: false }).limit(300),
+      supabase.from('support_requests').select('id,subject,message,request_type,status,priority,staff_response,created_at,user_id').order('created_at', { ascending: false }).limit(300),
       supabase.from('travel_support_requests').select('id,destination,request_type,request_details,status,staff_response,contact_name,contact_email,created_at').order('created_at', { ascending: false }).limit(300),
       supabase.from('guide_service_requests').select('id,destination,service_type,status,notes,contact_name,contact_email,created_at').order('created_at', { ascending: false }).limit(300),
       supabase.from('csat_reviews').select('id', { count: 'exact', head: true }),
