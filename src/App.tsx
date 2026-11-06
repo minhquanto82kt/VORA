@@ -21,6 +21,7 @@ import { SmartTravelTimeline } from './components/SmartTravelTimeline';
 import { CSATModal } from './components/CSATModal';
 import { ProfileModal } from './components/ProfileModal';
 import { ResetPasswordPage } from './components/ResetPasswordPage';
+import { AdminDashboard } from './components/AdminDashboard';
 import { GuideServicesView } from './components/GuideServicesView';
 import { CustomerSupportView } from './components/CustomerSupportView';
 import { SalePage } from './components/SalePage';
@@ -286,6 +287,8 @@ const MainAppContent: React.FC = () => {
       </section>
     </div>
   );
+
+  if (location.pathname.startsWith('/admin')) return <AdminDashboard />;
 
   return (
     <div className="min-h-screen bg-[#FAF9F6] flex flex-col font-sans text-[#1A2A3A]">
