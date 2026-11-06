@@ -53,7 +53,7 @@ as $$
 declare
   v_role text := (auth.jwt() -> 'app_metadata' ->> 'role');
 begin
-  if v_role not in ('admin', 'staff') then
+  if coalesce(v_role, '') not in ('admin', 'staff') then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
   if p_status not in ('pending', 'confirmed', 'in_progress', 'completed', 'cancelled', 'rejected') then
@@ -77,7 +77,7 @@ as $$
 declare
   v_role text := (auth.jwt() -> 'app_metadata' ->> 'role');
 begin
-  if v_role not in ('admin', 'staff') then
+  if coalesce(v_role, '') not in ('admin', 'staff') then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
   if p_status not in ('open', 'in_progress', 'resolved', 'closed') then
@@ -104,7 +104,7 @@ as $$
 declare
   v_role text := (auth.jwt() -> 'app_metadata' ->> 'role');
 begin
-  if v_role not in ('admin', 'staff') then
+  if coalesce(v_role, '') not in ('admin', 'staff') then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
   if p_status not in ('pending', 'in_progress', 'answered', 'closed') then
@@ -126,7 +126,7 @@ as $$
 declare
   v_role text := (auth.jwt() -> 'app_metadata' ->> 'role');
 begin
-  if v_role not in ('admin', 'staff') then
+  if coalesce(v_role, '') not in ('admin', 'staff') then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
   if p_status not in ('pending', 'contacted', 'confirmed', 'rejected', 'cancelled', 'completed') then
