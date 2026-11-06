@@ -52,17 +52,34 @@ set search_path = public, pg_temp
 as $$
 declare
   v_role text := (auth.jwt() -> 'app_metadata' ->> 'role');
+  v_current_status text;
+  v_payment_status text;
 begin
   if coalesce(v_role, '') not in ('admin', 'staff') then
     raise exception 'Not authorized' using errcode = '42501';
   end if;
-  if p_status not in ('pending', 'confirmed', 'in_progress', 'completed', 'cancelled', 'rejected') then
+  if p_status is null or p_status not in ('pending', 'confirmed', 'in_progress', 'completed', 'cancelled', 'rejected') then
     raise exception 'Invalid booking status' using errcode = '22023';
+  end if;
+  select booking_status, payment_status
+    into v_current_status, v_payment_status
+    from public.bookings
+   where id = p_booking_id
+   for update;
+  if not found then raise exception 'Booking not found' using errcode = 'P0002'; end if;
+  if p_status <> v_current_status and not (
+    (v_current_status = 'pending' and p_status in ('confirmed', 'cancelled', 'rejected')) or
+    (v_current_status = 'confirmed' and p_status in ('in_progress', 'cancelled')) or
+    (v_current_status = 'in_progress' and p_status in ('completed', 'cancelled'))
+  ) then
+    raise exception 'Invalid booking status transition' using errcode = '22023';
+  end if;
+  if p_status = 'completed' and v_payment_status <> 'paid' then
+    raise exception 'Cannot complete an unpaid booking' using errcode = '22023';
   end if;
   update public.bookings
      set booking_status = p_status, updated_at = now()
    where id = p_booking_id;
-  if not found then raise exception 'Booking not found' using errcode = 'P0002'; end if;
 end;
 $$;
 
