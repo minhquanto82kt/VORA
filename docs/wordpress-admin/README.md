@@ -141,7 +141,7 @@ Before installing or enabling the plugin, confirm:
 
 - WordPress staging/site URL and hosting access.
 - Ability to install a custom plugin and edit server environment or `wp-config.php`.
-- A Supabase secret/service-role key configured only on the WordPress server (do not paste it into chat or commit it).
+- Permission to configure Supabase Edge Function secrets for the HMAC signing secret and Supabase service-role key (do not paste either into chat or commit them).
 - Which WordPress users should receive the VORA Admin and VORA Staff roles.
 
 No production Supabase migration, RLS policy, data row, Vercel setting, or `main` branch file is changed by this foundation step.
