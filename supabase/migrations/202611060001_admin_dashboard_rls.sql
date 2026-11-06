@@ -36,10 +36,16 @@ create policy "Staff can read all tours"
 on public.tours for select to authenticated
 using ((select auth.jwt()) -> 'app_metadata' ->> 'role' in ('admin', 'staff'));
 
-create policy "Admins manage tours"
-on public.tours for all to authenticated
+create policy "Admins create tours"
+on public.tours for insert to authenticated
+with check ((select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin');
+
+create policy "Admins update tours"
+on public.tours for update to authenticated
 using ((select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin')
 with check ((select auth.jwt()) -> 'app_metadata' ->> 'role' = 'admin');
+
+-- Intentionally no DELETE policy: archive tours by changing status instead.
 
 -- Existing staff update policy was table-wide. Route staff updates through allowlisted RPCs instead.
 drop policy if exists "Staff can update travel support requests" on public.travel_support_requests;
