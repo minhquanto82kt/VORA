@@ -29,16 +29,19 @@ Recommended request flow:
 1. Admin/Staff signs in to WordPress.
 2. WordPress capability checks authorize the requested operation.
 3. A custom VORA WordPress plugin handles the request in PHP and verifies the WordPress REST nonce.
-4. The plugin calls Supabase REST/Auth Admin APIs from the WordPress server only.
+4. The plugin creates a short-lived HS256-signed request token and calls the dedicated Supabase Edge Function from the WordPress server only.
+5. The Edge Function verifies issuer, audience, expiry, role and signature, then runs fixed allow-listed Supabase queries with the server-side service-role key.
+6. The Edge Function returns only the overview counts required by the WordPress dashboard.
 5. Supabase remains the only business-data source of truth; the React/Vercel customer website remains unchanged.
 
 ### Secret handling
 
-- Store the Supabase service-role/secret key only in the WordPress server environment or a constant defined in `wp-config.php`.
-- Never store it in plugin options, Git, browser JavaScript, HTML, REST responses, or Vite `VITE_*` variables.
-- The plugin must never return the key to the browser.
-- The service-role key bypasses RLS. Therefore every plugin REST route must enforce WordPress capabilities server-side before calling Supabase. RLS remains enabled for the public/customer application.
-- Do not expose generic arbitrary-table query endpoints. Use fixed, allow-listed routes and columns.
+- Store `VORA_ADMIN_SIGNING_SECRET` in the WordPress server configuration (prefer `wp-config.php` or server environment), never in plugin options or browser code.
+- Store `VORA_ADMIN_SIGNING_SECRET` and `SUPABASE_SERVICE_ROLE_KEY` as Supabase Edge Function secrets. Never commit either value.
+- The WordPress plugin must never receive or return the Supabase service-role key.
+- The Edge Function uses the service-role key, which bypasses RLS. It must therefore independently verify the signed WordPress request and enforce a fixed action/table/column allowlist. RLS remains enabled for the public/customer application.
+- Do not expose generic arbitrary-table query endpoints. The initial endpoint supports only the read-only `overview` action.
+- The custom Edge Function verifies its own short-lived HS256 token; its Supabase gateway JWT verification must be configured consistently with that custom-auth design when deployed.
 
 ## 3. WordPress roles and capabilities
 
@@ -129,11 +132,12 @@ Every endpoint must validate UUIDs, enum values, numeric ranges, required fields
 ## 8. Delivery milestones
 
 1. **Foundation (this branch):** record architecture, roles, CRUD matrix and security boundaries.
-2. **Plugin shell:** create a standalone WordPress plugin with settings validation, role/capability registration, nonce-protected REST routes and a read-only dashboard.
-3. **Read operations:** implement fixed allow-listed list/detail routes for tours, bookings, customers, payments and support.
-4. **Controlled mutations:** implement tour create/update/archive, booking operational status updates, and support workflows; add audit logging.
-5. **Reports:** add reviewed SQL views/RPCs and role-filtered report pages.
-6. **Verification:** PHP lint, WordPress role tests, unauthorized REST tests, Supabase integration tests, then install on a staging WordPress site.
+2. **Plugin shell (implemented in source):** standalone WordPress plugin, Admin/Staff capability registration, nonce-protected REST route and read-only overview dashboard.
+3. **Edge Function (implemented in source):** short-lived signed request verification and a fixed allow-listed read-only overview query. This source is not deployed yet.
+4. **Read operations:** implement fixed allow-listed list/detail routes for tours, bookings, customers, payments and support.
+5. **Controlled mutations:** implement tour create/update/archive, booking operational status updates, and support workflows; add audit logging.
+6. **Reports:** add reviewed SQL views/RPCs and role-filtered report pages.
+7. **Verification:** PHP lint, WordPress role tests, unauthorized REST tests, Supabase integration tests, then install on a staging WordPress site.
 
 ## 9. Required deployment inputs
 
@@ -141,7 +145,15 @@ Before installing or enabling the plugin, confirm:
 
 - WordPress staging/site URL and hosting access.
 - Ability to install a custom plugin and edit server environment or `wp-config.php`.
-- Permission to configure Supabase Edge Function secrets for the HMAC signing secret and Supabase service-role key (do not paste either into chat or commit them).
+- Permission to configure Supabase Edge Function secrets for the signing secret and Supabase service-role key (do not paste either into chat or commit them).
 - Which WordPress users should receive the VORA Admin and VORA Staff roles.
 
-No production Supabase migration, RLS policy, data row, Vercel setting, or `main` branch file is changed by this foundation step.
+## 10. Source added in this branch
+
+- `wordpress-plugin/vora-admin-bridge/vora-admin-bridge.php`: WordPress plugin shell, Admin/Staff capabilities, nonce-protected overview endpoint and dashboard.
+- `supabase/functions/vora-admin-api/index.ts`: signed-request verification and read-only counts for the allow-listed VORA data groups.
+- `supabase/functions/vora-admin-api/deno.json`: Edge Function runtime import configuration.
+
+The current source intentionally does not implement create/update/delete operations. Payment status and booking/payment deletion remain unavailable. The signing secret must be a high-entropy random value (at least 32 bytes); generate separate values for staging and production.
+
+No production Supabase migration, RLS policy, data row, Vercel setting, or `main` branch file is changed by this foundation step. The Edge Function source is committed only; it has not been deployed or configured with secrets.
